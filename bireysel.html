@@ -619,27 +619,42 @@
             showToast("Azami limit bilgileri başarıyla forma aktarıldı.");
         }
 
+        // Konut kredisi BDDK ekspertiz dilimi, enerji sınıfı ve mülkiyet durumuna göre azami kredi oranını hesaplar
+        function getKonutOran(T, ekb, mulkiyet) {
+            let oran = 0;
+            if (T <= 5000000) oran = ekb === 'AB' ? 0.90 : (ekb === 'C' ? 0.80 : 0.70);
+            else if (T <= 7000000) oran = ekb === 'AB' ? 0.80 : (ekb === 'C' ? 0.70 : 0.60);
+            else if (T <= 10000000) oran = ekb === 'AB' ? 0.70 : (ekb === 'C' ? 0.60 : 0.50);
+            else if (T <= 20000000) oran = ekb === 'AB' ? 0.50 : (ekb === 'C' ? 0.40 : 0.30);
+            else oran = ekb === 'AB' ? 0.40 : (ekb === 'C' ? 0.30 : 0.20);
+
+            // Güncel düzenleme: %75'lik oran azaltımı yalnızca en az 2 konut sahibi olanlar için uygulanır
+            if (mulkiyet === 'iki_ve_uzeri') oran *= 0.25;
+            return oran;
+        }
+
         function checkKonut() {
-            let T = getRaw('val-deger'), ekb = id('val-ekb')?.value, mulkiyet = id('val-mulkiyet')?.value, oran = 0;
-            if(T <= 5000000) oran = ekb==='AB'?0.90:(ekb==='C'?0.80:0.70);
-            else if(T <= 7000000) oran = ekb==='AB'?0.80:(ekb==='C'?0.70:0.60);
-            else if(T <= 10000000) oran = ekb==='AB'?0.70:(ekb==='C'?0.60:0.50);
-            else if(T <= 20000000) oran = ekb==='AB'?0.50:(ekb==='C'?0.40:0.30);
-            else oran = ekb==='AB'?0.40:(ekb==='C'?0.30:0.20);
-            if(mulkiyet === 'diger') oran *= 0.25;
-            
-            let limitVal = T * oran;
+            let T = getRaw('val-deger'), ekb = id('val-ekb')?.value, mulkiyet = id('val-mulkiyet')?.value;
+            let oran = getKonutOran(T, ekb, mulkiyet);
+            let limitVal = Math.round(T * oran * 100) / 100;
+            let oranDisplay = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 }).format(oran * 100);
+
             let badgeHtml = `<div class="flex flex-col w-full gap-1.5">
                 <div class="flex justify-between items-center w-full">
-                    <span>Azami Kredi Oranı: %${oran*100} (${format(limitVal)})</span>`;
+                    <span>Azami Kredi Oranı: %${oranDisplay} (${format(limitVal)})</span>`;
             if (limitVal > 0) {
                 badgeHtml += `<button type="button" onclick="aktarTutar(${limitVal})" class="bg-[var(--apple-yellow)] text-black px-2.5 py-1 rounded-lg text-[9px] font-bold uppercase shadow-sm hover:scale-105 transition-transform shrink-0 ml-2">TUTARA AKTAR</button>`;
             }
             badgeHtml += `</div>`;
             
-            let subText = mulkiyet === 'diger' 
-                ? '2. ve sonrası konut alımlarında azami oran %75 daraltılmış olup BSMV uygulanır (KKDF muaftır).' 
-                : 'İlk konut alımlarında güncel ekspertiz dilim limitleri ile BSMV ve KKDF muafiyeti uygulanmaktadır.';
+            let subText = '';
+            if (mulkiyet === 'iki_ve_uzeri') {
+                subText = 'En az 2 konut sahibi olanlar için azami kredi oranı %75 daraltılmış olup BSMV (%15) uygulanır (KKDF muaftır).';
+            } else if (mulkiyet === 'bir') {
+                subText = '1 konut sahipleri için %75 oran daraltması uygulanmaz; 2. konut alımında BSMV (%15) uygulanır (KKDF muaftır).';
+            } else {
+                subText = 'İlk konut alımlarında güncel ekspertiz dilim limitleri ile BSMV ve KKDF muafiyeti uygulanmaktadır.';
+            }
                 
             badgeHtml += `<div class="text-[9.5px] text-[var(--apple-yellow)] opacity-90 font-medium leading-tight"><i class="fa-solid fa-circle-info mr-1"></i>${subText}</div>`;
             
@@ -672,7 +687,7 @@
             if(s === 'konut') {
                 id('info-area').innerHTML = `<div class="input-card"><span class="label-text">Ekspertiz Değeri (TL)</span><input type="text" id="val-deger" inputmode="numeric" class="apple-input" placeholder="0" oninput="mask(this); checkKonut()"></div>
                     <div class="grid grid-cols-2 gap-3 mb-3"><div class="input-card"><span class="label-text">Enerji Sınıfı</span><select id="val-ekb" class="apple-select" onchange="checkKonut()"><option value="AB">A-B</option><option value="C">C</option><option value="D">D ve Altı</option></select></div>
-                    <div class="input-card"><span class="label-text">Mülkiyet Durumu</span><select id="val-mulkiyet" class="apple-select" onchange="checkKonut()"><option value="ilk">İlk Kez Alacak</option><option value="diger">2. ve Sonrası</option></select></div></div>
+                    <div class="input-card"><span class="label-text">Mülkiyet Durumu</span><select id="val-mulkiyet" class="apple-select" onchange="checkKonut()"><option value="ilk">İlk Kez Alacak</option><option value="bir">1 Konut Sahibi</option><option value="iki_ve_uzeri">En Az 2 Konut</option></select></div></div>
                     <div id="limit-badge" class="info-badge">
                         <div class="flex flex-col w-full gap-1.5">
                             <div class="flex justify-between items-center w-full">
@@ -808,14 +823,13 @@
                 if (T_kredi > T_deger * oran) return `BDDK: Bu araç için maks. kredi tutarı ${format(T_deger * oran)} olabilir.`;
             } else if (s === 'konut') {
                 const T_deger = getRaw('val-deger'); if (T_deger <= 0) return "Lütfen konut ekspertiz değerini giriniz.";
-                let ekb = id('val-ekb')?.value, mulkiyet = id('val-mulkiyet')?.value, oran = 0;
-                if(T_deger <= 5000000) oran = ekb==='AB'?0.90:(ekb==='C'?0.80:0.70);
-                else if(T_deger <= 7000000) oran = ekb==='AB'?0.80:(ekb==='C'?0.70:0.60);
-                else if(T_deger <= 10000000) oran = ekb==='AB'?0.70:(ekb==='C'?0.60:0.50);
-                else if(T_deger <= 20000000) oran = ekb==='AB'?0.50:(ekb==='C'?0.40:0.30);
-                else oran = ekb==='AB'?0.40:(ekb==='C'?0.30:0.20);
-                if(mulkiyet === 'diger') oran *= 0.25;
-                if (T_kredi > T_deger * oran) return `BDDK: Bu konut için maks. kredi tutarı ${format(T_deger * oran)} olabilir.`;
+                let ekb = id('val-ekb')?.value, mulkiyet = id('val-mulkiyet')?.value;
+                let oran = getKonutOran(T_deger, ekb, mulkiyet);
+                let maxLimit = Math.round(T_deger * oran * 100) / 100;
+                if (T_kredi > maxLimit + 0.01) {
+                    let kisitNotu = mulkiyet === 'iki_ve_uzeri' ? " (en az 2 konut %75 azaltımı dahil)" : "";
+                    return `BDDK: Bu konut için maks. kredi tutarı ${format(maxLimit)} olabilir${kisitNotu}.`;
+                }
             }
             return true;
         }
@@ -823,7 +837,8 @@
         function getTaxes() {
             if(state.sub === 'konut') {
                 let mulkiyet = id('val-mulkiyet') ? id('val-mulkiyet').value : 'ilk';
-                return { kkdf: 0, bsmv: (mulkiyet === 'diger' ? 0.15 : 0) };
+                // İlk konut alımında BSMV muaf; 1 konut ve en az 2 konut sahiplerinde BSMV (%15) uygulanır, KKDF muaftır
+                return { kkdf: 0, bsmv: (mulkiyet !== 'ilk' ? 0.15 : 0) };
             }
             return { kkdf: 0.15, bsmv: 0.15 };
         }
@@ -855,8 +870,7 @@
                 let inputStartD = new Date(id('date-start').value);
                 let inputEndD = new Date(id('date-first').value);
                 
-                // ESKİ KOD: if (inputEndD <= inputStartD) return showToast(...)
-                // YENİ KOD: Artık "Aynı Gün" işlemine izin veriyoruz ( < kontrolü).
+                // Aynı gün işlemine izin verilir ( < kontrolü)
                 if (inputEndD < inputStartD) return showToast("Bitiş (Ödeme) tarihi, başlangıç tarihinden önce olamaz.");
 
                 // --- YENİ VALÖR KURALLARI UYGULAMASI ---
