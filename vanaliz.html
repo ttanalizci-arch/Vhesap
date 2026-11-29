@@ -30,6 +30,8 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Excel Şablon Oluşturma ve Okuma (SheetJS) -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     
     <style>
         :root {
@@ -148,7 +150,8 @@
 </head>
 <body class="dark selection:bg-amber-500/30" data-active-tab="ozet">
 
-    <div class="fixed top-5 left-1/2 -translate-x-1/2 z-[2000] pointer-events-none transition-all duration-300 transform translate-y-[-20px] opacity-0 bg-[var(--k-card)] text-[var(--k-text)] px-4 py-2.5 rounded-xl shadow-lg border border-amber-500/30 text-[11px] text-center font-bold flex items-center gap-2 max-w-[90vw]" id="toast-container">
+    <!-- Bildirim (Toast) Kutusu -->
+    <div class="fixed top-5 left-1/2 -translate-x-1/2 z-[2100] pointer-events-none transition-all duration-300 transform translate-y-[-20px] opacity-0 bg-[var(--k-card)] text-[var(--k-text)] px-4 py-2.5 rounded-xl shadow-lg border border-amber-500/30 text-[11px] text-center font-bold flex items-center gap-2 max-w-[90vw]" id="toast-container">
         <i class="fa-solid fa-circle-info text-[#ff9f0a] flex-shrink-0"></i>
         <span id="toast-message"></span>
     </div>
@@ -230,6 +233,7 @@
             
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5">
                 
+                <!-- Finansal Stres (T/G) Kartı -->
                 <div data-tab="ozet" class="bg-[var(--k-card)] rounded-2xl p-5 border border-[var(--k-border)] shadow-xl relative overflow-hidden flex flex-col items-center justify-center lg:col-span-1">
                     <div class="text-center mb-2 z-10 w-full flex justify-between items-start">
                         <div class="text-left">
@@ -256,6 +260,7 @@
                     </div>
                 </div>
 
+                <!-- Akıllı Kurtarma Asistanı Kartı -->
                 <div data-tab="ozet" class="bg-[var(--k-card)] rounded-2xl p-6 border border-[var(--k-border)] shadow-xl lg:col-span-2 flex flex-col justify-center relative overflow-hidden">
                     <div class="absolute -right-10 -top-10 opacity-5 pointer-events-none">
                         <i class="fa-solid fa-shield-halved text-[10rem]"></i>
@@ -277,8 +282,9 @@
                     <div id="ad-container-rescue" class="mt-4 relative z-10 w-full"></div>
                 </div>
 
+                <!-- Portföy DNA'sı Kartı -->
                 <div data-tab="portfoy" class="bg-[var(--k-card)] rounded-2xl p-4 sm:p-5 border border-[var(--k-border)] shadow-xl lg:col-span-2 flex flex-col h-full max-h-[650px] relative">
-                    <div class="flex justify-between items-center mb-4 pb-3 border-b border-[var(--k-border)]/50">
+                    <div class="flex justify-between items-center mb-4 pb-3 border-b border-[var(--k-border)]/50 gap-2">
                         <div>
                             <h2 class="text-base font-black text-[var(--k-text)] flex items-center gap-2">
                                 <div class="w-6 h-6 rounded-md bg-[#ff9f0a]/10 flex items-center justify-center border border-[#ff9f0a]/30">
@@ -288,7 +294,7 @@
                             </h2>
                             <p class="text-[9px] text-[var(--k-text-muted)] uppercase mt-1 tracking-wider">Kayıtlı kredileriniz arasından simülasyona dahil edilecekleri seçin.</p>
                         </div>
-                        <button onclick="openTempLoanModal()" class="text-[10px] font-bold bg-[#ff9f0a]/10 text-[#ff9f0a] border border-[#ff9f0a]/30 px-3 py-2 rounded-lg hover:bg-[#ff9f0a] hover:text-white transition-all shadow-sm flex items-center gap-1.5 uppercase tracking-wide">
+                        <button onclick="openTempLoanModal()" class="shrink-0 text-[10px] font-bold bg-[#ff9f0a]/10 text-[#ff9f0a] border border-[#ff9f0a]/30 px-3 py-2 rounded-lg hover:bg-[#ff9f0a] hover:text-white transition-all shadow-sm flex items-center gap-1.5 uppercase tracking-wide">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i> Yeni Ekle
                         </button>
                     </div>
@@ -299,6 +305,7 @@
                     </div>
                 </div>
 
+                <!-- Konsolide Borç Özeti Kartı -->
                 <div data-tab="portfoy" class="bg-[var(--k-card)] rounded-2xl p-6 border border-[var(--k-border)] shadow-xl flex flex-col justify-between lg:col-span-1">
                     <h2 class="text-sm font-black text-[var(--k-text)] mb-5 flex items-center gap-2 pb-2 border-b border-[var(--k-border)]/50">
                         <div class="w-6 h-6 rounded-md bg-[var(--k-input)] flex items-center justify-center border border-[var(--k-border)]">
@@ -334,6 +341,7 @@
                     </div>
                 </div>
 
+                <!-- Toplu Para Asistanı Kartı -->
                 <div data-tab="portfoy" class="bg-gradient-to-b from-[var(--k-card)] to-[var(--k-input)] rounded-2xl p-5 border border-[var(--k-border)] shadow-xl flex flex-col relative overflow-hidden lg:col-span-3">
                     <div class="flex items-center gap-2 mb-2">
                         <div class="w-7 h-7 rounded-md bg-amber-500/10 flex items-center justify-center border border-amber-500/20">
@@ -367,6 +375,7 @@
                     </div>
                 </div>
 
+                <!-- Alternatif Yatırım Analizi Kartı -->
                 <div data-tab="asistan" class="bg-gradient-to-br from-[#18181b] to-[#27272a] rounded-2xl shadow-2xl border border-[#3f3f46] lg:col-span-2 flex flex-col relative overflow-hidden h-full">
                     <div class="absolute -right-5 -bottom-5 opacity-10 transition-transform hover:scale-110 duration-500 pointer-events-none">
                         <i class="fa-solid fa-chart-line text-[10rem] text-[#f59e0b]"></i>
@@ -403,7 +412,7 @@
                                 <input type="number" step="0.1" id="alt-oran-input" class="w-full bg-transparent text-white text-base font-black focus:outline-none" value="50.0" oninput="runAlternativeInvestment()" />
                             </div>
                             <div class="w-[85px] bg-black/50 rounded-xl p-2.5 border border-white/10 focus-within:border-[#f59e0b]/50 transition-colors shrink-0">
-                                <label class="block text-white/50 text-[9px] uppercase tracking-widest font-bold mb-1" title="Aylık mevduat yenilemelerinde devletin uyguladığı %17.5 pePeşin vergi kesintisi">Stopaj</label>
+                                <label class="block text-white/50 text-[9px] uppercase tracking-widest font-bold mb-1" title="Aylık mevduat yenilemelerinde devletin uyguladığı %17.5 peşin vergi kesintisi">Stopaj</label>
                                 <select id="alt-faiz-tipi" class="w-full bg-transparent text-white text-xs font-bold focus:outline-none cursor-pointer" onchange="runAlternativeInvestment()">
                                     <option value="brut" class="bg-zinc-900" selected>Brüt</option>
                                     <option value="net" class="bg-zinc-900">Net</option>
@@ -418,44 +427,45 @@
                     </div>
                 </div>
 
+                <!-- Kredi Birleştirme Analizi Kartı -->
                 <div data-tab="asistan" class="bg-gradient-to-br from-[#ff9f0a] to-[#cc7a00] rounded-2xl shadow-2xl border border-[#ff9f0a]/50 lg:col-span-1 flex flex-col relative overflow-hidden h-full">
                     <div class="absolute -left-5 -bottom-5 opacity-10 transition-transform hover:-rotate-12 duration-500 pointer-events-none">
                         <i class="fa-solid fa-rotate text-[10rem] text-white"></i>
                     </div>
                     
-                    <div class="flex items-center justify-between p-6 pb-2 border-b border-white/20 relative z-10">
-                        <h2 class="text-sm font-black text-white flex items-center gap-2">
-                            <div class="w-6 h-6 rounded-md bg-white/20 flex items-center justify-center border border-white/30">
-                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-white"></i>
+                    <div class="flex items-center justify-between p-6 pb-2 border-b border-black/15 relative z-10">
+                        <h2 class="text-sm font-black text-white flex items-center gap-2 drop-shadow-sm">
+                            <div class="w-6 h-6 rounded-md bg-zinc-950/85 flex items-center justify-center border border-white/15">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#ff9f0a]"></i>
                             </div>
                             Kredi Birleştirme Analizi
                         </h2>
                     </div>
                     
                     <div class="flex-col flex-1 p-6 pt-3 relative z-10 flex">
-                        <p class="text-[11px] text-white/90 mb-4 leading-relaxed">Tüm borçlarınızı (<strong id="ref-kapama-tutar" class="text-white border-b border-white/40">₺0,00</strong>) kapatıp, yapılandırma amacıyla tek bir kredi çekerseniz:</p>
+                        <p class="text-[11px] text-white/95 font-medium mb-4 leading-relaxed drop-shadow-sm">Tüm borçlarınızı (<strong id="ref-kapama-tutar" class="text-white border-b border-white/50">₺0,00</strong>) kapatıp, yapılandırma amacıyla tek bir kredi çekerseniz:</p>
                         
                         <div class="flex gap-3 mb-4 mt-auto relative z-20">
-                            <div class="flex-1 bg-black/20 rounded-xl p-2.5 border border-white/10 focus-within:border-white/50 transition-colors shadow-inner">
-                                <label class="block text-white/80 text-[9px] uppercase tracking-widest font-bold mb-1">Yeni Faiz (%)</label>
+                            <div class="flex-1 bg-zinc-950/90 rounded-xl p-2.5 border border-white/15 focus-within:border-amber-300 transition-colors shadow-lg">
+                                <label class="block text-zinc-400 text-[9px] uppercase tracking-widest font-bold mb-1">Yeni Faiz (%)</label>
                                 <input type="number" step="0.01" id="ref-oran-input" class="w-full bg-transparent text-white text-base font-black focus:outline-none" value="3.50" oninput="runRefinanceSim()" />
                             </div>
-                            <div class="flex-1 bg-black/20 rounded-xl p-2.5 border border-white/10 focus-within:border-white/50 transition-colors shadow-inner">
-                                <label class="block text-white/80 text-[9px] uppercase tracking-widest font-bold mb-1">Yeni Vade (Ay)</label>
+                            <div class="flex-1 bg-zinc-950/90 rounded-xl p-2.5 border border-white/15 focus-within:border-amber-300 transition-colors shadow-lg">
+                                <label class="block text-zinc-400 text-[9px] uppercase tracking-widest font-bold mb-1">Yeni Vade (Ay)</label>
                                 <input type="number" id="ref-vade-input" class="w-full bg-transparent text-white text-base font-black focus:outline-none" value="24" oninput="runRefinanceSim()" />
                             </div>
                         </div>
 
-                        <div class="bg-black/20 shadow-inner rounded-xl p-3.5 border border-white/10">
+                        <div class="bg-zinc-950/90 shadow-lg rounded-xl p-3.5 border border-white/15">
                             <div class="flex justify-between items-center mb-1.5">
-                                <span class="text-[10px] text-white/90 font-bold uppercase tracking-wider">Yeni Aylık Taksit</span>
+                                <span class="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">Yeni Aylık Taksit</span>
                                 <span id="ref-yeni-taksit" class="text-sm font-black text-white">₺0,00</span>
                             </div>
                             <div class="flex justify-between items-center mb-3 pb-3 border-b border-white/10">
-                                <span class="text-[10px] text-white/90 font-bold uppercase tracking-wider">Yeni Toplam Çıkış</span>
-                                <span id="ref-yeni-toplam" class="text-xs font-bold text-white/90">₺0,00</span>
+                                <span class="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">Yeni Toplam Çıkış</span>
+                                <span id="ref-yeni-toplam" class="text-xs font-bold text-zinc-200">₺0,00</span>
                             </div>
-                            <div class="flex items-center justify-between h-7">
+                            <div class="flex items-center justify-between min-h-[32px] gap-2">
                                 <span class="text-xs font-black text-white">Net Durum (Fark):</span>
                                 <div id="ref-result-badge"></div>
                             </div>
@@ -463,6 +473,7 @@
                     </div>
                 </div>
                 
+                <!-- Enflasyon vs Reel Borç Analizi Kartı -->
                 <div data-tab="asistan" class="bg-[var(--k-card)] rounded-2xl border border-[var(--k-border)] shadow-xl relative overflow-hidden transition-all hover:border-amber-500/30 lg:col-span-3 flex flex-col h-full">
                     <div class="absolute -right-5 -bottom-10 opacity-[0.03] pointer-events-none">
                          <i class="fa-solid fa-fire-flame-curved text-[14rem]"></i>
@@ -569,22 +580,37 @@
         </main>
     </div>
 
-    <!-- Yeni Kredi Modal (Kehribar Tema) -->
+    <!-- Yeni Kredi Modal (Kehribar Tema - Tekli & Excel ile Toplu Ekle) -->
     <div id="temp-loan-modal" class="fixed inset-0 z-[2000] bg-black/70 backdrop-blur-md hidden flex-col items-center justify-center p-4">
-        <div class="bg-[var(--k-card)] w-full max-w-md max-h-[95vh] rounded-2xl border border-[var(--k-border)] shadow-2xl flex flex-col overflow-hidden animate-fade-in-scale">
+        <div class="bg-[var(--k-card)] w-full max-w-lg max-h-[95vh] rounded-2xl border border-[var(--k-border)] shadow-2xl flex flex-col overflow-hidden animate-fade-in-scale">
+            
+            <!-- Modal Başlığı -->
             <div class="px-6 py-4 border-b border-[var(--k-border)] flex justify-between items-center bg-[var(--k-input)]">
                 <h3 class="text-sm font-black text-[var(--k-text)] flex items-center gap-2">
                     <div class="w-6 h-6 rounded-md bg-[#ff9f0a]/20 flex items-center justify-center text-[#ff9f0a]">
                         <i data-lucide="plus-circle" class="w-4 h-4"></i>
                     </div>
-                    Yeni Kredi Simülasyonu
+                    Portföye Kredi Ekle
                 </h3>
                 <button onclick="closeTempLoanModal()" class="text-[var(--k-text-muted)] hover:text-orange-500 transition-colors p-1 rounded-md hover:bg-orange-500/10">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
+
+            <!-- Modal İçi Sekmeler -->
+            <div class="px-6 pt-4 shrink-0">
+                <div class="grid grid-cols-2 gap-1.5 bg-[var(--k-input)] p-1 rounded-xl border border-[var(--k-border)]">
+                    <button id="tab-btn-single" onclick="switchLoanModalTab('single')" class="py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all bg-[#ff9f0a] text-black shadow-sm flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-plus text-[10px]"></i> Tekli Ekle
+                    </button>
+                    <button id="tab-btn-excel" onclick="switchLoanModalTab('excel')" class="py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all text-[var(--k-text-muted)] hover:text-[var(--k-text)] flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-file-excel text-xs"></i> Excel ile Toplu Ekle
+                    </button>
+                </div>
+            </div>
             
-            <div class="p-6 space-y-4 overflow-y-auto">
+            <!-- SEKME 1: TEKLİ EKLE -->
+            <div id="modal-panel-single" class="p-6 space-y-4 overflow-y-auto">
                 <div class="bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-[11px] p-3 rounded-xl flex items-start gap-2.5 font-medium leading-relaxed shadow-sm">
                     <i data-lucide="zap" class="w-4 h-4 shrink-0 mt-0.5 text-amber-500"></i>
                     <p>Faiz oranını girdiğinizde <strong>Taksit</strong>; Taksit tutarını girdiğinizde bankanın uyguladığı <strong>Faiz Oranı</strong> otomatik hesaplanır. Kullandırım tarihi hesaplama doğruluğu için çok önemlidir.</p>
@@ -619,10 +645,80 @@
                     </div>
                 </div>
             </div>
+
+            <!-- SEKME 2: EXCEL İLE TOPLU EKLE -->
+            <div id="modal-panel-excel" class="hidden p-6 space-y-4 overflow-y-auto">
+                <!-- Adım 1: Şablon İndir -->
+                <div class="bg-[var(--k-input)] border border-[var(--k-border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h4 class="text-xs font-black text-[var(--k-text)] flex items-center gap-1.5">
+                            <span class="w-4 h-4 rounded-full bg-[#ff9f0a]/20 text-[#ff9f0a] text-[9px] flex items-center justify-center font-black">1</span>
+                            Excel Şablonunu İndirin
+                        </h4>
+                        <p class="text-[10px] text-[var(--k-text-muted)] mt-1 leading-relaxed">
+                            Örnek satırları içeren hazır şablonu indirip kredilerinizi doldurun. Sadece <strong>Faiz</strong> veya sadece <strong>Taksit</strong> girmeniz yeterlidir.
+                        </p>
+                    </div>
+                    <button onclick="downloadLoanExcelTemplate()" class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500/15 text-[#ff9f0a] border border-amber-500/30 hover:bg-[#ff9f0a] hover:text-black text-[11px] font-black transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-download"></i> Şablon İndir (.xlsx)
+                    </button>
+                </div>
+
+                <!-- Adım 2: Sürükle Bırak / Dosya Seç -->
+                <div id="excel-dropzone" onclick="document.getElementById('excel-file-input').click()" class="border-2 border-dashed border-[var(--k-border)] hover:border-[#ff9f0a] bg-[var(--k-bg)] rounded-xl p-6 text-center cursor-pointer transition-all group">
+                    <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleLoanExcelUpload(event)">
+                    <div class="w-11 h-11 rounded-xl bg-[#ff9f0a]/10 text-[#ff9f0a] flex items-center justify-center mx-auto mb-2.5 group-hover:scale-110 transition-transform border border-[#ff9f0a]/20">
+                        <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+                    </div>
+                    <p class="text-xs font-black text-[var(--k-text)]">2. Adım: Doldurduğunuz Excel'i Sürükleyin veya Seçin</p>
+                    <p class="text-[10px] text-[var(--k-text-muted)] mt-1">.xlsx, .xls ve .csv dosyaları desteklenir (Verileriniz tarayıcınızdan dışarı çıkmaz)</p>
+                </div>
+
+                <!-- Önizleme ve Kalıcılık Ayarı -->
+                <div id="excel-preview-area" class="hidden space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div id="excel-preview-summary" class="text-[11px] font-bold text-amber-500 flex items-center gap-1.5"></div>
+                        <button onclick="resetExcelImport()" class="text-[10px] font-bold text-[var(--k-text-muted)] hover:text-orange-500 transition-colors px-2 py-1 rounded bg-[var(--k-input)]">
+                            <i class="fa-solid fa-rotate-left mr-1"></i>Temizle
+                        </button>
+                    </div>
+
+                    <div class="max-h-44 overflow-y-auto rounded-xl border border-[var(--k-border)] bg-[var(--k-bg)] shadow-inner">
+                        <table class="w-full text-left text-[10px] border-collapse">
+                            <thead class="bg-[var(--k-input)] text-[var(--k-text-muted)] uppercase sticky top-0 z-10">
+                                <tr>
+                                    <th class="p-2.5 font-bold">Kredi Adı</th>
+                                    <th class="p-2.5 font-bold">Tarih</th>
+                                    <th class="p-2.5 font-bold text-right">Tutar</th>
+                                    <th class="p-2.5 font-bold text-center">Vade</th>
+                                    <th class="p-2.5 font-bold text-right">Faiz</th>
+                                </tr>
+                            </thead>
+                            <tbody id="excel-preview-tbody" class="divide-y divide-[var(--k-border)]/50 text-[var(--k-text)]"></tbody>
+                        </table>
+                    </div>
+
+                    <label class="flex items-center gap-3 cursor-pointer bg-[var(--k-input)] p-3.5 rounded-xl border border-[var(--k-border)] hover:border-[#ff9f0a]/40 transition-colors">
+                        <input type="checkbox" id="excel-save-permanent" class="dna-checkbox shrink-0" checked>
+                        <div>
+                            <span class="block text-[11px] font-black text-[var(--k-text)]">Kalıcı olarak portföye kaydet</span>
+                            <span class="block text-[9px] text-[var(--k-text-muted)] mt-0.5">İşaretli kalırsa sayfa yenilense de verileriniz silinmez ve Google girişi açıksa Drive'a yedeklenir.</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
             
-            <div class="px-6 py-4 border-t border-[var(--k-border)] bg-[var(--k-input)] flex justify-end gap-3">
+            <!-- Modal Alt Butonları -->
+            <div class="px-6 py-4 border-t border-[var(--k-border)] bg-[var(--k-input)] flex justify-end gap-3 shrink-0">
                 <button onclick="closeTempLoanModal()" class="px-5 py-2.5 rounded-xl text-xs font-bold text-[var(--k-text-muted)] hover:bg-[var(--k-hover)] border border-transparent hover:border-[var(--k-border)] transition-all">İptal Et</button>
-                <button onclick="saveTempLoan()" class="px-6 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-[#ff9f0a] to-[#d97c00] text-white hover:shadow-lg hover:shadow-[#ff9f0a]/30 transition-all flex items-center gap-2 transform hover:-translate-y-0.5"><i data-lucide="check-circle" class="w-4 h-4"></i> Analize Ekle</button>
+                
+                <button id="modal-submit-single" onclick="saveTempLoan()" class="px-6 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-[#ff9f0a] to-[#d97c00] text-white hover:shadow-lg hover:shadow-[#ff9f0a]/30 transition-all flex items-center gap-2 transform hover:-translate-y-0.5">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i> Analize Ekle
+                </button>
+                
+                <button id="modal-submit-excel" onclick="importExcelLoans()" disabled class="hidden px-6 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-[#ff9f0a] to-[#d97c00] text-white disabled:opacity-40 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-[#ff9f0a]/30 transition-all items-center gap-2">
+                    <i class="fa-solid fa-file-import"></i> <span id="modal-submit-excel-text">Portföye Aktar</span>
+                </button>
             </div>
         </div>
     </div>
@@ -630,7 +726,7 @@
     <div id="pdf-template-wrapper"></div>
 
     <script type="module">
-        // GEREKLİ FIREBASE MODÜLLERİ (Blogla Aynı Ayarlar)
+        // GEREKLİ FIREBASE MODÜLLERİ
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
 
@@ -646,7 +742,7 @@
         const auth = getAuth(app);
         const provider = new GoogleAuthProvider();
         
-        // ÖNEMLİ: Google Drive Dosya Oluşturma ve Düzenleme İzni (Scope)
+        // Google Drive Dosya Oluşturma ve Düzenleme İzni (Scope)
         provider.addScope('https://www.googleapis.com/auth/drive.file');
 
         let googleAccessToken = sessionStorage.getItem('vhesap_gdrive_token');
@@ -666,11 +762,9 @@
                 document.getElementById("userPhoto").src = user.photoURL;
                 document.getElementById("userName").innerText = user.displayName;
                 
-                // Eğer sayfa yenilendiyse ve token duruyorsa otomatik yedeklemeyi tetikle
                 if (googleAccessToken) {
                     window.triggerAutoBackup();
                 } else {
-                    // Sayfa yenilendiğinde Google API token'ı kaybolabilir, durum ikonunu güncelle
                     document.getElementById('syncStatus').innerHTML = '<i class="fa-solid fa-cloud"></i> BAĞLI';
                     document.getElementById('syncStatus').className = 'text-[8px] text-gray-400 font-bold tracking-wider uppercase';
                 }
@@ -693,15 +787,15 @@
                 
                 if (credential && credential.accessToken) {
                     googleAccessToken = credential.accessToken;
-                    sessionStorage.setItem('vhesap_gdrive_token', googleAccessToken); // Geçici sakla
+                    sessionStorage.setItem('vhesap_gdrive_token', googleAccessToken);
                 }
                 
-                showToast("Google ile giriş yapıldı.");
-                window.triggerAutoBackup(); // Giriş sonrası ilk yedeği al
+                window.showToast("Google ile giriş yapıldı.");
+                window.triggerAutoBackup();
             } catch (error) {
                 console.error("Giriş hatası:", error);
                 if (error.code !== 'auth/popup-closed-by-user' && error.code !== 'auth/cancelled-popup-request') {
-                    showToast("Giriş işlemi iptal edildi veya başarısız.");
+                    window.showToast("Giriş işlemi iptal edildi veya başarısız.");
                 }
             }
         };
@@ -710,7 +804,7 @@
         document.getElementById("googleLogoutBtn").onclick = async () => {
             try {
                 await signOut(auth);
-                showToast("Güvenli çıkış yapıldı.");
+                window.showToast("Güvenli çıkış yapıldı.");
             } catch (error) {
                 console.error(error);
             }
@@ -718,7 +812,7 @@
 
         // GOOGLE DRIVE OTOMATİK YEDEKLEME SİSTEMİ
         window.triggerAutoBackup = () => {
-            if (!currentUser || !googleAccessToken) return; // Kullanıcı veya token yoksa iptal et
+            if (!currentUser || !googleAccessToken) return;
             
             const syncStatus = document.getElementById('syncStatus');
             if (syncStatus) {
@@ -728,16 +822,14 @@
 
             if (window.autoSyncTimer) clearTimeout(window.autoSyncTimer);
             
-            // Veri çok hızlı değişirse sistemi yormamak için 2.5 saniye debounce (gecikme) süresi
             window.autoSyncTimer = setTimeout(async () => {
                 await executeDriveBackup();
             }, 2500);
         };
 
         async function executeDriveBackup() {
-            // Yedeklenecek veriler paketleniyor
             const dataToBackup = {
-                krediler: localStorage.getItem('vhesap_saved_krediler') || localStorage.getItem('vhesap_loans_dna') || "[]",
+                krediler: localStorage.getItem(globalActiveStorageKey || 'vhesap_saved_krediler') || localStorage.getItem('vhesap_loans_dna') || "[]",
                 gelir: localStorage.getItem('vanaliz_income') || "0",
                 tema: localStorage.getItem('vhesap_global_theme') || "dark",
                 son_guncelleme: new Date().toISOString()
@@ -749,7 +841,6 @@
             };
 
             try {
-                // 1. Kullanıcının Drive'ında daha önce oluşturduğumuz yedek dosyası var mı kontrol edelim
                 let searchRes = await fetch('https://www.googleapis.com/drive/v3/files?q=name="vhesap_vanaliz_yedek.json" and trashed=false', {
                     headers: { 'Authorization': 'Bearer ' + googleAccessToken }
                 });
@@ -762,7 +853,6 @@
                     fileId = searchData.files[0].id;
                 }
 
-                // 2. Dosya varsa Üzerine Yaz (PATCH), Yoksa Yeni Oluştur (POST)
                 let uploadUrl = fileId 
                     ? `https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=multipart` 
                     : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
@@ -786,9 +876,9 @@
                     body: body
                 });
                 
-                if(response.ok) {
+                if (response.ok) {
                     const syncStatus = document.getElementById('syncStatus');
-                    if(syncStatus) {
+                    if (syncStatus) {
                         syncStatus.innerHTML = '<i class="fa-solid fa-cloud-check"></i> EŞİTLENDİ';
                         syncStatus.className = 'text-[8px] text-green-500 font-bold tracking-wider uppercase';
                     }
@@ -798,31 +888,30 @@
             } catch (err) {
                 console.error("Yedekleme başarısız:", err);
                 const syncStatus = document.getElementById('syncStatus');
-                if(syncStatus) {
+                if (syncStatus) {
                     syncStatus.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> HATA';
                     syncStatus.className = 'text-[8px] text-red-500 font-bold tracking-wider uppercase';
                 }
                 
-                // Eğer Token zaman aşımına uğramışsa temizle
-                if(err.message.includes('401') || err.message.includes('erişim')) {
+                if (err.message.includes('401') || err.message.includes('erişim')) {
                     sessionStorage.removeItem('vhesap_gdrive_token');
                     googleAccessToken = null;
                 }
             }
         }
 
-        // ESKİ JS MANTIKLARI (Tüm yapı global window nesnesine aktarıldı)
+        // SEKME VE ANALİTİK YÖNETİMİ
         window.switchTab = (tabId) => {
             document.body.setAttribute('data-active-tab', tabId);
             document.querySelectorAll('.nav-btn').forEach(btn => {
-                if(btn.getAttribute('data-target') === tabId) {
+                if (btn.getAttribute('data-target') === tabId) {
                     btn.classList.add('active');
                 } else {
                     btn.classList.remove('active');
                 }
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            if(typeof trackEvent === 'function') { trackEvent('tab_switch', { tab: tabId }); }
+            if (typeof trackEvent === 'function') { trackEvent('tab_switch', { tab: tabId }); }
         };
 
         function trackEvent(eventName, params = {}) {
@@ -835,24 +924,24 @@
                 
                 if (typeof gtag === 'function') gtag('event', eventName, params);
                 
-                const today = new Date().toISOString().split('T')[0];
+                const todayStr = new Date().toISOString().split('T')[0];
                 const rawStats = localStorage.getItem('vhesap_analytics_stats') || '{}';
                 let stats = JSON.parse(rawStats);
                 
-                if (!stats[today]) {
-                    stats[today] = { users: 1, calculations: 0, ad_impressions: 0, ad_clicks: 0, affiliate_clicks: 0, pdf_downloads: 0, modules: {}, events: {} };
+                if (!stats[todayStr]) {
+                    stats[todayStr] = { users: 1, calculations: 0, ad_impressions: 0, ad_clicks: 0, affiliate_clicks: 0, pdf_downloads: 0, modules: {}, events: {} };
                 }
                 
                 if (eventName === 'calculation_complete') {
-                    stats[today].calculations++;
+                    stats[todayStr].calculations++;
                     let mod = params.module || 'vanaliz_genel';
-                    stats[today].modules[mod] = (stats[today].modules[mod] || 0) + 1;
-                } else if (eventName === 'ad_impression') stats[today].ad_impressions++;
-                else if (eventName === 'ad_click') stats[today].ad_clicks++;
-                else if (eventName === 'affiliate_click') stats[today].affiliate_clicks++;
-                else if (eventName === 'payment_plan_download_pdf') stats[today].pdf_downloads++;
+                    stats[todayStr].modules[mod] = (stats[todayStr].modules[mod] || 0) + 1;
+                } else if (eventName === 'ad_impression') stats[todayStr].ad_impressions++;
+                else if (eventName === 'ad_click') stats[todayStr].ad_clicks++;
+                else if (eventName === 'affiliate_click') stats[todayStr].affiliate_clicks++;
+                else if (eventName === 'payment_plan_download_pdf') stats[todayStr].pdf_downloads++;
                 
-                stats[today].events[eventName] = (stats[today].events[eventName] || 0) + 1;
+                stats[todayStr].events[eventName] = (stats[todayStr].events[eventName] || 0) + 1;
                 localStorage.setItem('vhesap_analytics_stats', JSON.stringify(stats));
             } catch(e) { console.warn("Analytics error", e); }
         }
@@ -875,7 +964,7 @@
                 
                 setTimeout(() => trackEvent('ad_impression', { placement: placement }), 200);
 
-                if(ad.type === 'AdSense') {
+                if (ad.type === 'AdSense') {
                     return `<div class="w-full my-2 text-center" onclick="trackEvent('ad_click', { type: 'adsense', placement: '${placement}' })">${ad.scriptCode}</div>`;
                 } else {
                     let cleanDesc = ad.description ? ad.description.replace(/<[^>]*>?/gm, '') : '';
@@ -920,6 +1009,7 @@
             window.gtagTrack('time_spent', 'Engagement', window.location.pathname, timeSpent);
         });
 
+        // TEMEL DEĞİŞKENLER VE YARDIMCI FONKSİYONLAR
         const VERGI_CARPANI = 1.30;
         let globalIncome = 0;
         let activeLoans = []; 
@@ -957,12 +1047,15 @@
         
         const normalizeToISO = (dateStr) => {
             if (!dateStr) return today.toISOString().slice(0, 10);
+            if (dateStr instanceof Date && !isNaN(dateStr.getTime())) {
+                return `${dateStr.getFullYear()}-${String(dateStr.getMonth()+1).padStart(2,'0')}-${String(dateStr.getDate()).padStart(2,'0')}`;
+            }
             let ds = dateStr.toString().trim();
             
             if (ds.match(/^\d{4}-\d{2}-\d{2}$/)) return ds;
 
-            if (ds.includes('.') || ds.includes('/')) {
-                let parts = ds.split(/[./]/);
+            if (ds.includes('.') || ds.includes('/') || ds.includes('-')) {
+                let parts = ds.split(/[./-]/);
                 if (parts.length === 3) {
                     if (parts[0].length === 4) return `${parts[0]}-${parts[1].padStart(2, '0')}-${parts[2].padStart(2, '0')}`;
                     if (parts[2].length === 4) return `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
@@ -983,13 +1076,15 @@
             const toast = document.getElementById('toast-container');
             document.getElementById('toast-message').innerText = msg;
             toast.style.transform = 'translate(-50%, 0)'; toast.style.opacity = '1';
-            setTimeout(() => { toast.style.transform = 'translate(-50%, -20px)'; toast.style.opacity = '0'; }, 3000);
+            setTimeout(() => { toast.style.transform = 'translate(-50%, -20px)'; toast.style.opacity = '0'; }, 3200);
         };
 
+        // BAŞLATMA
         window.onload = () => {
             window.initTheme();
             window.loadIncome();
             window.loadLoansFromLocalStorage();
+            window.initExcelDropzone();
             window.calculateEngine();
             lucide.createIcons();
             
@@ -1023,8 +1118,6 @@
             localStorage.setItem('vanaliz_income', globalIncome);
             document.getElementById('income-input').value = globalIncome > 0 ? new Intl.NumberFormat('tr-TR').format(globalIncome) : '';
             window.calculateEngine();
-            
-            // Kullanıcı veri değiştirdi, yedeklemeyi tetikle (sadece giriş yapmışsa çalışır)
             window.triggerAutoBackup(); 
         };
 
@@ -1048,7 +1141,7 @@
                 }
             }
 
-            if(foundData) {
+            if (foundData) {
                 try { 
                     let parsed = JSON.parse(foundData); 
                     if (Array.isArray(parsed)) { 
@@ -1081,6 +1174,7 @@
                     oran: parseNumber(l.oran || l.faiz || l.faizOrani || l.aylikFaiz || l.rate || (l.hesapOzeti && l.hesapOzeti.faizOrani)),
                     tarih: normalizedDate, 
                     esnekKurallar: l.esnekKurallar || l.hesapOzeti || {}, 
+                    esnekKurRules: l.esnekKurRules || l.esnekKurallar || {},
                     savedPlan: customPlan,
                     isSelected: true, 
                     isTemporary: false
@@ -1088,17 +1182,21 @@
             }).filter(l => l.tutar > 0 && (l.vade > 0 || (l.savedPlan && l.savedPlan.length > 0)));
         };
 
+        // YENİ KREDİ MODALI (TEKLİ & EXCEL)
         window.openTempLoanModal = () => {
             trackEvent('payment_plan_open', { module: 'vanaliz_new_loan' });
             document.getElementById('temp-loan-modal').classList.remove('hidden');
             document.getElementById('temp-loan-modal').classList.add('flex');
             document.getElementById('temp-tarih').value = today.toISOString().slice(0, 10);
-            window.calcTempTaksit(); 
+            window.switchLoanModalTab('single');
+            window.calcTempTaksit();
+            lucide.createIcons();
         };
 
         window.closeTempLoanModal = () => {
             document.getElementById('temp-loan-modal').classList.add('hidden');
             document.getElementById('temp-loan-modal').classList.remove('flex');
+            window.resetExcelImport();
         };
 
         window.calcTempTaksit = () => {
@@ -1118,15 +1216,7 @@
             const taksit = parseFloat(document.getElementById('temp-taksit').value) || 0;
 
             if (tutar > 0 && vade > 0 && taksit > 0) {
-                if (taksit * vade <= tutar) { document.getElementById('temp-oran').value = "0.00"; return; }
-                let low = 0.0, high = 1.0, guess = 0.05;
-                for (let i = 0; i < 50; i++) {
-                    guess = (low + high) / 2;
-                    let calcPmt = tutar * (guess * Math.pow(1 + guess, vade)) / (Math.pow(1 + guess, vade) - 1);
-                    if (Math.abs(calcPmt - taksit) < 0.001) break;
-                    if (calcPmt > taksit) { high = guess; } else { low = guess; }
-                }
-                document.getElementById('temp-oran').value = ((guess / VERGI_CARPANI) * 100).toFixed(2);
+                document.getElementById('temp-oran').value = solveRateFromPmt(tutar, vade, taksit).toFixed(2);
             }
         };
 
@@ -1135,7 +1225,7 @@
             const tutar = parseFloat(document.getElementById('temp-tutar').value) || 0;
             const vade = parseInt(document.getElementById('temp-vade').value) || 0;
             
-            if(tutar <= 0 || vade <= 0 || isNaN(tutar) || isNaN(vade)) { 
+            if (tutar <= 0 || vade <= 0 || isNaN(tutar) || isNaN(vade)) { 
                 trackEvent('calculation_error', { module: 'vanaliz', error_type: 'invalid_temp_loan_inputs' });
                 window.showToast("Tutar ve vade sıfırdan büyük olmalıdır."); 
                 return; 
@@ -1146,22 +1236,381 @@
             activeLoans.unshift({
                 id: 'temp_' + Date.now(), 
                 isim: document.getElementById('temp-isim').value || 'Geçici Kredi', 
-                tutar: tutar, vade: vade, 
+                tutar: tutar, 
+                vade: vade, 
                 oran: parseFloat(document.getElementById('temp-oran').value) || 0, 
                 tarih: normalizeToISO(rawTarih),
-                esnekKurRules: {}, savedPlan: null, isSelected: true, isTemporary: true
+                esnekKurRules: {}, 
+                savedPlan: null, 
+                isSelected: true, 
+                isTemporary: true
             });
             window.calculateEngine(); 
             window.closeTempLoanModal(); 
             window.showToast("Geçici kredi analize dahil edildi.");
-            
-            // Veri güncellendiği için yedeklemeyi tetikle
             window.triggerAutoBackup(); 
         };
 
+        // --- EXCEL TOPLU KREDİ YÜKLEME VE ŞABLON SİSTEMİ ---
+        let pendingExcelLoans = [];
+
+        // Modal içi Tekli / Excel sekme geçişi
+        window.switchLoanModalTab = (tab) => {
+            const isSingle = tab === 'single';
+            document.getElementById('modal-panel-single').classList.toggle('hidden', !isSingle);
+            document.getElementById('modal-panel-excel').classList.toggle('hidden', isSingle);
+            
+            document.getElementById('modal-submit-single').classList.toggle('hidden', !isSingle);
+            document.getElementById('modal-submit-single').classList.toggle('flex', isSingle);
+            document.getElementById('modal-submit-excel').classList.toggle('hidden', isSingle);
+            document.getElementById('modal-submit-excel').classList.toggle('flex', !isSingle);
+
+            const btnSingle = document.getElementById('tab-btn-single');
+            const btnExcel = document.getElementById('tab-btn-excel');
+            if (isSingle) {
+                btnSingle.className = "py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all bg-[#ff9f0a] text-black shadow-sm flex items-center justify-center gap-1.5";
+                btnExcel.className = "py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all text-[var(--k-text-muted)] hover:text-[var(--k-text)] flex items-center justify-center gap-1.5";
+            } else {
+                btnExcel.className = "py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all bg-[#ff9f0a] text-black shadow-sm flex items-center justify-center gap-1.5";
+                btnSingle.className = "py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all text-[var(--k-text-muted)] hover:text-[var(--k-text)] flex items-center justify-center gap-1.5";
+            }
+        };
+
+        // Sürükle-bırak olaylarını bağlar
+        window.initExcelDropzone = () => {
+            const dz = document.getElementById('excel-dropzone');
+            if (!dz) return;
+
+            ['dragenter', 'dragover'].forEach(evtName => {
+                dz.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dz.classList.add('border-[#ff9f0a]', 'bg-[#ff9f0a]/5');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(evtName => {
+                dz.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dz.classList.remove('border-[#ff9f0a]', 'bg-[#ff9f0a]/5');
+                });
+            });
+
+            dz.addEventListener('drop', (e) => {
+                const files = e.dataTransfer?.files;
+                if (files && files.length > 0) {
+                    processExcelFile(files[0]);
+                }
+            });
+        };
+
+        // Örnek satırlı hazır Excel şablonunu oluşturur ve indirir
+        window.downloadLoanExcelTemplate = () => {
+            if (typeof XLSX === 'undefined') {
+                window.showToast("Excel kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin.");
+                return;
+            }
+            try {
+                const templateData = [
+                    {
+                        "Kredi Adı": "İhtiyaç Kredisi (Örnek 1)",
+                        "Kullandırım Tarihi (GG.AA.YYYY)": "15.05.2026",
+                        "Ana Tutar (TL)": 150000,
+                        "Vade (Ay)": 12,
+                        "Aylık Faiz (%)": 3.49,
+                        "Aylık Taksit (TL) - Opsiyonel": ""
+                    },
+                    {
+                        "Kredi Adı": "Araç Kredisi (Örnek 2 - Taksitten Faiz Bul)",
+                        "Kullandırım Tarihi (GG.AA.YYYY)": "01.02.2026",
+                        "Ana Tutar (TL)": 400000,
+                        "Vade (Ay)": 24,
+                        "Aylık Faiz (%)": "",
+                        "Aylık Taksit (TL) - Opsiyonel": 28500
+                    }
+                ];
+
+                const ws = XLSX.utils.json_to_sheet(templateData);
+                ws['!cols'] = [{ wch: 36 }, { wch: 30 }, { wch: 16 }, { wch: 12 }, { wch: 16 }, { wch: 30 }];
+
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, "Portfoy_Sablon");
+                XLSX.writeFile(wb, "Vanaliz_Portfoy_Sablonu.xlsx");
+
+                window.showToast("Excel şablonu indirildi.");
+                window.gtagTrack('feature_use', 'Vanaliz', 'Download_Excel_Template');
+            } catch (err) {
+                console.error("Şablon oluşturma hatası:", err);
+                window.showToast("Şablon oluşturulurken bir hata oluştu.");
+            }
+        };
+
+        // Excel seri tarih numarasını (ör. 46157) veya metni ISO (YYYY-AA-GG) formatına çevirir
+        function excelDateToISO(val) {
+            if (val === undefined || val === null || val === '') return today.toISOString().slice(0, 10);
+            if (typeof val === 'number' && val > 20000) {
+                const dateObj = new Date(Math.round((val - 25569) * 86400 * 1000));
+                return `${dateObj.getUTCFullYear()}-${String(dateObj.getUTCMonth() + 1).padStart(2, '0')}-${String(dateObj.getUTCDate()).padStart(2, '0')}`;
+            }
+            return normalizeToISO(val);
+        }
+
+        // Taksitten aylık net faiz oranını ikili arama (binary search) ile çözer
+        function solveRateFromPmt(tutar, vade, taksit) {
+            if (tutar <= 0 || vade <= 0 || taksit <= 0 || taksit * vade <= tutar) return 0;
+            let low = 0.0, high = 1.0, guess = 0.05;
+            for (let i = 0; i < 60; i++) {
+                guess = (low + high) / 2;
+                let calcPmt = tutar * (guess * Math.pow(1 + guess, vade)) / (Math.pow(1 + guess, vade) - 1);
+                if (Math.abs(calcPmt - taksit) < 0.001) break;
+                if (calcPmt > taksit) high = guess; else low = guess;
+            }
+            return parseFloat(((guess / VERGI_CARPANI) * 100).toFixed(2));
+        }
+
+        // Türkçe karakter ve boşluklara duyarsız başlık eşleştirici
+        function normalizeHeaderKey(str) {
+            return (str || '').toString()
+                .toLocaleLowerCase('tr-TR')
+                .replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g')
+                .replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c')
+                .replace(/[^a-z0-9]/g, '');
+        }
+
+        function findRowValue(row, candidates) {
+            const keys = Object.keys(row);
+            for (let cand of candidates) {
+                let exact = keys.find(k => normalizeHeaderKey(k) === cand);
+                if (exact !== undefined && row[exact] !== "") return row[exact];
+            }
+            for (let cand of candidates) {
+                let partial = keys.find(k => normalizeHeaderKey(k).includes(cand));
+                if (partial !== undefined && row[partial] !== "") return row[partial];
+            }
+            return "";
+        }
+
+        // Dosya seçiciden gelen dosyayı işler
+        window.handleLoanExcelUpload = (event) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            processExcelFile(file);
+        };
+
+        // Excel / CSV dosyasını tarayıcı içinde okur ve doğrular
+        function processExcelFile(file) {
+            if (typeof XLSX === 'undefined') {
+                window.showToast("Excel kütüphanesi yüklenemedi.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    const firstSheetName = workbook.SheetNames[0];
+                    const firstSheet = workbook.Sheets[firstSheetName];
+                    const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+
+                    pendingExcelLoans = [];
+                    let skippedCount = 0;
+
+                    rows.forEach((row, idx) => {
+                        // Tamamen boş satırları atla
+                        const hasAnyData = Object.values(row).some(v => v !== null && v !== undefined && v.toString().trim() !== "");
+                        if (!hasAnyData) return;
+
+                        const rawIsim = findRowValue(row, ['krediadi', 'isim', 'ad', 'aciklama', 'not', 'kredi']);
+                        const rawTarih = findRowValue(row, ['kullandirimtarihi', 'baslangictarihi', 'cekilistarihi', 'tarih', 'date']);
+                        const rawTutar = findRowValue(row, ['anatutar', 'kreditutari', 'anapara', 'tutar', 'miktar', 'amount']);
+                        const rawVade = findRowValue(row, ['vade', 'taksitsayisi', 'ay', 'months']);
+                        const rawOran = findRowValue(row, ['aylikfaiz', 'faizorani', 'faiz', 'oran', 'rate']);
+                        const rawTaksit = findRowValue(row, ['ayliktaksit', 'taksittutari', 'taksit', 'odeme']);
+
+                        const tutar = parseNumber(rawTutar);
+                        const vade = parseInt(parseNumber(rawVade), 10);
+                        let oran = parseNumber(rawOran);
+                        const taksit = parseNumber(rawTaksit);
+                        let rateAutoSolved = false;
+
+                        if (tutar <= 0 || vade <= 0 || isNaN(tutar) || isNaN(vade)) {
+                            skippedCount++;
+                            return;
+                        }
+
+                        // Kullanıcı faiz yerine sadece taksit girdiyse faiz oranını otomatik bul
+                        if ((rawOran === "" || oran <= 0) && taksit > 0) {
+                            oran = solveRateFromPmt(tutar, vade, taksit);
+                            rateAutoSolved = true;
+                        }
+
+                        pendingExcelLoans.push({
+                            id: 'xls_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 1000),
+                            isim: rawIsim ? rawIsim.toString().trim() : `Excel Kredisi #${pendingExcelLoans.length + 1}`,
+                            tarih: excelDateToISO(rawTarih),
+                            tutar: tutar,
+                            vade: vade,
+                            oran: oran >= 0 ? oran : 0,
+                            _rateAutoSolved: rateAutoSolved
+                        });
+                    });
+
+                    renderExcelPreview(file.name, skippedCount);
+                } catch (err) {
+                    console.error("Excel okuma hatası:", err);
+                    window.showToast("Dosya okunamadı. Lütfen şablona uygun .xlsx, .xls veya .csv dosyası yükleyin.");
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // Okunan satırların önizleme tablosunu oluşturur
+        function renderExcelPreview(fileName, skippedCount) {
+            const previewArea = document.getElementById('excel-preview-area');
+            const summaryEl = document.getElementById('excel-preview-summary');
+            const tbody = document.getElementById('excel-preview-tbody');
+            const submitBtn = document.getElementById('modal-submit-excel');
+            const submitText = document.getElementById('modal-submit-excel-text');
+
+            if (pendingExcelLoans.length === 0) {
+                previewArea.classList.add('hidden');
+                submitBtn.disabled = true;
+                submitText.innerText = "Portföye Aktar";
+                window.showToast("Geçerli kredi satırı bulunamadı. Tutar ve Vade alanlarını kontrol edin.");
+                return;
+            }
+
+            let summaryHtml = `<i class="fa-solid fa-circle-check text-green-500"></i> <span>${pendingExcelLoans.length} kredi hazır</span>`;
+            if (skippedCount > 0) {
+                summaryHtml += ` <span class="text-orange-500 text-[10px]">(${skippedCount} eksik satır atlandı)</span>`;
+            }
+            summaryEl.innerHTML = summaryHtml;
+
+            tbody.innerHTML = pendingExcelLoans.map(l => {
+                const dateTR = l.tarih.split('-').reverse().join('.');
+                const autoBadge = l._rateAutoSolved
+                    ? `<span class="ml-1 text-[8px] px-1 py-0.5 rounded bg-amber-500/20 text-amber-500 font-bold" title="Taksitten otomatik hesaplandı">OTO</span>`
+                    : '';
+                return `
+                    <tr class="hover:bg-[var(--k-hover)] transition-colors">
+                        <td class="p-2.5 font-bold truncate max-w-[140px]" title="${l.isim}">${l.isim}</td>
+                        <td class="p-2.5 text-[var(--k-text-muted)] whitespace-nowrap">${dateTR}</td>
+                        <td class="p-2.5 text-right font-black whitespace-nowrap">${formatMoney(l.tutar)}</td>
+                        <td class="p-2.5 text-center whitespace-nowrap">${l.vade} Ay</td>
+                        <td class="p-2.5 text-right font-bold text-[#ff9f0a] whitespace-nowrap">%${l.oran.toFixed(2)}${autoBadge}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            previewArea.classList.remove('hidden');
+            submitBtn.disabled = false;
+            submitText.innerText = `Portföye Aktar (${pendingExcelLoans.length})`;
+            window.showToast(`"${fileName}" dosyasından ${pendingExcelLoans.length} kredi okundu.`);
+        }
+
+        // Excel yükleme önizlemesini sıfırlar
+        window.resetExcelImport = () => {
+            pendingExcelLoans = [];
+            const fileInput = document.getElementById('excel-file-input');
+            if (fileInput) fileInput.value = "";
+            const previewArea = document.getElementById('excel-preview-area');
+            if (previewArea) previewArea.classList.add('hidden');
+            const tbody = document.getElementById('excel-preview-tbody');
+            if (tbody) tbody.innerHTML = "";
+            const submitBtn = document.getElementById('modal-submit-excel');
+            if (submitBtn) submitBtn.disabled = true;
+            const submitText = document.getElementById('modal-submit-excel-text');
+            if (submitText) submitText.innerText = "Portföye Aktar";
+        };
+
+        // Önizlenen kredileri portföye (ve istenirse kalıcı depolamaya) aktarır
+        window.importExcelLoans = () => {
+            if (!pendingExcelLoans || pendingExcelLoans.length === 0) return;
+
+            const isPermanent = document.getElementById('excel-save-permanent')?.checked ?? true;
+            const importedCount = pendingExcelLoans.length;
+
+            // Kalıcı kayıt için yeni objeleri hazırla
+            const newLoansToPersist = [];
+
+            // Listede Excel'deki sırayla üstte görünmeleri için tersten unshift yapıyoruz
+            [...pendingExcelLoans].reverse().forEach(item => {
+                const loanObj = {
+                    id: item.id,
+                    isim: item.isim,
+                    tutar: item.tutar,
+                    vade: item.vade,
+                    oran: item.oran,
+                    tarih: item.tarih,
+                    esnekKurallar: {},
+                    esnekKurRules: {},
+                    savedPlan: null,
+                    isSelected: true,
+                    isTemporary: !isPermanent
+                };
+                activeLoans.unshift(loanObj);
+
+                if (isPermanent) {
+                    newLoansToPersist.unshift({
+                        id: loanObj.id,
+                        isim: loanObj.isim,
+                        tutar: loanObj.tutar,
+                        vade: loanObj.vade,
+                        oran: loanObj.oran,
+                        tarih: loanObj.tarih,
+                        esnekKurallar: {},
+                        savedPlan: null
+                    });
+                }
+            });
+
+            if (isPermanent) {
+                try {
+                    const storageKey = globalActiveStorageKey || 'vhesap_saved_krediler';
+                    globalActiveStorageKey = storageKey;
+
+                    const raw = localStorage.getItem(storageKey);
+                    if (!raw) {
+                        localStorage.setItem(storageKey, JSON.stringify(newLoansToPersist));
+                    } else {
+                        let parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            parsed = [...newLoansToPersist, ...parsed];
+                            localStorage.setItem(storageKey, JSON.stringify(parsed));
+                        } else if (parsed && typeof parsed === 'object') {
+                            let arrayKey = Object.keys(parsed).find(k => Array.isArray(parsed[k]));
+                            if (arrayKey) {
+                                parsed[arrayKey] = [...newLoansToPersist, ...parsed[arrayKey]];
+                                localStorage.setItem(storageKey, JSON.stringify(parsed));
+                            } else {
+                                localStorage.setItem('vhesap_saved_krediler', JSON.stringify(newLoansToPersist));
+                                globalActiveStorageKey = 'vhesap_saved_krediler';
+                            }
+                        }
+                    }
+                } catch (err) {
+                    console.error("Kalıcı kayıt hatası:", err);
+                    window.showToast("Krediler eklendi ancak yerel depolama kaydedilirken hata oluştu.");
+                }
+            }
+
+            window.calculateEngine();
+            window.closeTempLoanModal();
+            window.showToast(
+                isPermanent
+                    ? `${importedCount} kredi portföye kalıcı olarak aktarıldı.`
+                    : `${importedCount} geçici kredi analize dahil edildi.`
+            );
+            window.gtagTrack('feature_use', 'Vanaliz', 'Import_Excel_Loans', importedCount);
+            window.triggerAutoBackup();
+        };
+
+        // PORTFÖY SEÇİM VE SİLME
         window.toggleLoanSelection = (id) => {
             const loan = activeLoans.find(l => l.id === id);
-            if(loan) { loan.isSelected = !loan.isSelected; window.calculateEngine(); }
+            if (loan) { loan.isSelected = !loan.isSelected; window.calculateEngine(); }
         };
 
         window.removeLoan = (id) => {
@@ -1176,9 +1625,9 @@
                         rawData = rawData.filter(l => (l.id || l.krediId || l.uuid) !== id);
                         localStorage.setItem(globalActiveStorageKey, JSON.stringify(rawData));
                         window.showToast("Kredi yerel veritabanından kalıcı olarak silindi.");
-                    } else if (typeof rawData === 'object') {
+                    } else if (typeof rawData === 'object' && rawData !== null) {
                         let arrayKey = Object.keys(rawData).find(k => Array.isArray(rawData[k]));
-                        if(arrayKey) {
+                        if (arrayKey) {
                             rawData[arrayKey] = rawData[arrayKey].filter(l => (l.id || l.krediId || l.uuid) !== id);
                             localStorage.setItem(globalActiveStorageKey, JSON.stringify(rawData));
                             window.showToast("Kredi yerel veritabanından kalıcı olarak silindi.");
@@ -1189,17 +1638,17 @@
                 window.showToast("Geçici kredi listeden kaldırıldı.");
             }
             
-            // Veri silindiği için Drive yedeğini güncelle
             window.triggerAutoBackup(); 
         };
 
+        // ANA HESAPLAMA MOTORU
         window.calculateEngine = function() {
             trackEvent('calculation_start', { module: 'vanaliz' });
             
             summary = { kalanAnapara: 0, taksit: 0, kalanOdeme: 0, ortVade: 0, ortOran: 0 };
             let totalWeightedVade = 0, totalWeightedOran = 0;
             let selectedLoans = [];
-            window.globalCashFlows = []; // Gelecekteki Taksit nakit akışları dizisi
+            window.globalCashFlows = [];
 
             if (activeLoans.length === 0) {
                 trackEvent('calculation_error', { module: 'vanaliz', error_type: 'empty_portfolio' });
@@ -1238,9 +1687,9 @@
                         let faizVergiToplam = faizOdeme + vergiOdeme;
                         
                         let anaparaOdeme = standartTaksit - faizVergiToplam;
-                        if(anaparaOdeme < 0) anaparaOdeme = 0;
+                        if (anaparaOdeme < 0) anaparaOdeme = 0;
                         currBal -= anaparaOdeme;
-                        if(currBal < 0.01) currBal = 0;
+                        if (currBal < 0.01) currBal = 0;
                         
                         generatedPlan.push({ 
                             ay: i, 
@@ -1303,7 +1752,6 @@
                     totalWeightedVade += (loan._kalanVade * loan._kalanAnapara);
                     totalWeightedOran += (loan.oran * loan._kalanAnapara);
                     
-                    // Gelecek ayların nakit akışlarını topla
                     for (let i = passedMonthsCount; i < loan._plan.length; i++) {
                         let p = loan._plan[i];
                         let futureIndex = i - passedMonthsCount; 
@@ -1331,7 +1779,7 @@
             window.runRefinanceSim();
             window.runInflationSim();
             
-            if(document.getElementById('lumpsum-input').value) window.runDebtClosureSim(document.getElementById('lumpsum-input').value);
+            if (document.getElementById('lumpsum-input').value) window.runDebtClosureSim(document.getElementById('lumpsum-input').value);
             
             trackEvent('calculation_complete', { module: 'vanaliz', active_loans: selectedLoans.length });
         };
@@ -1340,8 +1788,8 @@
             const container = document.getElementById('dna-loans-container');
             container.innerHTML = '';
             
-            if(activeLoans.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 px-4 bg-[var(--k-input)] rounded-xl border border-[var(--k-border)] border-dashed mt-2"><i data-lucide="database" class="w-10 h-10 mx-auto text-[var(--k-text-muted)] mb-3 opacity-40"></i><p class="text-[var(--k-text-muted)] text-xs font-bold leading-relaxed">Veri bulunamadı.<br><span class="font-normal">Hesaplayıcı ekranlarından kredi kaydedin veya "Yeni Ekle" butonunu kullanın.</span></p></div>`;
+            if (activeLoans.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 px-4 bg-[var(--k-input)] rounded-xl border border-[var(--k-border)] border-dashed mt-2"><i data-lucide="database" class="w-10 h-10 mx-auto text-[var(--k-text-muted)] mb-3 opacity-40"></i><p class="text-[var(--k-text-muted)] text-xs font-bold leading-relaxed">Veri bulunamadı.<br><span class="font-normal">Hesaplayıcı ekranlarından kredi kaydedin veya "Yeni Ekle" butonunu (Tekli / Excel) kullanın.</span></p></div>`;
                 lucide.createIcons(); return;
             }
 
@@ -1350,10 +1798,10 @@
                 const dateFormatted = loan.tarih.split('-').reverse().join('.');
                 
                 let badges = '';
-                if(loan.isTemporary) badges += `<span class="ml-1 text-[9px] font-black bg-amber-500/20 text-amber-600 px-1.5 py-0.5 rounded shadow-sm border border-amber-500/30">GEÇİCİ</span>`;
-                if(loan._isCustomPlan) badges += `<span class="ml-1 text-[9px] font-black bg-amber-400/20 text-amber-500 px-1.5 py-0.5 rounded shadow-sm border border-amber-400/30" title="Bireysel HTML tablosu tespit edildi">ÖZEL PLAN</span>`;
-                else if(loan.esnekKurRules && loan.esnekKurRules.odemesizDonem > 0) badges += `<span class="ml-1 text-[9px] font-black bg-amber-300/20 text-amber-500 px-1.5 py-0.5 rounded shadow-sm border border-amber-300/30">+${loan.esnekKurRules.odemesizDonem} Ay Ödemesiz</span>`;
-                if(isFinished) badges += `<span class="ml-1 text-[9px] font-black bg-amber-600/10 text-amber-700/70 px-1.5 py-0.5 rounded shadow-sm border border-amber-600/20">KAPANDI</span>`;
+                if (loan.isTemporary) badges += `<span class="ml-1 text-[9px] font-black bg-amber-500/20 text-amber-600 px-1.5 py-0.5 rounded shadow-sm border border-amber-500/30">GEÇİCİ</span>`;
+                if (loan._isCustomPlan) badges += `<span class="ml-1 text-[9px] font-black bg-amber-400/20 text-amber-500 px-1.5 py-0.5 rounded shadow-sm border border-amber-400/30" title="Bireysel HTML tablosu tespit edildi">ÖZEL PLAN</span>`;
+                else if (loan.esnekKurRules && loan.esnekKurRules.odemesizDonem > 0) badges += `<span class="ml-1 text-[9px] font-black bg-amber-300/20 text-amber-500 px-1.5 py-0.5 rounded shadow-sm border border-amber-300/30">+${loan.esnekKurRules.odemesizDonem} Ay Ödemesiz</span>`;
+                if (isFinished) badges += `<span class="ml-1 text-[9px] font-black bg-amber-600/10 text-amber-700/70 px-1.5 py-0.5 rounded shadow-sm border border-amber-600/20">KAPANDI</span>`;
                 
                 const card = document.createElement('div');
                 card.className = `bg-[var(--k-card)] border border-[var(--k-border)] rounded-xl p-4 flex flex-col gap-3 relative transition-all shadow-sm hover:shadow-md hover:border-[#ff9f0a]/30 ${!loan.isSelected ? 'opacity-50 grayscale bg-[var(--k-input)]' : ''}`;
@@ -1448,7 +1896,7 @@
                 let sorted = [...selectedLoans].sort((a,b) => b._taksit - a._taksit);
                 let suggested = sorted.find(l => l._taksit >= targetTaksitDrop) || sorted[0];
 
-                if(suggested) {
+                if (suggested) {
                     smartSuggestionHtml = `
                         <div class="mt-3 bg-[var(--k-card)] border-l-4 ${colorClass.replace('text', 'border')} rounded-r-lg p-3 shadow-sm flex flex-col gap-1.5">
                             <span class="text-[9px] font-black ${colorClass} uppercase tracking-widest">Matematiksel Alternatif</span>
@@ -1479,19 +1927,22 @@
             }
 
             let activeSimLoans = activeLoans.filter(l => l.isSelected && l._kalanVade > 0);
+            if (activeSimLoans.length === 0) {
+                avRes.innerHTML = "Aktif borç yok."; snRes.innerHTML = "Aktif borç yok."; return;
+            }
             
             let avLoans = JSON.parse(JSON.stringify(activeSimLoans)).sort((a,b) => b.oran - a.oran);
             let avAmount = amount, avSavedInterest = 0, avClosedNames = [];
-            for(let l of avLoans) {
-                if(avAmount >= l._kalanAnapara) { avAmount -= l._kalanAnapara; avSavedInterest += (l._kalanOdeme - l._kalanAnapara); avClosedNames.push(l.isim); } 
+            for (let l of avLoans) {
+                if (avAmount >= l._kalanAnapara) { avAmount -= l._kalanAnapara; avSavedInterest += (l._kalanOdeme - l._kalanAnapara); avClosedNames.push(l.isim); } 
                 else { avSavedInterest += (l._kalanOdeme - l._kalanAnapara) * (avAmount / l._kalanAnapara); avAmount = 0; break; }
             }
             avRes.innerHTML = avClosedNames.length > 0 ? `<span class="text-[var(--k-text)] font-black">${avClosedNames.join(', ')}</span> tamamen kapatılır. <br><div class="mt-1">Toplamda <strong class="text-amber-500 text-xs">${formatMoney(avSavedInterest)}</strong> faiz ödemekten kurtulursunuz.</div>` : `Tam kapanan kredi yok. Ancak yüksek faizli kredilere ara ödeme yaparak tahmini <strong class="text-amber-500">${formatMoney(avSavedInterest)}</strong> tasarruf edersiniz.`;
 
             let snLoans = JSON.parse(JSON.stringify(activeSimLoans)).sort((a,b) => a._kalanAnapara - b._kalanAnapara);
             let snAmount = amount, snFreedCashflow = 0, snClosedNames = [];
-            for(let l of snLoans) {
-                if(snAmount >= l._kalanAnapara) { snAmount -= l._kalanAnapara; snFreedCashflow += l._taksit; snClosedNames.push(l.isim); }
+            for (let l of snLoans) {
+                if (snAmount >= l._kalanAnapara) { snAmount -= l._kalanAnapara; snFreedCashflow += l._taksit; snClosedNames.push(l.isim); }
             }
             snRes.innerHTML = snClosedNames.length > 0 ? `Psikolojik motivasyon için küçük bakiyeli <span class="text-[var(--k-text)] font-black">${snClosedNames.join(', ')}</span> kapatılır. <br><div class="mt-1">Aylık nakit akışınız <strong class="text-amber-500 text-xs">${formatMoney(snFreedCashflow)}</strong> rahatlar.</div>` : `Bu tutar en küçük kredinizi (${snLoans[0].isim}) tam kapatmaya yetmiyor. Kapatmak için ${formatMoney(snLoans[0]._kalanAnapara)} gerekir.`;
         };
@@ -1513,11 +1964,11 @@
             }
 
             let low = 0.0, high = 1.0, r_bb = 0.05;
-            for(let i=0; i<50; i++) {
+            for (let i = 0; i < 50; i++) {
                 r_bb = (low + high) / 2;
                 let npv = 0;
-                for(let t = 0; t < cfs.length; t++) {
-                    if(cfs[t]) npv += cfs[t] / Math.pow(1 + r_bb, t + 1);
+                for (let t = 0; t < cfs.length; t++) {
+                    if (cfs[t]) npv += cfs[t] / Math.pow(1 + r_bb, t + 1);
                 }
                 if (Math.abs(npv - pv) < 0.1) break;
                 if (npv < pv) high = r_bb; else low = r_bb;
@@ -1541,14 +1992,14 @@
 
             if (userAylikNet > 0) {
                 let requiredFund = 0;
-                for(let t = 0; t < cfs.length; t++) {
-                    if(cfs[t]) requiredFund += cfs[t] / Math.pow(1 + userAylikNet, t + 1);
+                for (let t = 0; t < cfs.length; t++) {
+                    if (cfs[t]) requiredFund += cfs[t] / Math.pow(1 + userAylikNet, t + 1);
                 }
                 elBasabasTutar.innerText = formatMoney(requiredFund);
                 
                 let balance = pv;
-                for(let t = 0; t < cfs.length; t++) {
-                    if(cfs[t]) {
+                for (let t = 0; t < cfs.length; t++) {
+                    if (cfs[t]) {
                         balance = balance * (1 + userAylikNet) - cfs[t];
                     } else {
                         balance = balance * (1 + userAylikNet);
@@ -1575,7 +2026,7 @@
             
             if (pv <= 0) {
                 document.getElementById('ref-kapama-tutar').innerText = "₺0,00"; document.getElementById('ref-yeni-taksit').innerText = "₺0,00";
-                document.getElementById('ref-yeni-toplam').innerText = "₺0,00"; document.getElementById('ref-result-badge').innerHTML = `<span class="text-white/50 text-[10px] uppercase font-bold">Veri Yok</span>`; return;
+                document.getElementById('ref-yeni-toplam').innerText = "₺0,00"; document.getElementById('ref-result-badge').innerHTML = `<span class="text-zinc-400 text-[10px] uppercase font-bold">Veri Yok</span>`; return;
             }
 
             let yeniTaksit = (r > 0) ? pv * (r * Math.pow(1 + r, simVade)) / (Math.pow(1 + r, simVade) - 1) : pv / simVade;
@@ -1588,9 +2039,9 @@
             const badge = document.getElementById('ref-result-badge');
             let absKazanc = Math.abs(kazanc);
             
-            if (kazanc > 0) badge.innerHTML = `<div class="flex items-center justify-end gap-2"><span class="text-[10px] text-amber-400/70 font-bold uppercase tracking-widest">Kâr</span><span class="text-amber-400 font-black text-base">+${formatMoney(absKazanc)}</span></div>`; 
-            else if (kazanc < 0) badge.innerHTML = `<div class="flex items-center justify-end gap-2"><span class="text-[10px] text-orange-600/70 font-bold uppercase tracking-widest">Zarar</span><span class="text-orange-600 font-black text-base">-${formatMoney(absKazanc)}</span></div>`; 
-            else badge.innerHTML = `<span class="text-white/50 text-[10px] font-bold uppercase tracking-widest">BAŞA BAŞ</span>`; 
+            if (kazanc > 0) badge.innerHTML = `<div class="inline-flex items-center justify-end gap-1.5 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-1 rounded-lg"><span class="text-[9px] text-emerald-300 font-black uppercase tracking-widest">Kâr</span><span class="text-emerald-400 font-black text-sm">+${formatMoney(absKazanc)}</span></div>`; 
+            else if (kazanc < 0) badge.innerHTML = `<div class="inline-flex items-center justify-end gap-1.5 bg-rose-500/15 border border-rose-400/30 px-2.5 py-1 rounded-lg"><span class="text-[9px] text-rose-300 font-black uppercase tracking-widest">Zarar</span><span class="text-rose-400 font-black text-sm">-${formatMoney(absKazanc)}</span></div>`; 
+            else badge.innerHTML = `<span class="bg-zinc-800 text-zinc-300 border border-white/10 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-widest">BAŞA BAŞ</span>`; 
         };
 
         window.runInflationSim = () => {
@@ -1679,24 +2130,32 @@
 
         window.shareDeepLink = (id) => {
             window.gtagTrack('feature_use', 'Vanaliz', 'Share_Link');
-            const loan = activeLoans.find(l => l.id === id); if(!loan) return;
-            const link = `${window.location.origin}${window.location.pathname}?dna=${btoa(JSON.stringify(loan))}`;
-            navigator.clipboard.writeText(link).then(() => window.showToast("Kredi bağlantısı kopyalandı!")).catch(e => {
-                const temp = document.createElement("input"); document.body.appendChild(temp); temp.value = link; temp.select(); document.execCommand("copy"); document.body.removeChild(temp); window.showToast("Kredi bağlantısı kopyalandı!");
-            });
+            const loan = activeLoans.find(l => l.id === id); if (!loan) return;
+            const link = `${window.location.origin}${window.location.pathname}?dna=${btoa(unescape(encodeURIComponent(JSON.stringify(loan))))}`;
+            try {
+                const temp = document.createElement("input");
+                document.body.appendChild(temp);
+                temp.value = link;
+                temp.select();
+                document.execCommand("copy");
+                document.body.removeChild(temp);
+                window.showToast("Kredi bağlantısı kopyalandı!");
+            } catch (e) {
+                window.showToast("Bağlantı kopyalanamadı.");
+            }
         };
 
         window.downloadSinglePDF = (id) => {
             trackEvent('payment_plan_download_pdf', {type: 'single', loan_id: id});
             const loan = activeLoans.find(l => l.id === id);
-            if(!loan) return;
+            if (!loan) return;
             
             const wrapper = document.getElementById('pdf-template-wrapper');
             const dStr = new Date().toLocaleDateString('tr-TR') + ' ' + new Date().toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'});
             
             let extraInfo = '';
-            if(loan._isCustomPlan) extraInfo = '<tr><td style="padding: 12px; border: 1px solid #e5e7eb; background:#f9fafb;" colspan="4"><strong style="color:#ff9f0a;">Not:</strong> Bu rapor Bireysel Hesaplayıcıda oluşturulmuş esnek bir plana dayanmaktadır.</td></tr>';
-            else if(loan.esnekKurRules && loan.esnekKurRules.odemesizDonem > 0) extraInfo = `<tr><td style="padding: 12px; border: 1px solid #e5e7eb; background:#f9fafb;"><strong>Ödemesiz Dönem:</strong></td><td style="padding: 12px; border: 1px solid #e5e7eb;" colspan="3">${loan.esnekKurRules.odemesizDonem} Ay</td></tr>`;
+            if (loan._isCustomPlan) extraInfo = '<tr><td style="padding: 12px; border: 1px solid #e5e7eb; background:#f9fafb;" colspan="4"><strong style="color:#ff9f0a;">Not:</strong> Bu rapor Bireysel Hesaplayıcıda oluşturulmuş esnek bir plana dayanmaktadır.</td></tr>';
+            else if (loan.esnekKurRules && loan.esnekKurRules.odemesizDonem > 0) extraInfo = `<tr><td style="padding: 12px; border: 1px solid #e5e7eb; background:#f9fafb;"><strong>Ödemesiz Dönem:</strong></td><td style="padding: 12px; border: 1px solid #e5e7eb;" colspan="3">${loan.esnekKurRules.odemesizDonem} Ay</td></tr>`;
 
             let htmlContent = `
                 <style> tr { page-break-inside: avoid; } </style>
