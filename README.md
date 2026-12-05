@@ -1,3 +1,16 @@
+> **🌐 Canlı Web Portalı:** [**Vhesap & Vanaliz — Finans Portalını Aç (`ttanalizci-arch.github.io/Vhesap/`)**](https://ttanalizci-arch.github.io/Vhesap/)
+
+[![Canlı Portalı Aç](https://img.shields.io/badge/Canlı_Portal-Vhesap_%26_Vanaliz-f59e0b?style=for-the-badge)](https://ttanalizci-arch.github.io/Vhesap/)
+
+# Vhesap & Vanaliz — Finansal Hesaplama ve Kredi Analiz Portalı
+
+**Doğrudan Erişim:** [Ana Portal](https://ttanalizci-arch.github.io/Vhesap/) • [Bireysel Finans & Kredi Simülasyonu](https://ttanalizci-arch.github.io/Vhesap/bireysel.html)
+
+---
+
+**Vhesap**; bireysel ve ticari kredilerin, karmaşık faiz yapılarının, mevduat getirilerinin ve enflasyon karşısındaki satın alma gücünün matematiksel analizini yapmak için geliştirilmiş ücretsiz ve açık kaynaklı bir finansal hesaplama aracıdır.
+
+<!-- Mevcut README.md içeriğinizin geri kalanı buradan devam edebilir -->
 Vhesap: Profesyonel Finansal Analiz ve CFO Karar Destek Ekosistemi
 
 Vhesap; bireysel ve ticari kredilerin, karmaşık faiz yapılarının, mevduat getirilerinin ve enflasyon karşısındaki satın alma gücü değişimlerinin milimetrik hassasiyetle analiz edilmesi için tasarlanmış ileri seviye bir finansal kokpittir. Apple HIG (Human Interface Guidelines) standartlarına sadık kalınarak oluşturulan bu ekosistem, kullanıcılarına yalnızca standart bir hesap makinesi değil, adeta kişisel bir Finansal Direktör (CFO) deneyimi sunar.
