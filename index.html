@@ -2,10 +2,32 @@
 <html lang="tr" class="h-full">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Vhesap & Vanaliz - Finans Portalı</title>
-    <link rel="manifest" href="manifest.json">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
+    <!-- Temel SEO Meta Etiketleri -->
+    <title>Vhesap &amp; Vanaliz – Bireysel, Ticari Kredi ve Vadeli Mevduat Hesaplama</title>
+    <meta name="description" content="Bireysel ve ticari kredi hesaplama, Vanaliz PRO ile NPV ve T/G finansal stres analizi, 2026 BDDK limitleri, KKDF/BSMV dahil ödeme planı, Çığ/Kartopu borç kapatma ve stopaj sonrası net vadeli mevduat getiri simülasyonu.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="author" content="Vhesap Geliştirme Ekibi">
+    <link rel="canonical" href="https://ttanalizci-arch.github.io/Vhesap/">
+
+    <!-- Open Graph (WhatsApp, LinkedIn, Facebook Paylaşım Önizlemesi) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Vhesap">
+    <meta property="og:title" content="Vhesap &amp; Vanaliz – Profesyonel Finansal Hesaplama ve Karar Destek Kokpiti">
+    <meta property="og:description" content="Bireysel ve ticari krediler, Rotatif/Spot/İskonto, KKDF/BSMV/Stopaj, Vanaliz PRO NPV analizi ve vadeli mevduat net getiri simülasyonu.">
+    <meta property="og:url" content="https://ttanalizci-arch.github.io/Vhesap/">
+    <meta property="og:image" content="https://ttanalizci-arch.github.io/Vhesap/icon-192.png">
+
+    <!-- Twitter / X Kart Önizlemesi -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Vhesap &amp; Vanaliz – Kredi ve Mevduat Hesaplama">
+    <meta name="twitter:description" content="Bireysel, ticari kredi ödeme planı, Vanaliz PRO enflasyon/NPV analizi ve vadeli mevduat net getiri hesaplayıcı.">
+    <meta name="twitter:image" content="https://ttanalizci-arch.github.io/Vhesap/icon-192.png">
+
+    <!-- PWA & Mobil Uygulama Ayarları -->
+    <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Vhesap">
@@ -13,6 +35,81 @@
 
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)">
+
+    <!-- Yapısal Veri (JSON-LD: WebSite, WebApplication ve FAQPage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://ttanalizci-arch.github.io/Vhesap/#website",
+          "name": "Vhesap",
+          "alternateName": ["Vhesap & Vanaliz", "Vhesap Finans Portalı"],
+          "url": "https://ttanalizci-arch.github.io/Vhesap/",
+          "inLanguage": "tr-TR"
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://ttanalizci-arch.github.io/Vhesap/#webapp",
+          "name": "Vhesap & Vanaliz",
+          "url": "https://ttanalizci-arch.github.io/Vhesap/",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web, iOS, Android",
+          "inLanguage": "tr-TR",
+          "description": "Bireysel ve ticari kredilerin, karmaşık faiz yapılarının, vadeli mevduat getirilerinin, BDDK 2026 sınırlarının ve enflasyon karşısındaki reel net bugün değerinin (NPV) hassas biçimde analiz edilmesini sağlayan finansal karar destek platformu.",
+          "featureList": [
+            "Bireysel Kredi Hesaplama (İhtiyaç, Konut, Taşıt, Ek Hesap, 2026 BDDK limitleri)",
+            "Ticari Kredi Hesaplama (Taksitli, Rotatif, Spot, İskonto/İştira)",
+            "Vadeli Mevduat Net Getiri ve Stopaj Hesaplama (TL, USD, EUR, Altın)",
+            "Vanaliz PRO (T/G Finansal Stres Oranı ve Enflasyona Göre Reel NPV Analizi)",
+            "Esnek Ödemesiz Dönem (21 Günlük Kıstelyevm) ve Ara Ödeme Simülasyonu",
+            "Toplu Para Asistanı (Çığ ve Kartopu Borç Kapatma Stratejileri)",
+            "Kredi Birleştirme (Refinansman), Arbitraj Başa Baş Getiri ve PDF Raporlama"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "TRY"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Vhesap Geliştirme Ekibi"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://ttanalizci-arch.github.io/Vhesap/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Vhesap ile hangi kredi ve mevduat hesaplamaları yapılabilir?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Vhesap üzerinden bireysel tarafta ihtiyaç, konut, taşıt ve ek hesap; ticari tarafta taksitli ticari kredi, rotatif, spot ve iskonto/iştira hesaplamaları ile TL, USD, EUR ve altın bazlı vadeli mevduat net getiri simülasyonları yapılabilir."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Vanaliz PRO, Çığ ve Kartopu borç kapatma stratejisi ne işe yarar?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Vanaliz PRO, gelir-taksit stres oranını (T/G) ve beklenen enflasyona göre kredinizin Reel Net Bugün Değerini (NPV) analiz eder. Toplu Para Asistanı ise ekstra nakdinizi en yüksek faizli borcu kapatan Çığ Yöntemi ile en küçük bakiyeyi kapatan Kartopu Yöntemi arasında karşılaştırarak en kârlı kapatma planını sunar."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Hesaplamalarda KKDF, BSMV, stopaj ve 2026 BDDK sınırları dikkate alınıyor mu?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Evet. Tüm bireysel, ticari ve mevduat hesaplamalarında güncel KKDF, BSMV ve stopaj oranları, kıstelyevm (21 günlük esnek ödemesiz dönem dahil) esasları ve 2026 yılı BDDK konut/taşıt kredi vade-limit düzenlemeleri otomatik olarak uygulanır."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
     <!-- Yönetim Panelinden Çıktı Alınan Reklam Veritabanı -->
     <!-- Merkezi Analytics ve Tracking Entegrasyonu -->
@@ -167,9 +264,39 @@
         
         .glass-dropdown { position: absolute; top: calc(env(safe-area-inset-top) + 20px); right: 16px; width: 220px; background: var(--apple-nav-bg); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid var(--apple-nav-border); border-radius: 20px; padding: 6px; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transform-origin: top right; transform: scale(0.8); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 200; box-shadow: var(--menu-shadow); }
         .glass-dropdown.active { opacity: 1; pointer-events: auto; transform: scale(1); }
-        .glass-menu-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; color: var(--apple-text); font-size: 13px; font-weight: 600; text-align: left; transition: background 0.2s; cursor: pointer; }
+        .glass-menu-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; color: var(--apple-text); font-size: 13px; font-weight: 600; text-align: left; transition: background 0.2s; cursor: pointer; text-decoration: none; }
         .glass-menu-item:hover, .glass-menu-item:active { background: var(--apple-badge-bg); }
         .glass-menu-item i { width: 18px; text-align: center; color: var(--apple-text-muted); font-size: 14px; }
+
+        /* SEO Ekosistem & SSS Akordeon Kartları */
+        .seo-accordion {
+            background: var(--apple-card);
+            border: 1px solid var(--apple-card-border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: border-color 0.25s ease;
+        }
+        .seo-accordion[open] {
+            border-color: var(--apple-border);
+        }
+        .seo-accordion summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            user-select: none;
+        }
+        .seo-accordion summary::-webkit-details-marker { display: none; }
+        .seo-accordion .seo-chevron {
+            transition: transform 0.25s ease;
+        }
+        .seo-accordion[open] .seo-chevron {
+            transform: rotate(180deg);
+            color: var(--apple-yellow);
+        }
 
         /* --- FİNANS ŞERİDİ (TICKER) CSS --- */
         .ticker-wrapper {
@@ -245,7 +372,7 @@
                     <h2 class="text-xl font-bold text-[var(--apple-yellow)] flex items-center gap-2" id="feedback-title"><i class="fa-solid fa-comment-dots text-amber-500"></i> Hata / Öneri Bildir</h2>
                     <p class="text-[10px] text-[var(--apple-text-muted)] uppercase tracking-tighter mt-0.5">Uygulama Geri Bildirimi</p>
                 </div>
-                <button onclick="closeFeedback()" class="w-10 h-10 rounded-full bg-zinc-500/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button onclick="closeFeedback()" aria-label="Kapat" class="w-10 h-10 rounded-full bg-zinc-500/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div class="flex-1 overflow-y-auto px-5 py-4 overscroll-contain pb-safe-bottom">
                 <form action="https://formsubmit.co/ttanalizci@gmail.com" method="POST" enctype="multipart/form-data" class="space-y-4" onsubmit="gtagTrack('submit', 'Feedback', 'Hata_Oneri_Formu')">
@@ -324,19 +451,19 @@
             <div class="flex justify-between items-center px-5 pb-4 border-b border-zinc-500/20 flex-shrink-0">
                 <div>
                     <h2 class="text-xl font-bold text-[var(--apple-text)] flex items-center gap-2"><i class="fa-solid fa-circle-info text-amber-500"></i> Hakkında</h2>
-                    <p class="text-[10px] text-[var(--apple-text-muted)] uppercase tracking-tighter mt-0.5">Hakkında & Metodoloji</p>
+                    <p class="text-[10px] text-[var(--apple-text-muted)] uppercase tracking-tighter mt-0.5">Hakkında &amp; Metodoloji</p>
                 </div>
-                <button onclick="closeAbout()" class="w-10 h-10 rounded-full bg-zinc-500/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button onclick="closeAbout()" aria-label="Kapat" class="w-10 h-10 rounded-full bg-zinc-500/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div class="flex-1 overflow-y-auto px-5 py-4 overscroll-contain pb-safe-bottom space-y-5">
                 <div>
-                    <h3 class="text-sm font-bold text-[var(--apple-yellow)] mb-1.5">Vhesap Ne Yapmayı Amaçlıyor?</h3>
-                    <p class="text-xs text-[var(--apple-text)] leading-relaxed opacity-90">Vhesap; kredi, mevduat ve diğer bankacılık hesaplamalarını herkes için anlaşılır, hızlı ve erişilebilir hâle getirmeyi amaçlayan bir finansal hesaplama platformudur. Amacımız, karmaşık bankacılık hesaplamalarını sadeleştirerek finansal okuryazarlığı desteklemek ve kullanıcılarımızın karar süreçlerine güvenilir simülasyonlar ile katkı sağlamaktır.</p>
+                    <h3 class="text-sm font-bold text-[var(--apple-yellow)] mb-1.5">Vhesap: CFO Karar Destek Ekosistemi</h3>
+                    <p class="text-xs text-[var(--apple-text)] leading-relaxed opacity-90">Vhesap; bireysel ve ticari kredilerin, karmaşık faiz yapılarının, mevduat getirilerinin ve enflasyon karşısındaki satın alma gücü değişimlerinin milimetrik hassasiyetle analiz edilmesi için tasarlanmış ileri seviye bir finansal kokpittir. Vanaliz PRO ile T/G finansal stres analizi, Reel Net Bugün Değeri (NPV) ve Çığ/Kartopu borç kapatma stratejilerini tek ekosistemde sunar.</p>
                 </div>
                 
                 <div>
                     <h3 class="text-sm font-bold text-[var(--apple-yellow)] mb-1.5">Hesaplama Metodolojimiz</h3>
-                    <p class="text-xs text-[var(--apple-text)] leading-relaxed opacity-90">Platformumuzdaki hesaplamalar; güncel BDDK düzenlemeleri, yürürlükteki vergi mevzuatı (BSMV, KKDF ve stopaj oranları), kıstelyevm esasları ve bankacılık sektöründe yaygın olarak kullanılan faiz hesaplama yöntemleri dikkate alınarak geliştirilmiştir.<br><br>Mevzuat ve piyasa koşullarındaki değişiklikler doğrultusunda hesaplama modellerimiz düzenli olarak gözden geçirilmekte ve güncellenmektedir.</p>
+                    <p class="text-xs text-[var(--apple-text)] leading-relaxed opacity-90">Platformumuzdaki hesaplamalar; 2026 yılı güncel BDDK konut ve taşıt düzenlemeleri, yürürlükteki vergi mevzuatı (BSMV, KKDF ve stopaj oranları), 21 günlük esnek ödemesiz dönem dahil kıstelyevm esasları ve bankacılık sektöründe yaygın kullanılan amortisman yöntemleri dikkate alınarak geliştirilmiştir.<br><br>Mevzuat ve piyasa koşullarındaki değişiklikler doğrultusunda hesaplama modellerimiz düzenli olarak gözden geçirilmekte ve güncellenmektedir.</p>
                 </div>
 
                 <div>
@@ -345,7 +472,7 @@
                 </div>
 
                 <div class="p-3 bg-[var(--apple-badge-bg)] border border-[var(--apple-badge-border)] rounded-xl mt-2 mb-2">
-                    <p class="text-[10px] text-[var(--apple-text-muted)] leading-relaxed"><strong class="text-[var(--apple-text)]">Not:</strong> Platformda sunulan hesaplamalar bilgilendirme ve simülasyon amacı taşımaktadır. Nihai finansal koşullar ilgili banka veya finans kuruluşunun uygulamaları ile yürürlükteki mevzuata göre farklılık gösterebilir.</p>
+                    <p class="text-[10px] text-[var(--apple-text-muted)] leading-relaxed"><strong class="text-[var(--apple-text)]">Yasal Uyarı:</strong> Platformda sunulan hesaplamalar bilgilendirme ve karar destek amacı taşımaktadır. Nihai finansal koşullar ilgili banka veya finans kuruluşunun dosya masrafı, sigorta ve faiz uygulamaları ile yürürlükteki mevzuata göre farklılık gösterebilir.</p>
                 </div>
             </div>
         </div>
@@ -357,9 +484,9 @@
             <div class="flex justify-between items-center px-5 pb-4 border-b border-zinc-500/20 flex-shrink-0">
                 <div>
                     <h2 class="text-xl font-bold text-[var(--apple-text)] flex items-center gap-2"><i class="fa-solid fa-money-bill-transfer text-blue-500"></i> Canlı Çevirici</h2>
-                    <p class="text-[10px] text-[var(--apple-text-muted)] uppercase tracking-tighter mt-0.5">Döviz & Maden Çapraz Çeviri</p>
+                    <p class="text-[10px] text-[var(--apple-text-muted)] uppercase tracking-tighter mt-0.5">Döviz &amp; Maden Çapraz Çeviri</p>
                 </div>
-                <button onclick="closeConverter()" class="w-10 h-10 rounded-full bg-zinc-500/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button onclick="closeConverter()" aria-label="Kapat" class="w-10 h-10 rounded-full bg-zinc-500/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div class="flex-1 overflow-y-auto px-5 py-4 overscroll-contain pb-safe-bottom space-y-4">
                 <div class="input-card !p-3">
@@ -396,20 +523,20 @@
         <div id="vhesap-viewport">
             <div class="apple-container" id="main-container">
 
-                <div id="view-portal" class="flex flex-col flex-1 w-full p-6 text-center justify-center relative">
+                <main id="view-portal" class="flex flex-col flex-1 w-full p-6 text-center justify-center relative">
                     
-                    <div class="ticker-wrapper">
+                    <div class="ticker-wrapper" aria-label="Canlı Döviz ve Altın Şeridi">
                         <div class="ticker-content">
                             <div class="ticker-track" id="ticker-track">
                                 <!-- JS ile Doldurulacak -->
                             </div>
                         </div>
                     </div>
-                    <button id="main-menu-toggle" class="global-theme-btn" onclick="toggleMenu(event)" title="Menü">
+                    <button id="main-menu-toggle" class="global-theme-btn" onclick="toggleMenu(event)" title="Menü" aria-label="Menüyü Aç">
                         <i class="fa-solid fa-ellipsis text-xl text-[var(--apple-text)]"></i>
                     </button>
 
-                    <div id="glass-menu" class="glass-dropdown">
+                    <nav id="glass-menu" class="glass-dropdown" aria-label="Üst Menü">
                         <button class="glass-menu-item" onclick="toggleGlobalThemeFromMenu(event)">
                             <i id="menu-theme-icon" class="fa-solid fa-sun"></i>
                             <span id="menu-theme-text">Gündüz Moduna Geç</span>
@@ -424,15 +551,15 @@
                         
                         <div class="w-full h-px bg-[var(--apple-nav-border)] my-1"></div>
 
-                        <button class="glass-menu-item group" onclick="gtagTrack('nav_click', 'Menu', 'Blog'); window.location.href='blog.html'">
+                        <a href="blog.html" class="glass-menu-item group no-underline" onclick="gtagTrack('nav_click', 'Menu', 'Blog')">
                             <i class="fa-solid fa-book-open group-hover:text-amber-500 transition-colors"></i>
                             <span>Finans Rehberi</span>
-                        </button>
+                        </a>
                         
-                        <button class="glass-menu-item group" onclick="gtagTrack('nav_click', 'Menu', 'Vanaliz'); window.location.href='vanaliz.html'">
+                        <a href="vanaliz.html" class="glass-menu-item group no-underline" onclick="gtagTrack('nav_click', 'Menu', 'Vanaliz')">
                             <i class="fa-solid fa-chart-line group-hover:text-amber-500 transition-colors"></i>
                             <span>Vanaliz'e Geç</span>
-                        </button>
+                        </a>
                         
                         <div class="w-full h-px bg-[var(--apple-nav-border)] my-1"></div>
                         
@@ -445,68 +572,133 @@
                             <i class="fa-solid fa-circle-info group-hover:text-amber-500 transition-colors"></i>
                             <span>Hakkında</span>
                         </button>
-                    </div>
+                    </nav>
 
                     <!-- mt-[85px] ile başlık yukarı çekilerek mobil ekranlarda taşma önlendi -->
-                    <div class="mb-8 mt-[85px]">
+                    <header class="mb-8 mt-[85px]">
                         <h1 class="text-4xl font-black tracking-tight text-[var(--apple-text)]">Vhesap</h1>
                         <p class="text-xs text-amber-500/80 uppercase font-extrabold tracking-widest mt-1.5">GELİŞMİŞ FİNANSAL SİMÜLASYON</p>
-                    </div>
+                    </header>
 
                     <p class="text-[var(--apple-text-muted)] text-xs px-2 mb-8 leading-relaxed font-medium">
                         Lütfen gerçekleştirmek istediğiniz finansal analiz ve kredi amortisman türüne göre ilgili kokpiti seçiniz.
                     </p>
 
-                    <div class="space-y-4">
-                        <button onclick="gtagTrack('nav_click', 'Home', 'Bireysel'); window.location.href='bireysel.html'" class="w-full p-5 bg-[var(--apple-card)] border border-[rgba(128,128,128,0.1)] rounded-3xl text-left flex items-center justify-between group hover:border-[var(--apple-yellow)] hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                    <nav class="space-y-4" aria-label="Hesaplama Modülleri">
+                        <a href="bireysel.html" onclick="gtagTrack('nav_click', 'Home', 'Bireysel')" class="w-full p-5 bg-[var(--apple-card)] border border-[rgba(128,128,128,0.1)] rounded-3xl text-left flex items-center justify-between group hover:border-[var(--apple-yellow)] hover:-translate-y-1 transition-all duration-300 shadow-sm no-underline">
                             <div class="flex items-center gap-4">
                                 <div class="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-500 group-hover:bg-amber-500 group-hover:text-black transition-all">
                                     <i class="fa-solid fa-user-tie text-xl"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-lg font-bold text-[var(--apple-text)] tracking-wide">Bireysel Finans</h3>
+                                    <h2 class="text-lg font-bold text-[var(--apple-text)] tracking-wide">Bireysel Finans</h2>
                                     <p class="text-[var(--apple-text-muted)] text-[10px] uppercase font-bold tracking-wider mt-0.5">İhtiyaç, Konut, Taşıt, Ek Hesap</p>
                                 </div>
                             </div>
                             <i class="fa-solid fa-chevron-right text-[var(--apple-text-muted)] group-hover:text-amber-500 transition-colors"></i>
-                        </button>
+                        </a>
 
-                        <button onclick="gtagTrack('nav_click', 'Home', 'Ticari'); window.location.href='ticari.html'" class="w-full p-5 bg-[var(--apple-card)] border border-[rgba(128,128,128,0.1)] rounded-3xl text-left flex items-center justify-between group hover:border-[var(--apple-yellow)] hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                        <a href="ticari.html" onclick="gtagTrack('nav_click', 'Home', 'Ticari')" class="w-full p-5 bg-[var(--apple-card)] border border-[rgba(128,128,128,0.1)] rounded-3xl text-left flex items-center justify-between group hover:border-[var(--apple-yellow)] hover:-translate-y-1 transition-all duration-300 shadow-sm no-underline">
                             <div class="flex items-center gap-4">
                                 <div class="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-500 group-hover:bg-amber-500 group-hover:text-black transition-all">
                                     <i class="fa-solid fa-briefcase text-xl"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-lg font-bold text-[var(--apple-text)] tracking-wide">Ticari Finans</h3>
+                                    <h2 class="text-lg font-bold text-[var(--apple-text)] tracking-wide">Ticari Finans</h2>
                                     <p class="text-[var(--apple-text-muted)] text-[10px] uppercase font-bold tracking-wider mt-0.5">Taksitli, Rotatif, Spot, İskonto</p>
                                 </div>
                             </div>
                             <i class="fa-solid fa-chevron-right text-[var(--apple-text-muted)] group-hover:text-amber-500 transition-colors"></i>
-                        </button>
+                        </a>
 
-                        <button onclick="gtagTrack('nav_click', 'Home', 'Vadeli'); window.location.href='vadeli.html'" class="w-full p-5 bg-[var(--apple-card)] border border-[rgba(128,128,128,0.1)] rounded-3xl text-left flex items-center justify-between group hover:border-[var(--apple-yellow)] hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                        <a href="vadeli.html" onclick="gtagTrack('nav_click', 'Home', 'Vadeli')" class="w-full p-5 bg-[var(--apple-card)] border border-[rgba(128,128,128,0.1)] rounded-3xl text-left flex items-center justify-between group hover:border-[var(--apple-yellow)] hover:-translate-y-1 transition-all duration-300 shadow-sm no-underline">
                             <div class="flex items-center gap-4">
                                 <div class="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-500 group-hover:bg-amber-500 group-hover:text-black transition-all">
                                     <i class="fa-solid fa-vault text-xl"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-lg font-bold text-[var(--apple-text)] tracking-wide">Vadeli Finans</h3>
+                                    <h2 class="text-lg font-bold text-[var(--apple-text)] tracking-wide">Vadeli Finans</h2>
                                     <p class="text-[var(--apple-text-muted)] text-[10px] uppercase font-bold tracking-wider mt-0.5">Mevduat: TL, USD, EUR, ALTIN</p>
                                 </div>
                             </div>
                             <i class="fa-solid fa-chevron-right text-[var(--apple-text-muted)] group-hover:text-amber-500 transition-colors"></i>
-                        </button>
-                    </div>
+                        </a>
+                    </nav>
 
                     <div id="ad-slot-homeBottom" class="w-full mt-4"></div>
 
-                    <div class="mt-auto pt-8 pb-4 sm:pt-12 sm:pb-4 w-full flex justify-center">
-                        <div class="text-[10px] text-[var(--apple-text-muted)] font-semibold uppercase tracking-widest">
-                            Hassas Hesaplama & Karar Destek Altyapısı © 2026
-                        </div>
-                    </div>
+                    <!-- SEO & Ekosistem Bilgi Bölümü (Kompakt Akordeon) -->
+                    <section class="w-full mt-6 space-y-2.5 text-left" aria-label="Vhesap Özellikleri ve Sık Sorulan Sorular">
+                        <details class="seo-accordion">
+                            <summary>
+                                <span class="flex items-center gap-2 text-xs font-bold text-[var(--apple-text)]">
+                                    <i class="fa-solid fa-layer-group text-[var(--apple-yellow)] text-[11px]"></i>
+                                    Vhesap &amp; Vanaliz PRO Ekosistemi
+                                </span>
+                                <i class="fa-solid fa-chevron-down seo-chevron text-[10px] text-[var(--apple-text-muted)]"></i>
+                            </summary>
+                            <div class="px-4 pb-4 pt-1 text-[11px] text-[var(--apple-text-muted)] leading-relaxed space-y-2.5 border-t border-[var(--apple-card-border)]">
+                                <p><strong class="text-[var(--apple-text)]">Vhesap</strong>; bireysel ve ticari kredilerin, karmaşık faiz yapılarının, mevduat getirilerinin ve enflasyon karşısındaki satın alma gücü değişimlerinin milimetrik hassasiyetle analiz edilmesi için tasarlanmış bir finansal karar destek kokpitidir.</p>
+                                <ul class="space-y-1.5 list-disc pl-4">
+                                    <li><strong class="text-[var(--apple-text)]">Vanaliz PRO:</strong> Gelir-taksit <strong class="text-[var(--apple-text)]">Finansal Stres (T/G)</strong> oranını ve kişisel enflasyon beklentinize göre kredinizin <strong class="text-[var(--apple-text)]">Reel Net Bugün Değerini (NPV)</strong> grafiklerle analiz eder.</li>
+                                    <li><strong class="text-[var(--apple-text)]">Hassas Simülasyon Motoru:</strong> 21 günlük esnek ödemesiz dönem (kıstelyevm), ara ödemede vade/taksit düşürme ve KKDF/BSMV dahil tam maliyet tabloları üretir.</li>
+                                    <li><strong class="text-[var(--apple-text)]">Toplu Para Asistanı:</strong> Ekstra nakdinizi en yüksek faizden başlayan <strong class="text-[var(--apple-text)]">Çığ</strong> ve en küçük bakiyeden başlayan <strong class="text-[var(--apple-text)]">Kartopu</strong> yöntemleriyle kıyaslar.</li>
+                                    <li><strong class="text-[var(--apple-text)]">BDDK 2026 &amp; Ticari Ekstre:</strong> Bireysel konut/taşıt limitlerini otomatik denetler; ticari tarafta Rotatif, Spot ve İskonto/İştira kredilerini tek PDF raporda toplar.</li>
+                                </ul>
+                                <div class="flex flex-wrap gap-2 pt-1">
+                                    <a href="vanaliz.html" onclick="gtagTrack('nav_click', 'SEO_Box', 'Vanaliz')" class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)] border border-[var(--apple-badge-border)] no-underline">
+                                        <i class="fa-solid fa-chart-line text-[9px]"></i> Vanaliz PRO'yu Aç
+                                    </a>
+                                    <a href="blog.html" onclick="gtagTrack('nav_click', 'SEO_Box', 'Blog')" class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)] border border-[var(--apple-badge-border)] no-underline">
+                                        <i class="fa-solid fa-book-open text-[9px]"></i> Finans Rehberi
+                                    </a>
+                                </div>
+                            </div>
+                        </details>
 
-                </div>
+                        <details class="seo-accordion">
+                            <summary>
+                                <span class="flex items-center gap-2 text-xs font-bold text-[var(--apple-text)]">
+                                    <i class="fa-solid fa-circle-question text-[var(--apple-yellow)] text-[11px]"></i>
+                                    Sık Sorulan Sorular
+                                </span>
+                                <i class="fa-solid fa-chevron-down seo-chevron text-[10px] text-[var(--apple-text-muted)]"></i>
+                            </summary>
+                            <div class="px-4 pb-4 pt-1 text-[11px] text-[var(--apple-text-muted)] leading-relaxed space-y-3 border-t border-[var(--apple-card-border)]">
+                                <div>
+                                    <h3 class="text-[11px] font-bold text-[var(--apple-text)] mb-0.5">Vhesap ile hangi kredi ve mevduat hesaplamaları yapılabilir?</h3>
+                                    <p>Bireysel tarafta ihtiyaç, konut, taşıt ve ek hesap; ticari tarafta taksitli ticari kredi, rotatif, spot ve iskonto/iştira hesaplamaları ile TL, USD, EUR ve altın bazlı vadeli mevduat net getiri simülasyonları yapılabilir.</p>
+                                </div>
+                                <div>
+                                    <h3 class="text-[11px] font-bold text-[var(--apple-text)] mb-0.5">Vanaliz PRO, Çığ ve Kartopu borç kapatma stratejisi ne işe yarar?</h3>
+                                    <p>Vanaliz PRO, gelir-taksit stres oranını (T/G) ve beklenen enflasyona göre kredinizin Reel Net Bugün Değerini (NPV) analiz eder. Toplu Para Asistanı ise ekstra nakdinizi Çığ ve Kartopu yöntemleri arasında karşılaştırarak en kârlı kapatma planını sunar.</p>
+                                </div>
+                                <div>
+                                    <h3 class="text-[11px] font-bold text-[var(--apple-text)] mb-0.5">Hesaplamalarda KKDF, BSMV, stopaj ve 2026 BDDK sınırları dikkate alınıyor mu?</h3>
+                                    <p>Evet. Tüm bireysel, ticari ve mevduat hesaplamalarında güncel KKDF, BSMV ve stopaj oranları, kıstelyevm esasları ve 2026 yılı BDDK konut/taşıt kredi vade-limit düzenlemeleri otomatik olarak uygulanır.</p>
+                                </div>
+                            </div>
+                        </details>
+                    </section>
+
+                    <footer class="mt-auto pt-6 pb-4 sm:pt-8 sm:pb-4 w-full flex flex-col items-center gap-2">
+                        <nav class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[10px] font-semibold text-[var(--apple-text-muted)]" aria-label="Alt Bağlantılar">
+                            <a href="bireysel.html" class="hover:text-[var(--apple-yellow)] transition-colors no-underline">Bireysel</a>
+                            <span>·</span>
+                            <a href="ticari.html" class="hover:text-[var(--apple-yellow)] transition-colors no-underline">Ticari</a>
+                            <span>·</span>
+                            <a href="vadeli.html" class="hover:text-[var(--apple-yellow)] transition-colors no-underline">Vadeli</a>
+                            <span>·</span>
+                            <a href="vanaliz.html" class="hover:text-[var(--apple-yellow)] transition-colors no-underline">Vanaliz</a>
+                            <span>·</span>
+                            <a href="blog.html" class="hover:text-[var(--apple-yellow)] transition-colors no-underline">Rehber</a>
+                        </nav>
+                        <div class="text-[10px] text-[var(--apple-text-muted)] font-semibold uppercase tracking-widest">
+                            Hassas Hesaplama &amp; Karar Destek Altyapısı © 2026
+                        </div>
+                    </footer>
+
+                </main>
             </div>
         </div>
     </div>
@@ -901,7 +1093,6 @@
             checkConnection();
             initTheme();
             
-                  
             await loadGlobalRates();    
             
             // 1) Canlı verileri bir kez yükle
