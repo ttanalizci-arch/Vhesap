@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="tr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>Öneri, Hata Bildirimi & Google Yorumları - Vhesap</title>
+    <meta name="description" content="Vhesap & Vanaliz hakkında hata bildirimi, özellik önerisi gönderin veya Google hesabınızla kullanıcı yorumlarını okuyup değerlendirme paylaşın.">
+    <meta name="keywords" content="vhesap yorumlar, vhesap google yorumları, vhesap öneri, kredi hesaplama geri bildirim, vanaliz öneri">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ttanalizci-arch.github.io/Vhesap/oneri.html">
+
+    <!-- OpenGraph & Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Vhesap">
+    <meta property="og:url" content="https://ttanalizci-arch.github.io/Vhesap/oneri.html">
+    <meta property="og:title" content="Öneri, Hata Bildirimi & Google Yorumları - Vhesap">
+    <meta property="og:description" content="Vhesap & Vanaliz kullanıcı değerlendirmeleri, Google yorumları ve hata / özellik öneri formu.">
+    <meta property="og:image" content="https://ttanalizci-arch.github.io/Vhesap/icon-512.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Öneri & Google Yorumları - Vhesap">
+    <meta name="twitter:description" content="Vhesap & Vanaliz hakkında öneri gönderin veya Google hesabınızla değerlendirme yapın.">
+    <meta name="twitter:image" content="https://ttanalizci-arch.github.io/Vhesap/icon-512.png">
+
+    <!-- PWA & Mobil -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)">
+
+    <!-- Yapısal Veri (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Öneri, Hata Bildirimi & Google Yorumları - Vhesap",
+      "url": "https://ttanalizci-arch.github.io/Vhesap/oneri.html",
+      "description": "Vhesap finansal hesaplama portalı için hata bildirimi, özellik önerisi ve Google hesabı doğrulamalı kullanıcı yorumları sayfası.",
+      "inLanguage": "tr-TR",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Vhesap Ana Sayfa", "item": "https://ttanalizci-arch.github.io/Vhesap/" },
+          { "@type": "ListItem", "position": 2, "name": "Öneri & Google Yorumları", "item": "https://ttanalizci-arch.github.io/Vhesap/oneri.html" }
+        ]
+      }
+    }
+    </script>
+
+    <!-- Merkezi Analytics, Reklam & PWA -->
+    <script src="analytics.js" onerror="console.log('analytics.js yüklenemedi.')"></script>
+    <script src="ads.js" onerror="console.log('ads.js yüklenemedi.')"></script>
+    <script src="pwa-install.js" defer></script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Light Theme - Vhesap ile birebir aynı token'lar */
+            --apple-bg: #f4f4f5;
+            --apple-container-bg: radial-gradient(circle at top, #ffffff 0%, #f9fafb 100%);
+            --apple-card: #ffffff;
+            --apple-card-border: rgba(0, 0, 0, 0.06);
+            --apple-text: #18181b;
+            --apple-text-muted: #71717a;
+            --apple-yellow: #d97706;
+            --apple-yellow-hover: #b45309;
+            --apple-border: rgba(217, 119, 6, 0.15);
+            --apple-glow: rgba(217, 119, 6, 0.08);
+            --apple-badge-bg: rgba(217, 119, 6, 0.05);
+            --apple-badge-text: #b45309;
+            --apple-badge-border: rgba(217, 119, 6, 0.15);
+            --apple-input-bg: #f4f4f5;
+            --apple-input-border: rgba(0, 0, 0, 0.04);
+            --danger: #71717a;
+            --success: #d97706;
+        }
+
+        body.dark {
+            /* Dark Theme - Vhesap ile birebir aynı token'lar */
+            --apple-bg: #000000;
+            --apple-container-bg: radial-gradient(circle at top, rgba(24, 24, 27, 0.95) 0%, rgba(9, 9, 11, 0.98) 100%);
+            --apple-card: rgba(24, 24, 27, 0.7);
+            --apple-card-border: rgba(255, 255, 255, 0.04);
+            --apple-text: #f4f4f5;
+            --apple-text-muted: #a1a1aa;
+            --apple-yellow: #f59e0b;
+            --apple-yellow-hover: #d97706;
+            --apple-border: rgba(245, 158, 11, 0.15);
+            --apple-glow: rgba(245, 158, 11, 0.25);
+            --apple-badge-bg: rgba(161, 161, 170, 0.12);
+            --apple-badge-text: #f59e0b;
+            --apple-badge-border: rgba(161, 161, 170, 0.25);
+            --apple-input-bg: #18181b;
+            --apple-input-border: rgba(255, 255, 255, 0.04);
+            --danger: #a1a1aa;
+            --success: #f59e0b;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%;
+            height: 100vh; height: 100dvh;
+            overflow: hidden;
+            background-color: var(--apple-bg);
+            transition: background-color 0.3s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #vhesap-viewport {
+            color: var(--apple-text); display: flex; justify-content: center; align-items: flex-start;
+            position: absolute; top: 0; left: 0; width: 100vw;
+            height: 100vh; height: 100dvh; overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            background-color: var(--apple-bg);
+            transition: background-color 0.3s ease;
+        }
+
+        input, select, textarea, button, a {
+            -webkit-appearance: none; appearance: none; outline: none; font-family: inherit; touch-action: manipulation;
+        }
+        button { background: transparent; }
+
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--apple-card-border); border-radius: 10px; }
+
+        .apple-container {
+            background: var(--apple-container-bg); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+            width: 100%; max-width: 500px; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; position: relative;
+            padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (min-width: 641px) {
+            #vhesap-viewport { padding: 40px 0; }
+            .apple-container { height: auto; min-height: 890px; max-height: none; border-radius: 36px; border: 1px solid var(--apple-border); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); overflow: hidden; }
+        }
+
+        .main-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: rgba(128, 128, 128, 0.1); margin: 4px 16px; padding: 3px; border-radius: 12px; flex-shrink: 0; border: 1px solid rgba(128, 128, 128, 0.08); }
+        .nav-btn { padding: 8px 6px; border-radius: 9px; font-size: 11px; font-weight: 700; text-align: center; cursor: pointer; color: var(--apple-text-muted); min-height: 36px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; white-space: nowrap; }
+        .nav-btn.active { background: var(--apple-yellow); color: #000000; box-shadow: 0 4px 12px var(--apple-glow); font-weight: 800; }
+
+        .scroll-area { flex: 1; padding: 12px 16px 36px; }
+
+        .input-card { background: var(--apple-card); border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; border: 1px solid var(--apple-card-border); transition: all 0.3s; }
+        .input-card:focus-within { border-color: var(--apple-yellow); box-shadow: 0 0 15px var(--apple-glow); transform: translateY(-1px); }
+        .apple-input, .apple-select { width: 100%; border: none; color: var(--apple-yellow); font-size: 15px; font-weight: 600; padding: 4px 0; background: transparent; }
+        .apple-select option, #review-sort option { background: var(--apple-card); color: var(--apple-text); }
+        .label-text { color: var(--apple-text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; display: block; font-weight: 700; }
+
+        .action-btn { background: linear-gradient(135deg, var(--apple-yellow) 0%, var(--apple-yellow-hover) 100%); width: 100%; min-height: 50px; padding: 14px; border-radius: 16px; font-weight: 800; font-size: 14px; margin-top: 12px; color: #000000; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px -10px var(--apple-glow); transition: all 0.2s; cursor: pointer; }
+        .action-btn:active { transform: scale(0.98); opacity: 0.9; }
+        .action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+        .global-theme-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--apple-card); border: 1px solid rgba(128, 128, 128, 0.2); color: var(--apple-yellow); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-decoration: none; }
+        .global-theme-btn:active { transform: scale(0.92); }
+
+        .star-btn { font-size: 22px; color: var(--apple-text-muted); opacity: 0.35; cursor: pointer; transition: transform 0.15s, color 0.15s, opacity 0.15s; padding: 4px; }
+        .star-btn.active { color: var(--apple-yellow); opacity: 1; }
+        .star-btn:hover { transform: scale(1.15); }
+
+        .review-card { background: var(--apple-card); border: 1px solid var(--apple-card-border); border-radius: 18px; padding: 14px; position: relative; transition: border-color 0.2s; }
+        .review-card:hover { border-color: var(--apple-border); }
+    </style>
+    <link rel="stylesheet" href="vhesap-tailwind.css">
+</head>
+<body class="dark selection:bg-amber-500/30">
+
+    <!-- Toast Bildirimi -->
+    <div id="toast-container" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 z-[2000] pointer-events-none transition-all duration-300 transform translate-y-[-20px] opacity-0 bg-[var(--apple-card)] text-[var(--apple-text)] px-4 py-2.5 rounded-xl shadow-lg border border-amber-500/30 text-[11px] text-center font-bold flex items-center gap-2 max-w-[90vw]">
+        <i class="fa-solid fa-circle-info text-[var(--apple-yellow)] flex-shrink-0"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <div id="swipe-wrapper" style="position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden;">
+        <div id="vhesap-viewport">
+            <main class="apple-container" id="main-container">
+
+                <!-- Üst Başlık (Bireysel/Ticari/Vadeli ile aynı düzen) -->
+                <header class="flex items-center justify-between px-5 pt-4 pb-2 flex-shrink-0">
+                    <div class="w-16 flex justify-start"></div>
+                    <div class="flex items-baseline gap-2">
+                        <h1 class="text-2xl font-extrabold tracking-tight text-amber-500">Öneri</h1>
+                        <span class="text-[9px] text-amber-500 opacity-85 font-bold uppercase tracking-wider bg-[var(--apple-badge-bg)] px-1.5 py-0.5 rounded border border-[var(--apple-badge-border)]">& Yorumlar</span>
+                    </div>
+                    <div class="w-16 flex justify-end">
+                        <a href="index.html" class="global-theme-btn" title="Ana Sayfa" aria-label="Ana Sayfa">
+                            <i class="fa-solid fa-house text-sm"></i>
+                        </a>
+                    </div>
+                </header>
+
+                <!-- Sekme Çubuğu -->
+                <div class="main-nav" role="tablist" aria-label="Öneri ve Google Yorumları Sekmeleri">
+                    <button type="button" role="tab" aria-selected="true" aria-controls="panel-form" id="tab-btn-form" class="nav-btn active" onclick="switchTab('form')">
+                        <i class="fa-solid fa-comment-dots"></i> Hata / Öneri
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" aria-controls="panel-reviews" id="tab-btn-reviews" class="nav-btn" onclick="switchTab('reviews')">
+                        <i class="fa-brands fa-google"></i> Google Yorumları <span id="tab-review-count" class="opacity-80">(0)</span>
+                    </button>
+                </div>
+
+                <div class="scroll-area flex-1">
+
+                    <!-- SEKME 1: HATA / ÖNERİ FORMU -->
+                    <section id="panel-form" role="tabpanel" aria-labelledby="tab-btn-form">
+                        <div class="bg-[var(--apple-card)] border border-[var(--apple-card-border)] rounded-2xl p-4 mb-3 text-left">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-envelope-open-text text-base"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-sm font-bold text-[var(--apple-text)]">Hata & Özellik Öneri Bildirimi</h2>
+                                    <p class="text-[11px] text-[var(--apple-text-muted)] leading-snug mt-0.5">Fark ettiğiniz hesaplama hatalarını veya eklenmesini istediğiniz araçları doğrudan bize iletin.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="feedback-form" action="https://formsubmit.co/vhesap.com@gmail.com" method="POST" enctype="multipart/form-data" class="space-y-3" onsubmit="trackFeedbackSubmit()">
+                            <input type="hidden" name="_subject" value="Vhesap & Vanaliz - Yeni Hata / Öneri Bildirimi">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_template" value="table">
+                            <input type="hidden" name="_next" value="https://ttanalizci-arch.github.io/Vhesap/oneri.html?gonderildi=1">
+                            <input type="hidden" name="Bildirim_Turu" value="Hata / Öneri Bildirimi">
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="input-card !mb-0 !p-3">
+                                    <label for="fb-name" class="label-text">Ad Soyad (İsteğe Bağlı)</label>
+                                    <input type="text" id="fb-name" name="Ad_Soyad" class="apple-input text-sm" placeholder="İsim">
+                                </div>
+                                <div class="input-card !mb-0 !p-3">
+                                    <label for="fb-phone" class="label-text">Telefon (İsteğe Bağlı)</label>
+                                    <input type="tel" id="fb-phone" name="Telefon" class="apple-input text-sm" placeholder="5xx">
+                                </div>
+                            </div>
+
+                            <div class="input-card !p-3">
+                                <label for="fb-email" class="label-text">E-posta (Zorunlu - Yanıt için)</label>
+                                <input type="email" id="fb-email" name="email" required class="apple-input text-sm" placeholder="mail@ornek.com">
+                            </div>
+
+                            <div class="input-card !p-3">
+                                <label for="fb-screen" class="label-text">Hangi Ekranda Sorun / Öneri Var?</label>
+                                <div class="relative bg-[var(--apple-input-bg)] border border-[var(--apple-input-border)] rounded-lg mt-1 px-3 py-1.5 flex items-center">
+                                    <select id="fb-screen" name="İlgili_Ekran" class="apple-select text-sm w-full outline-none appearance-none bg-transparent">
+                                        <option value="Belirtilmedi">Seçiniz...</option>
+                                        <option value="Bireysel - İhtiyaç">Bireysel - İhtiyaç</option>
+                                        <option value="Bireysel - Konut">Bireysel - Konut</option>
+                                        <option value="Bireysel - Taşıt">Bireysel - Taşıt</option>
+                                        <option value="Bireysel - Ek Hesap">Bireysel - Ek Hesap</option>
+                                        <option value="Ticari - Taksitli">Ticari - Taksitli</option>
+                                        <option value="Ticari - Rotatif">Ticari - Rotatif</option>
+                                        <option value="Ticari - Spot">Ticari - Spot</option>
+                                        <option value="Ticari - İskonto">Ticari - İskonto</option>
+                                        <option value="Vadeli / Mevduat">Vadeli / Mevduat</option>
+                                        <option value="Vanaliz Portalı">Vanaliz Portalı</option>
+                                        <option value="Finans Rehberi (Blog)">Finans Rehberi (Blog)</option>
+                                        <option value="Diğer (Genel)">Diğer (Genel)</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down text-[10px] text-[var(--apple-text-muted)] absolute right-4 pointer-events-none"></i>
+                                </div>
+                            </div>
+
+                            <div class="input-card !p-3">
+                                <label for="fb-current" class="label-text">Mevcut Durum / Hata Nedir?</label>
+                                <textarea id="fb-current" name="Mevcut_Durum" rows="2" class="apple-input text-sm w-full resize-none" placeholder="Örn: Uygulama taksiti hatalı hesaplıyor / Şu özellik eksik..."></textarea>
+                            </div>
+
+                            <div class="input-card !p-3">
+                                <label for="fb-expected" class="label-text">Nasıl Olmalı / Öneriniz Nedir?</label>
+                                <textarea id="fb-expected" name="Beklenti_Oneri" rows="2" class="apple-input text-sm w-full resize-none" placeholder="Örn: Taksit tutarının böyle çıkması gerekiyor / Şöyle bir buton olmalı..."></textarea>
+                            </div>
+
+                            <div class="input-card !p-3">
+                                <label for="fb-details" class="label-text">Ek Açıklama / Detaylar (Zorunlu)</label>
+                                <textarea id="fb-details" name="Aciklama" required rows="3" class="apple-input text-sm w-full resize-none" placeholder="Lütfen durumu detaylıca açıklayın..."></textarea>
+                            </div>
+
+                            <div class="input-card !p-3 border-dashed border-2 border-[var(--apple-border)] bg-[var(--apple-badge-bg)]">
+                                <label for="fb-file" class="label-text flex items-center gap-1.5"><i class="fa-solid fa-cloud-arrow-up"></i> Ekran Görüntüsü Yükle (Faydalı Olur)</label>
+                                <input type="file" id="fb-file" name="attachment" accept="image/*" class="w-full text-xs text-[var(--apple-text-muted)] mt-2 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-bold file:bg-[var(--apple-yellow)] file:text-black hover:file:opacity-90 transition-all cursor-pointer">
+                            </div>
+
+                            <button type="submit" class="action-btn !mt-2">
+                                <i class="fa-regular fa-paper-plane mr-2"></i> GÖNDER
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- SEKME 2: GOOGLE YORUMLARI -->
+                    <section id="panel-reviews" role="tabpanel" aria-labelledby="tab-btn-reviews" class="hidden space-y-4">
+
+                        <!-- Puan Özeti Kartı -->
+                        <div class="bg-[var(--apple-card)] border border-[var(--apple-card-border)] rounded-2xl p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-[var(--apple-border)] flex items-center justify-center text-amber-500 text-xl flex-shrink-0">
+                                    <i class="fa-brands fa-google"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-baseline gap-2">
+                                        <span id="avg-rating-score" class="text-2xl font-black text-[var(--apple-text)] tabular-nums">0.0</span>
+                                        <span class="text-xs font-bold text-[var(--apple-text-muted)]">/ 5.0</span>
+                                    </div>
+                                    <div id="avg-rating-stars" class="flex items-center gap-0.5 text-amber-500 text-xs mt-0.5" aria-label="Ortalama Puan">
+                                        <i class="fa-regular fa-star"></i>
+                                        <i class="fa-regular fa-star"></i>
+                                        <i class="fa-regular fa-star"></i>
+                                        <i class="fa-regular fa-star"></i>
+                                        <i class="fa-regular fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs font-extrabold text-[var(--apple-text)]"><span id="total-review-count">0</span> Yorum</div>
+                                <div class="text-[10px] font-semibold text-[var(--apple-text-muted)] uppercase tracking-wider mt-0.5">Google Doğrulamalı</div>
+                            </div>
+                        </div>
+
+                        <!-- Giriş Yapılmamış Durum -->
+                        <div id="google-login-card" class="bg-[var(--apple-card)] border border-[var(--apple-card-border)] rounded-2xl p-5 text-center space-y-3">
+                            <p class="text-xs text-[var(--apple-text-muted)] font-medium leading-relaxed">
+                                Google hesabınızla giriş yaparak Vhesap & Vanaliz deneyiminizi puanlayabilir ve önerilerinizi diğer kullanıcılarla paylaşabilirsiniz.
+                            </p>
+                            <button type="button" id="google-login-btn" class="action-btn !mt-0 !min-h-[44px] !py-3 !text-xs">
+                                <i class="fa-brands fa-google mr-2 text-sm"></i> GOOGLE İLE GİRİŞ YAP
+                            </button>
+                        </div>
+
+                        <!-- Giriş Yapılmış Durum: Yorum Yazma Formu -->
+                        <div id="google-review-form-card" class="hidden bg-[var(--apple-card)] border border-[var(--apple-card-border)] rounded-2xl p-4 space-y-3">
+                            <div class="flex items-center justify-between pb-2.5 border-b border-[var(--apple-card-border)]">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <img id="review-user-photo" src="" alt="Profil" referrerpolicy="no-referrer" class="w-8 h-8 rounded-full object-cover border border-[var(--apple-border)] flex-shrink-0">
+                                    <div class="min-w-0">
+                                        <div id="review-user-name" class="text-xs font-extrabold text-[var(--apple-text)] truncate"></div>
+                                        <div id="review-user-role" class="text-[10px] font-semibold text-[var(--apple-text-muted)]">Google Hesabı</div>
+                                    </div>
+                                </div>
+                                <button type="button" id="google-logout-btn" class="text-xs font-bold text-[var(--apple-text-muted)] hover:text-[var(--apple-yellow)] transition-colors px-2 py-1 cursor-pointer" title="Çıkış Yap" aria-label="Çıkış Yap">
+                                    <i class="fa-solid fa-right-from-bracket mr-1"></i> Çıkış
+                                </button>
+                            </div>
+
+                            <!-- Yıldız Seçimi -->
+                            <div>
+                                <span class="label-text">Puanınız</span>
+                                <div id="star-picker" class="flex items-center justify-between mt-1">
+                                    <div class="flex items-center gap-1" role="radiogroup" aria-label="Yıldız Puanı">
+                                        <button type="button" class="star-btn active" data-star="1" aria-label="1 Yıldız"><i class="fa-solid fa-star"></i></button>
+                                        <button type="button" class="star-btn active" data-star="2" aria-label="2 Yıldız"><i class="fa-solid fa-star"></i></button>
+                                        <button type="button" class="star-btn active" data-star="3" aria-label="3 Yıldız"><i class="fa-solid fa-star"></i></button>
+                                        <button type="button" class="star-btn active" data-star="4" aria-label="4 Yıldız"><i class="fa-solid fa-star"></i></button>
+                                        <button type="button" class="star-btn active" data-star="5" aria-label="5 Yıldız"><i class="fa-solid fa-star"></i></button>
+                                    </div>
+                                    <span id="selected-star-label" class="text-[11px] font-bold text-[var(--apple-yellow)]">5 / 5 - Mükemmel</span>
+                                </div>
+                            </div>
+
+                            <!-- Konu Seçimi -->
+                            <div>
+                                <label for="review-topic" class="label-text">Konu</label>
+                                <div class="relative bg-[var(--apple-input-bg)] border border-[var(--apple-input-border)] rounded-xl mt-1 px-3 py-1.5 flex items-center">
+                                    <select id="review-topic" class="apple-select text-xs w-full outline-none appearance-none bg-transparent">
+                                        <option value="Genel Değerlendirme">Genel Değerlendirme</option>
+                                        <option value="Özellik Önerisi">Özellik Önerisi</option>
+                                        <option value="Hesaplama Deneyimi">Hesaplama Deneyimi</option>
+                                        <option value="Vanaliz & Portföy">Vanaliz & Portföy</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down text-[10px] text-[var(--apple-text-muted)] absolute right-3 pointer-events-none"></i>
+                                </div>
+                            </div>
+
+                            <!-- Yorum Metni -->
+                            <div>
+                                <label for="review-textarea" class="label-text">Yorumunuz / Öneriniz</label>
+                                <textarea id="review-textarea" maxlength="500" rows="3" class="w-full mt-1 bg-[var(--apple-input-bg)] border border-[var(--apple-input-border)] focus:border-[var(--apple-yellow)] rounded-xl p-3 text-xs text-[var(--apple-text)] resize-none transition-colors" placeholder="Vhesap deneyiminizi veya önerinizi paylaşın... (En az 5, en fazla 500 karakter)"></textarea>
+                                <div class="flex items-center justify-between mt-1.5">
+                                    <span id="review-char-count" class="text-[10px] font-bold text-[var(--apple-text-muted)]">0 / 500</span>
+                                    <button type="button" id="publish-review-btn" class="px-4 py-2 rounded-xl bg-[var(--apple-yellow)] hover:bg-[var(--apple-yellow-hover)] text-black font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                                        <i class="fa-solid fa-paper-plane mr-1.5"></i> Onaya Gönder
+                                    </button>
+                                </div>
+                                <p class="text-[10px] text-[var(--apple-text-muted)] mt-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-halved text-amber-500"></i> Yorumlar yönetici onayından sonra herkese açık olarak yayınlanır.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Yönetici Onay Kuyruğu (Yalnızca Admin Giriş Yaptığında Görünür) -->
+                        <div id="admin-pending-section" class="hidden space-y-2.5">
+                            <div class="flex items-center justify-between px-1">
+                                <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-clock"></i> Onay Bekleyen Yorumlar (<span id="pending-review-count">0</span>)
+                                </h3>
+                                <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-500 border border-amber-500/30">Yönetici Modu</span>
+                            </div>
+                            <div id="pending-reviews-list" class="space-y-3"></div>
+                        </div>
+
+                        <!-- Kullanıcının Kendi Onay Bekleyen Yorumları -->
+                        <div id="user-own-pending-section" class="hidden space-y-2.5">
+                            <div class="flex items-center justify-between px-1">
+                                <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hourglass-half"></i> Onay Bekleyen Yorumunuz
+                                </h3>
+                            </div>
+                            <div id="user-own-pending-list" class="space-y-2.5"></div>
+                        </div>
+
+                        <!-- Yorum Listesi (Onaylananlar) -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between px-1">
+                                <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--apple-text-muted)]">Onaylı Kullanıcı Değerlendirmeleri</h3>
+                                <select id="review-sort" aria-label="Yorum Sıralaması" class="text-[11px] font-bold text-[var(--apple-yellow)] bg-transparent cursor-pointer">
+                                    <option value="newest">En Yeni</option>
+                                    <option value="highest">En Yüksek Puan</option>
+                                </select>
+                            </div>
+                            <div id="reviews-list" class="space-y-3">
+                                <div class="bg-[var(--apple-card)] border border-[var(--apple-card-border)] rounded-2xl p-6 text-center text-xs text-[var(--apple-text-muted)] font-semibold">
+                                    <i class="fa-solid fa-spinner fa-spin text-amber-500 text-lg mb-2 block"></i>
+                                    Google yorumları yükleniyor...
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div id="ad-slot-homeBottom" class="w-full mt-5"></div>
+
+                    <footer class="pt-6 pb-2 w-full flex justify-center">
+                        <div class="text-[10px] text-[var(--apple-text-muted)] font-semibold uppercase tracking-widest">
+                            Vhesap & Vanaliz © 2026
+                        </div>
+                    </footer>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // --- TEMA SENKRONİZASYONU ---
+        function applyTheme(isDark) {
+            const icon = document.getElementById('theme-toggle-icon');
+            if (isDark) {
+                document.body.classList.add('dark');
+                if (icon) icon.className = 'fa-solid fa-sun text-xs';
+            } else {
+                document.body.classList.remove('dark');
+                if (icon) icon.className = 'fa-solid fa-moon text-xs';
+            }
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem('vhesap_global_theme') || 'dark';
+            applyTheme(saved !== 'light');
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'vhesap_global_theme') {
+                applyTheme(e.newValue !== 'light');
+            }
+        });
+
+        // --- TOAST ---
+        let toastTimer;
+        window.showToast = function(msg) {
+            const container = document.getElementById('toast-container');
+            const text = document.getElementById('toast-message');
+            if (!container || !text) return;
+            text.textContent = msg;
+            container.style.opacity = '1';
+            container.style.transform = 'translate(-50%, 0)';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                container.style.opacity = '0';
+                container.style.transform = 'translate(-50%, -20px)';
+            }, 3500);
+        };
+
+        // --- SEKME GEÇİŞİ ---
+        window.switchTab = function(tabName) {
+            const formPanel = document.getElementById('panel-form');
+            const reviewsPanel = document.getElementById('panel-reviews');
+            const btnForm = document.getElementById('tab-btn-form');
+            const btnReviews = document.getElementById('tab-btn-reviews');
+
+            if (tabName === 'reviews') {
+                formPanel.classList.add('hidden');
+                reviewsPanel.classList.remove('hidden');
+                btnForm.classList.remove('active');
+                btnForm.setAttribute('aria-selected', 'false');
+                btnReviews.classList.add('active');
+                btnReviews.setAttribute('aria-selected', 'true');
+            } else {
+                reviewsPanel.classList.add('hidden');
+                formPanel.classList.remove('hidden');
+                btnReviews.classList.remove('active');
+                btnReviews.setAttribute('aria-selected', 'false');
+                btnForm.classList.add('active');
+                btnForm.setAttribute('aria-selected', 'true');
+            }
+        };
+
+        window.trackFeedbackSubmit = function() {
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', 'submit', { event_category: 'Feedback', event_label: 'Hata_Oneri_Formu' });
+            }
+        };
+
+        // Başlangıç teması ve URL tab parametresi
+        initTheme();
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialTab = urlParams.get('tab');
+        if (initialTab === 'yorumlar' || initialTab === 'reviews') {
+            window.switchTab('reviews');
+        }
+        if (urlParams.get('gonderildi') === '1') {
+            setTimeout(() => window.showToast('Öneriniz vhesap.com@gmail.com adresine iletildi. Teşekkürler!'), 300);
+        }
+    </script>
+
+    <!-- FIREBASE GOOGLE AUTH & FIRESTORE YORUMLAR MODÜLÜ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, collection, query, where, serverTimestamp, onSnapshot, addDoc, doc, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const ADMIN_EMAILS = ["vhesap.com@gmail.com", "ttanalizci@gmail.com"];
+        const SITE_REVIEWS_POST_ID = "__vhesap_site_reviews__";
+        const SPAM_COOLDOWN_MS = 10000;
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCXCeJn7Nyz1hfYt0RRcW5yPOtDxgDpE_4",
+            authDomain: "vhesap-tr.firebaseapp.com",
+            projectId: "vhesap-tr",
+            storageBucket: "vhesap-tr.firebasestorage.app",
+            messagingSenderId: "705403983274",
+            appId: "1:705403983274:web:497f04d17ef59465eb07d3"
+        };
+
+        const STAR_LABELS = {
+            1: "1 / 5 - Geliştirilmeli",
+            2: "2 / 5 - Orta",
+            3: "3 / 5 - İyi",
+            4: "4 / 5 - Çok İyi",
+            5: "5 / 5 - Mükemmel"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        let currentUser = null;
+        let isSuperAdmin = false;
+        let selectedRating = 5;
+        let cachedReviews = [];
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str || '';
+            return div.innerHTML;
+        }
+
+        function renderStarsHtml(rating) {
+            const safe = Math.max(1, Math.min(5, Math.round(Number(rating) || 5)));
+            let out = '';
+            for (let i = 1; i <= 5; i++) {
+                out += `<i class="${i <= safe ? 'fa-solid' : 'fa-regular'} fa-star"></i>`;
+            }
+            return out;
+        }
+
+        function updateStarPickerUI(value) {
+            selectedRating = value;
+            document.querySelectorAll('#star-picker .star-btn').forEach((btn) => {
+                const starVal = Number(btn.getAttribute('data-star'));
+                btn.classList.toggle('active', starVal <= selectedRating);
+            });
+            const labelEl = document.getElementById('selected-star-label');
+            if (labelEl) labelEl.textContent = STAR_LABELS[selectedRating] || `${selectedRating} / 5`;
+        }
+
+        document.querySelectorAll('#star-picker .star-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                updateStarPickerUI(Number(btn.getAttribute('data-star')));
+            });
+        });
+
+        const reviewTextarea = document.getElementById('review-textarea');
+        const charCountEl = document.getElementById('review-char-count');
+        reviewTextarea.addEventListener('input', () => {
+            const len = reviewTextarea.value.length;
+            charCountEl.textContent = `${len} / 500`;
+            charCountEl.style.color = len >= 480 ? 'var(--apple-yellow)' : 'var(--apple-text-muted)';
+        });
+
+        function isApprovedReview(item) {
+            return item.status === 'approved' || !item.status;
+        }
+
+        function isPendingReview(item) {
+            return item.status === 'pending';
+        }
+
+        async function approveReviewDoc(reviewItem) {
+            try {
+                await updateDoc(doc(db, 'comments', reviewItem.id), {
+                    status: 'approved',
+                    approvedAt: serverTimestamp()
+                });
+                window.showToast('Yorum onaylandı ve yayınlandı.');
+            } catch (err) {
+                // Firestore kuralları yalnızca create+delete izni veriyorsa güvenli geçiş
+                try {
+                    await addDoc(collection(db, 'comments'), {
+                        postId: SITE_REVIEWS_POST_ID,
+                        uid: reviewItem.uid || '',
+                        authorName: reviewItem.authorName || 'Google Kullanıcısı',
+                        authorPhoto: reviewItem.authorPhoto || '',
+                        rating: Number(reviewItem.rating) || 5,
+                        reviewType: reviewItem.reviewType || 'Genel Değerlendirme',
+                        text: reviewItem.text || '',
+                        status: 'approved',
+                        createdAt: reviewItem.createdAt || serverTimestamp(),
+                        approvedAt: serverTimestamp()
+                    });
+                    await deleteDoc(doc(db, 'comments', reviewItem.id));
+                    window.showToast('Yorum onaylandı ve yayınlandı.');
+                } catch (fallbackErr) {
+                    console.error('Onaylama hatası:', fallbackErr);
+                    window.showToast('Yorum onaylanamadı. Yönetici yetkilerinizi kontrol edin.');
+                }
+            }
+        }
+
+        function buildReviewCardHtml(d, options = {}) {
+            const { isPendingCard = false, showAdminActions = false } = options;
+            const tarih = d.createdAt?.toDate ? d.createdAt.toDate().toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Az önce';
+            const canDelete = !showAdminActions && (isSuperAdmin || (currentUser && d.uid === currentUser.uid));
+            const topicBadge = d.reviewType
+                ? `<span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)] border border-[var(--apple-badge-border)]">${escapeHtml(d.reviewType)}</span>`
+                : '';
+            const pendingBadge = isPendingCard
+                ? `<span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-500 border border-amber-500/30">Onay Bekliyor</span>`
+                : '';
+            const avatar = d.authorPhoto
+                ? `<img src="${escapeHtml(d.authorPhoto)}" alt="${escapeHtml(d.authorName)}" referrerpolicy="no-referrer" class="w-9 h-9 rounded-full object-cover border border-[var(--apple-border)] flex-shrink-0">`
+                : `<div class="w-9 h-9 rounded-full bg-amber-500/15 text-amber-500 flex items-center justify-center font-bold text-xs flex-shrink-0">${escapeHtml((d.authorName || 'K').charAt(0).toUpperCase())}</div>`;
+
+            const adminActionBar = showAdminActions
+                ? `<div class="flex items-center gap-2 mt-3 pt-2.5 border-t border-[var(--apple-card-border)]">
+                        <button type="button" data-approve-id="${escapeHtml(d.id)}" class="btn-approve-review flex-1 py-2 rounded-xl bg-[var(--apple-yellow)] hover:opacity-90 text-black font-extrabold text-[11px] uppercase tracking-wider transition-all cursor-pointer">
+                            <i class="fa-solid fa-check mr-1"></i> Onayla
+                        </button>
+                        <button type="button" data-delete-id="${escapeHtml(d.id)}" class="btn-delete-review flex-1 py-2 rounded-xl bg-[rgba(128,128,128,0.1)] hover:bg-[rgba(128,128,128,0.2)] border border-[var(--apple-card-border)] text-[var(--apple-text-muted)] hover:text-[var(--apple-text)] font-extrabold text-[11px] uppercase tracking-wider transition-colors cursor-pointer">
+                            <i class="fa-solid fa-xmark mr-1"></i> Reddet / Sil
+                        </button>
+                    </div>`
+                : '';
+
+            return `
+                <article class="review-card ${isPendingCard ? '!border-amber-500/30' : ''}">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            ${avatar}
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-extrabold text-[var(--apple-text)] truncate">${escapeHtml(d.authorName || 'Google Kullanıcısı')}</span>
+                                    <i class="fa-brands fa-google text-[10px] text-amber-500" title="Google Hesabı Doğrulandı"></i>
+                                </div>
+                                <div class="flex items-center gap-2 mt-0.5">
+                                    <span class="text-amber-500 text-[10px] flex items-center gap-0.5">${renderStarsHtml(d.rating)}</span>
+                                    <span class="text-[10px] text-[var(--apple-text-muted)] font-medium">${tarih}</span>
+                                </div>
+                            </div>
+                        </div>
+                        ${canDelete ? `<button type="button" data-delete-id="${escapeHtml(d.id)}" class="btn-delete-review text-xs text-[var(--apple-text-muted)] hover:text-[var(--apple-yellow)] p-1 cursor-pointer" title="Yorumu Sil" aria-label="Yorumu Sil"><i class="fa-solid fa-trash"></i></button>` : ''}
+                    </div>
+                    ${(topicBadge || pendingBadge) ? `<div class="mb-2 flex flex-wrap items-center gap-1.5">${topicBadge}${pendingBadge}</div>` : ''}
+                    <p class="text-xs text-[var(--apple-text)] opacity-90 leading-relaxed whitespace-pre-line break-words">${escapeHtml(d.text)}</p>
+                    ${adminActionBar}
+                </article>
+            `;
+        }
+
+        function bindReviewActions(containerEl) {
+            if (!containerEl) return;
+            containerEl.querySelectorAll('.btn-delete-review').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.getAttribute('data-delete-id');
+                    if (!id) return;
+                    try {
+                        await deleteDoc(doc(db, 'comments', id));
+                        window.showToast('Yorum silindi.');
+                    } catch (err) {
+                        window.showToast('Yorum silinemedi. Yetkinizi kontrol edin.');
+                    }
+                });
+            });
+            containerEl.querySelectorAll('.btn-approve-review').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.getAttribute('data-approve-id');
+                    const found = cachedReviews.find((item) => item.id === id);
+                    if (!found) return;
+                    btn.disabled = true;
+                    await approveReviewDoc(found);
+                });
+            });
+        }
+
+        function renderReviews() {
+            const listEl = document.getElementById('reviews-list');
+            const totalEl = document.getElementById('total-review-count');
+            const tabCountEl = document.getElementById('tab-review-count');
+            const avgScoreEl = document.getElementById('avg-rating-score');
+            const avgStarsEl = document.getElementById('avg-rating-stars');
+            const sortMode = document.getElementById('review-sort')?.value || 'newest';
+
+            const approvedReviews = cachedReviews.filter(isApprovedReview);
+            const pendingReviews = cachedReviews
+                .filter(isPendingReview)
+                .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+
+            // 1) Admin Onay Kuyruğu
+            const adminSection = document.getElementById('admin-pending-section');
+            const pendingListEl = document.getElementById('pending-reviews-list');
+            const pendingCountEl = document.getElementById('pending-review-count');
+            if (adminSection && pendingListEl && pendingCountEl) {
+                if (isSuperAdmin) {
+                    adminSection.classList.remove('hidden');
+                    pendingCountEl.textContent = String(pendingReviews.length);
+                    if (pendingReviews.length === 0) {
+                        pendingListEl.innerHTML = `
+                            <div class="bg-[var(--apple-card)] border border-[var(--apple-card-border)] rounded-2xl p-4 text-center text-[11px] text-[var(--apple-text-muted)] font-semibold">
+                                Şu an onay bekleyen yorum bulunmuyor.
+                            </div>`;
+                    } else {
+                        pendingListEl.innerHTML = pendingReviews
+                            .map((d) => buildReviewCardHtml(d, { isPendingCard: true, showAdminActions: true }))
+                            .join('');
+                        bindReviewActions(pendingListEl);
+                    }
+                } else {
+                    adminSection.classList.add('hidden');
+                    pendingListEl.innerHTML = '';
+                }
+            }
+
+            // 2) Normal Kullanıcının Kendi Bekleyen Yorumları
+            const ownPendingSection = document.getElementById('user-own-pending-section');
+            const ownPendingList = document.getElementById('user-own-pending-list');
+            if (ownPendingSection && ownPendingList) {
+                const myPending = !isSuperAdmin && currentUser
+                    ? pendingReviews.filter((d) => d.uid === currentUser.uid)
+                    : [];
+                if (myPending.length > 0) {
+                    ownPendingSection.classList.remove('hidden');
+                    ownPendingList.innerHTML = myPending
+                        .map((d) => buildReviewCardHtml(d, { isPendingCard: true, showAdminActions: false }))
+                        .join('');
+                    bindReviewActions(ownPendingList);
+                } else {
+                    ownPendingSection.classList.add('hidden');
+                    ownPendingList.innerHTML = '';
+                }
+            }
+
+            // 3) Herkese Açık Onaylı Yorumlar
+            const count = approvedReviews.length;
+            if (totalEl) totalEl.textContent = String(count);
+            if (tabCountEl) tabCountEl.textContent = `(${count})`;
+
+            if (count === 0) {
+                if (avgScoreEl) avgScoreEl.textContent = '0.0';
+                if (avgStarsEl) {
+                    avgStarsEl.innerHTML = Array(5).fill('<i class="fa-regular fa-star"></i>').join('');
+                }
+                listEl.innerHTML = `
+                    <div class="bg-[var(--apple-card)] border border-[var(--apple-card-border)] rounded-2xl p-6 text-center space-y-1.5">
+                        <i class="fa-regular fa-comments text-2xl text-amber-500/60"></i>
+                        <div class="text-xs font-bold text-[var(--apple-text)]">Henüz onaylı değerlendirme bulunmuyor</div>
+                        <p class="text-[11px] text-[var(--apple-text-muted)]">Google hesabınızla giriş yaparak ilk yorumu onaya gönderebilirsiniz.</p>
+                    </div>`;
+                return;
+            }
+
+            const totalStars = approvedReviews.reduce((acc, item) => acc + (Number(item.rating) || 5), 0);
+            const avg = totalStars / count;
+            if (avgScoreEl) avgScoreEl.textContent = avg.toFixed(1);
+            if (avgStarsEl) avgStarsEl.innerHTML = renderStarsHtml(avg);
+
+            const sorted = [...approvedReviews].sort((a, b) => {
+                if (sortMode === 'highest') {
+                    const diff = (Number(b.rating) || 5) - (Number(a.rating) || 5);
+                    if (diff !== 0) return diff;
+                }
+                return (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0);
+            });
+
+            listEl.innerHTML = sorted.map((d) => buildReviewCardHtml(d)).join('');
+            bindReviewActions(listEl);
+        }
+
+        document.getElementById('review-sort')?.addEventListener('change', renderReviews);
+
+        // Firestore Canlı Dinleme
+        const reviewsQuery = query(collection(db, 'comments'), where('postId', '==', SITE_REVIEWS_POST_ID));
+        onSnapshot(
+            reviewsQuery,
+            (snapshot) => {
+                cachedReviews = [];
+                snapshot.forEach((docSnap) => cachedReviews.push({ id: docSnap.id, ...docSnap.data() }));
+                renderReviews();
+            },
+            (error) => {
+                console.warn('Google yorumları okunamadı:', error);
+                const listEl = document.getElementById('reviews-list');
+                if (listEl) {
+                    listEl.innerHTML = `
+                        <div class="bg-[var(--apple-card)] border border-[var(--apple-card-border)] rounded-2xl p-5 text-center space-y-1.5">
+                            <i class="fa-solid fa-circle-exclamation text-amber-500 text-lg"></i>
+                            <div class="text-xs font-bold text-[var(--apple-text)]">Yorumlar şu an yüklenemedi</div>
+                            <p class="text-[11px] text-[var(--apple-text-muted)]">Lütfen internet bağlantınızı kontrol edin veya biraz sonra tekrar deneyin.</p>
+                        </div>`;
+                }
+            }
+        );
+
+        // Auth Durum Takibi
+        onAuthStateChanged(auth, async (user) => {
+            const loginCard = document.getElementById('google-login-card');
+            const formCard = document.getElementById('google-review-form-card');
+
+            if (user) {
+                const lastActivity = localStorage.getItem('vhesap_last_activity');
+                if (lastActivity && (Date.now() - parseInt(lastActivity, 10)) > 3600000) {
+                    await signOut(auth);
+                    localStorage.removeItem('vhesap_last_activity');
+                    window.showToast('Oturum süreniz doldu. Lütfen tekrar giriş yapın.');
+                    return;
+                }
+                localStorage.setItem('vhesap_last_activity', Date.now().toString());
+
+                currentUser = user;
+                const emailLower = (user.email || '').toLowerCase();
+                isSuperAdmin = ADMIN_EMAILS.includes(emailLower);
+
+                document.getElementById('review-user-photo').src = user.photoURL || 'icon-192.png';
+                document.getElementById('review-user-name').textContent = user.displayName || 'Google Kullanıcısı';
+                document.getElementById('review-user-role').textContent = isSuperAdmin ? 'Kurucu Admin (Onay Yetkili)' : 'Google Hesabı Doğrulandı';
+                const publishBtn = document.getElementById('publish-review-btn');
+                if (publishBtn) {
+                    publishBtn.innerHTML = isSuperAdmin
+                        ? '<i class="fa-solid fa-paper-plane mr-1.5"></i> Yayınla'
+                        : '<i class="fa-solid fa-paper-plane mr-1.5"></i> Onaya Gönder';
+                }
+
+                loginCard.classList.add('hidden');
+                formCard.classList.remove('hidden');
+                renderReviews();
+            } else {
+                currentUser = null;
+                isSuperAdmin = false;
+                loginCard.classList.remove('hidden');
+                formCard.classList.add('hidden');
+                renderReviews();
+            }
+        });
+
+        document.getElementById('google-login-btn').addEventListener('click', async () => {
+            const btn = document.getElementById('google-login-btn');
+            if (btn.disabled) return;
+            btn.disabled = true;
+            try {
+                await signInWithPopup(auth, provider);
+                localStorage.setItem('vhesap_last_activity', Date.now().toString());
+                window.showToast('Google hesabınızla giriş yapıldı.');
+            } catch (e) {
+                if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
+                    window.showToast('Giriş yapılamadı. Tarayıcı açılır pencere iznini kontrol edin.');
+                }
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById('google-logout-btn').addEventListener('click', async () => {
+            await signOut(auth);
+            localStorage.removeItem('vhesap_last_activity');
+            window.showToast('Oturum kapatıldı.');
+        });
+
+        document.getElementById('publish-review-btn').addEventListener('click', async () => {
+            if (!currentUser) return window.showToast('Yorum paylaşmak için Google ile giriş yapın.');
+
+            const text = reviewTextarea.value.trim();
+            if (text.length < 5) return window.showToast('Lütfen en az 5 karakterlik bir yorum yazın.');
+            if (text.length > 500) return window.showToast('Yorumunuz en fazla 500 karakter olabilir.');
+
+            const lastTime = localStorage.getItem('vhesap_last_comment_time');
+            if (lastTime && (Date.now() - parseInt(lastTime, 10) < SPAM_COOLDOWN_MS)) {
+                return window.showToast('Lütfen yeni yorum göndermeden önce birkaç saniye bekleyin.');
+            }
+
+            const btn = document.getElementById('publish-review-btn');
+            const topic = document.getElementById('review-topic').value;
+            const initialStatus = isSuperAdmin ? 'approved' : 'pending';
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Gönderiliyor';
+
+            try {
+                await addDoc(collection(db, 'comments'), {
+                    postId: SITE_REVIEWS_POST_ID,
+                    uid: currentUser.uid,
+                    authorName: currentUser.displayName || 'Google Kullanıcısı',
+                    authorPhoto: currentUser.photoURL || '',
+                    rating: selectedRating,
+                    reviewType: topic,
+                    text: text,
+                    status: initialStatus,
+                    createdAt: serverTimestamp()
+                });
+                localStorage.setItem('vhesap_last_comment_time', Date.now().toString());
+                reviewTextarea.value = '';
+                charCountEl.textContent = '0 / 500';
+                window.showToast(
+                    initialStatus === 'approved'
+                        ? 'Yorumunuz yayınlandı.'
+                        : 'Yorumunuz alındı ve vhesap.com@gmail.com onayına iletildi!'
+                );
+                // Yeni yorum bildirimini vhesap.com@gmail.com adresine e-posta olarak ilet
+                fetch('https://formsubmit.co/ajax/vhesap.com@gmail.com', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        _subject: `Vhesap Yeni Kullanıcı Yorumu (${selectedRating}/5) - ${initialStatus === 'approved' ? 'Yayınlandı' : 'Onay Bekliyor'}`,
+                        _template: 'table',
+                        _captcha: 'false',
+                        Bildirim_Turu: 'Google Kullanıcı Yorumu',
+                        Kullanici: currentUser.displayName || 'Google Kullanıcısı',
+                        Eposta: currentUser.email || '-',
+                        Puan: `${selectedRating} / 5`,
+                        Konu: topic,
+                        Durum: initialStatus === 'approved' ? 'Otomatik Yayınlandı (Admin)' : 'Yönetici Onayı Bekliyor',
+                        Yorum: text,
+                        Onay_Linki: 'https://ttanalizci-arch.github.io/Vhesap/oneri.html?tab=yorumlar'
+                    })
+                }).catch(() => {});
+                if (typeof window.gtag === 'function') {
+                    window.gtag('event', 'review_submit', { event_category: 'Reviews', event_label: topic, value: selectedRating });
+                }
+            } catch (err) {
+                console.error('Yorum gönderme hatası:', err);
+                window.showToast('Yorum gönderilemedi. Lütfen tekrar deneyin.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = isSuperAdmin
+                    ? '<i class="fa-solid fa-paper-plane mr-1.5"></i> Yayınla'
+                    : '<i class="fa-solid fa-paper-plane mr-1.5"></i> Onaya Gönder';
+            }
+        });
+    </script>
+</body>
+</html>

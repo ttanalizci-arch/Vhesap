@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>Taşıt Kredisi Hesaplama 2026 - Araç Kredisi Taksit | Vhesap</title>
+    <meta name="description" content="Sıfır ve ikinci el araçlar için BDDK kasko değerine uygun taşıt kredisi hesaplama aracı. BSMV, KKDF dahil aylık taksit ve ödeme planı.">
+    <meta name="keywords" content="taşıt kredisi hesaplama, araç kredisi hesaplama, ikinci el araç kredisi, taşıt kredisi bddk vade, araba kredisi taksit">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ttanalizci-arch.github.io/Vhesap/tasit-kredisi-hesaplama.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Vhesap">
+    <meta property="og:url" content="https://ttanalizci-arch.github.io/Vhesap/tasit-kredisi-hesaplama.html">
+    <meta property="og:title" content="Taşıt Kredisi Hesaplama 2026 - Araç Kredisi Taksit | Vhesap">
+    <meta property="og:description" content="Sıfır ve ikinci el taşıt kredisi için güncel BSMV, KKDF ve ödeme planı simülasyonu.">
+    <meta property="og:image" content="https://ttanalizci-arch.github.io/Vhesap/icon-512.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Vhesap Ana Sayfa", "item": "https://ttanalizci-arch.github.io/Vhesap/" },
+            { "@type": "ListItem", "position": 2, "name": "Bireysel Finans", "item": "https://ttanalizci-arch.github.io/Vhesap/bireysel.html" },
+            { "@type": "ListItem", "position": 3, "name": "Taşıt Kredisi Hesaplama", "item": "https://ttanalizci-arch.github.io/Vhesap/tasit-kredisi-hesaplama.html" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Taşıt kredisinde vergi oranları nedir?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Bireysel taşıt kredilerinde faiz tutarı üzerinden %15 BSMV ve %15 KKDF uygulanır. Ticari araç alımlarında ise yalnızca %5 BSMV geçerlidir."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Araç kredisinde vade sınırı nasıl belirlenir?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "BDDK kasko değeri / fatura tutarı dilimlerine göre azami kredi oranı ve 12 ile 48 ay arasında değişen vade limitleri uygulanır."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <script src="analytics.js" onerror="console.log('analytics.js yüklenemedi.')"></script>
+    <script src="pwa-install.js" defer></script>
+    <link rel="stylesheet" href="vhesap-tailwind.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --apple-bg:#f4f4f5; --apple-container-bg:radial-gradient(circle at top,#ffffff 0%,#f9fafb 100%); --apple-card:#ffffff; --apple-card-border:rgba(0,0,0,0.06); --apple-text:#18181b; --apple-text-muted:#71717a; --apple-yellow:#d97706; --apple-yellow-hover:#b45309; --apple-border:rgba(217,119,6,0.15); --apple-glow:rgba(217,119,6,0.08); }
+        body.dark { --apple-bg:#000000; --apple-container-bg:radial-gradient(circle at top,rgba(24,24,27,0.95) 0%,rgba(9,9,11,0.98) 100%); --apple-card:rgba(24,24,27,0.7); --apple-card-border:rgba(255,255,255,0.04); --apple-text:#f4f4f5; --apple-text-muted:#a1a1aa; --apple-yellow:#f59e0b; --apple-yellow-hover:#d97706; --apple-border:rgba(245,158,11,0.15); --apple-glow:rgba(245,158,11,0.25); }
+        body,html{margin:0;padding:0;width:100%;min-height:100dvh;background:var(--apple-bg);color:var(--apple-text);-webkit-font-smoothing:antialiased;}
+        .apple-container{background:var(--apple-container-bg);width:100%;max-width:500px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative;}
+        @media(min-width:641px){body{padding:40px 0;}.apple-container{min-height:860px;border-radius:36px;border:1px solid var(--apple-border);box-shadow:0 30px 60px rgba(0,0,0,0.5);overflow:hidden;}}
+        .action-btn{background:linear-gradient(135deg,var(--apple-yellow) 0%,var(--apple-yellow-hover) 100%);width:100%;min-height:48px;padding:13px;border-radius:16px;font-weight:800;font-size:13px;color:#000;text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-shadow:0 10px 20px -10px var(--apple-glow);}
+        .global-theme-btn{width:34px;height:34px;border-radius:50%;background:var(--apple-card);border:1px solid rgba(128,128,128,0.2);color:var(--apple-yellow);display:flex;align-items:center;justify-content:center;text-decoration:none;}
+    </style>
+</head>
+<body class="dark selection:bg-amber-500/30">
+    <main class="apple-container p-5 space-y-5">
+        <header class="flex items-center justify-between pt-1">
+            <a href="bireysel.html?tur=tasit" class="global-theme-btn" aria-label="Bireysel Hesaplayıcı"><i class="fa-solid fa-arrow-left text-xs"></i></a>
+            <div class="text-center">
+                <h1 class="text-xl font-black text-amber-500 tracking-tight">Taşıt Kredisi Hesaplama</h1>
+                <p class="text-[10px] text-[var(--apple-text-muted)] uppercase font-bold tracking-widest mt-0.5">SIFIR & 2. EL ARAÇ • ÖDEME PLANI</p>
+            </div>
+            <a href="index.html" class="global-theme-btn" aria-label="Ana Sayfa"><i class="fa-solid fa-house text-xs"></i></a>
+        </header>
+
+        <section class="bg-[var(--apple-card)] border border-[var(--apple-card-border)] rounded-3xl p-5 space-y-3">
+            <p class="text-xs text-[var(--apple-text)] opacity-90 leading-relaxed">
+                Otomobil alımınızda çekeceğiniz taşıt kredisi için güncel BSMV, KKDF ve esnek ara ödeme seçenekleriyle net aylık taksit tablonuzu çıkarın.
+            </p>
+            <a href="bireysel.html?tur=tasit" class="action-btn">
+                <i class="fa-solid fa-calculator"></i> Taşıt Kredisi Hesaplayıcıyı Aç
+            </a>
+        </section>
+
+        <section class="space-y-2.5">
+            <h2 class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--apple-text-muted)] px-1">Hazır Araç Kredisi Senaryoları</h2>
+            <div class="space-y-2.5">
+                <a href="bireysel.html?tur=tasit&tutar=400000&vade=24&oran=3.49" class="flex items-center justify-between p-4 rounded-2xl bg-[var(--apple-card)] border border-[var(--apple-card-border)] hover:border-[var(--apple-yellow)] transition-all no-underline">
+                    <div>
+                        <div class="text-sm font-bold text-[var(--apple-text)]">400.000 TL • 24 Ay</div>
+                        <div class="text-[10px] font-semibold text-[var(--apple-text-muted)] mt-0.5">2. El Araç Kredisi Simülasyonu</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-amber-500 text-xs"></i>
+                </a>
+                <a href="bireysel.html?tur=tasit&tutar=600000&vade=12&oran=3.39" class="flex items-center justify-between p-4 rounded-2xl bg-[var(--apple-card)] border border-[var(--apple-card-border)] hover:border-[var(--apple-yellow)] transition-all no-underline">
+                    <div>
+                        <div class="text-sm font-bold text-[var(--apple-text)]">600.000 TL • 12 Ay</div>
+                        <div class="text-[10px] font-semibold text-[var(--apple-text-muted)] mt-0.5">Kısa Vadeli Taşıt Kredisi Ödeme Planı</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-amber-500 text-xs"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="bg-[var(--apple-card)] border border-[var(--apple-card-border)] rounded-3xl p-5 space-y-4">
+            <h2 class="text-sm font-extrabold text-[var(--apple-yellow)]">Taşıt Kredisi Sık Sorulan Sorular</h2>
+            <div class="space-y-3 text-xs leading-relaxed">
+                <div>
+                    <h3 class="font-bold text-[var(--apple-text)] mb-1">Ticari araç alımında hangi ekranı kullanmalıyım?</h3>
+                    <p class="text-[var(--apple-text-muted)]">Şirket üzerine alınan araçlarda KKDF alınmaz ve %5 BSMV uygulanır. Şirket kredisi için <a href="ticari.html" class="text-amber-500 underline">Ticari Finans</a> ekranını kullanabilirsiniz.</p>
+                </div>
+                <div class="border-t border-[var(--apple-card-border)] pt-3">
+                    <h3 class="font-bold text-[var(--apple-text)] mb-1">Taksit ertelemeli araç kredisi hesaplanabilir mi?</h3>
+                    <p class="text-[var(--apple-text-muted)]">Evet. Bireysel Taşıt ekranındaki "Ödemesiz Dönem" seçeneği ile ertelemeli taksit planını hesaplayabilirsiniz.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-auto pt-3 pb-2 text-center space-y-2">
+            <div class="flex flex-wrap justify-center gap-3 text-[11px] font-bold text-[var(--apple-text-muted)]">
+                <a href="konut-kredisi-hesaplama.html" class="hover:text-amber-500">Konut Kredisi</a>
+                <a href="ihtiyac-kredisi-hesaplama.html" class="hover:text-amber-500">İhtiyaç Kredisi</a>
+                <a href="mevduat-faiz-hesaplama.html" class="hover:text-amber-500">Mevduat Faizi</a>
+                <a href="rotatif-kredi-hesaplama.html" class="hover:text-amber-500">Rotatif Kredi</a>
+            </div>
+            <div class="text-[10px] text-[var(--apple-text-muted)] font-semibold uppercase tracking-widest">Vhesap & Vanaliz © 2026</div>
+        </footer>
+    </main>
+    <script>
+        if (localStorage.getItem('vhesap_global_theme') === 'light') document.body.classList.remove('dark');
+    </script>
+</body>
+</html>

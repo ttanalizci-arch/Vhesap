@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="tr" class="h-full">
+<head>
+    <!-- Merkezi Analytics ve Tracking Entegrasyonu -->
+    <script src="analytics.js" onerror="console.log('analytics.js yüklenemedi.')"></script>
+    <script src="ads.js" onerror="console.log('ads.js henüz oluşturulmamış veya yerel ortamda çalışılıyor.')"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,viewport-fit=cover">
+    <title>Finans Rehberi - Kredi, Faiz ve Mevduat Yazıları | Vhesap</title>
+    <meta name="description" content="Bireysel ve ticari kredi, faiz hesaplama, mevduat stopaj, vergi, enflasyon ve finansal okuryazarlık hakkında güncel rehber içerikler.">
+    <meta name="keywords" content="finans rehberi, kredi faiz rehberi, bsmv kkdf nedir, mevduat stopaj oranları, finansal okuryazarlık, vhesap blog">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://ttanalizci-arch.github.io/Vhesap/blog.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Vhesap">
+    <meta property="og:url" content="https://ttanalizci-arch.github.io/Vhesap/blog.html">
+    <meta property="og:title" content="Finans Rehberi - Kredi, Faiz ve Mevduat Yazıları | Vhesap">
+    <meta property="og:description" content="Kredi, faiz, mevduat ve finansal okuryazarlık rehberi.">
+    <meta property="og:image" content="https://ttanalizci-arch.github.io/Vhesap/icon-512.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Vhesap | Finans Rehberi">
+    <meta name="twitter:description" content="Kredi, faiz, mevduat ve finansal okuryazarlık rehberi.">
+    <meta name="twitter:image" content="https://ttanalizci-arch.github.io/Vhesap/icon-512.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)">
+    <script src="pwa-install.js" defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Vhesap Finans Rehberi",
+      "url": "https://ttanalizci-arch.github.io/Vhesap/blog.html",
+      "description": "Kredi, faiz, mevduat ve finansal okuryazarlık rehberi.",
+      "inLanguage": "tr-TR"
+    }
+    </script>
+
+    <!-- FontAwesome & Compiled Tailwind -->
+    <link rel="stylesheet" href="vhesap-tailwind.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://apis.google.com">
+
+    <!-- Jodit Editor (Gelişmiş WYSIWYG Editör) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jodit/3.24.9/jodit.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jodit/3.24.9/jodit.min.js"></script>
+
+    <style>
+        :root {
+            /* Light Theme - Vhesap ile birebir aynı token'lar */
+            --apple-bg: #f4f4f5;
+            --apple-container-bg: radial-gradient(circle at top, #ffffff 0%, #f9fafb 100%);
+            --apple-card: #ffffff;
+            --apple-card-border: rgba(0, 0, 0, 0.06);
+            --apple-text: #18181b;
+            --apple-text-muted: #71717a;
+            --apple-yellow: #d97706;
+            --apple-yellow-hover: #b45309;
+            --apple-border: rgba(217, 119, 6, 0.15);
+            --apple-glow: rgba(217, 119, 6, 0.08);
+            --apple-badge-bg: rgba(217, 119, 6, 0.05);
+            --apple-badge-text: #b45309;
+            --apple-badge-border: rgba(217, 119, 6, 0.15);
+            --apple-input-bg: #f4f4f5;
+            --apple-input-border: rgba(0, 0, 0, 0.04);
+
+            /* Geriye dönük alias token'lar */
+            --bg: var(--apple-bg);
+            --card: var(--apple-card);
+            --input-bg: var(--apple-input-bg);
+            --border: var(--apple-card-border);
+            --border-hover: var(--apple-border);
+            --text: #3f3f46;
+            --text-strong: var(--apple-text);
+            --muted: var(--apple-text-muted);
+            --amber: var(--apple-yellow);
+            --amber-light: rgba(217, 119, 6, 0.1);
+            --danger: #71717a;
+        }
+
+        body.dark {
+            /* Dark Theme - Vhesap ile birebir aynı token'lar */
+            --apple-bg: #000000;
+            --apple-container-bg: radial-gradient(circle at top, rgba(24, 24, 27, 0.95) 0%, rgba(9, 9, 11, 0.98) 100%);
+            --apple-card: rgba(24, 24, 27, 0.72);
+            --apple-card-border: rgba(255, 255, 255, 0.05);
+            --apple-text: #f4f4f5;
+            --apple-text-muted: #a1a1aa;
+            --apple-yellow: #f59e0b;
+            --apple-yellow-hover: #d97706;
+            --apple-border: rgba(245, 158, 11, 0.15);
+            --apple-glow: rgba(245, 158, 11, 0.25);
+            --apple-badge-bg: rgba(161, 161, 170, 0.12);
+            --apple-badge-text: #f59e0b;
+            --apple-badge-border: rgba(161, 161, 170, 0.25);
+            --apple-input-bg: #18181b;
+            --apple-input-border: rgba(255, 255, 255, 0.04);
+
+            --bg: var(--apple-bg);
+            --card: var(--apple-card);
+            --input-bg: var(--apple-input-bg);
+            --border: var(--apple-card-border);
+            --border-hover: var(--apple-border);
+            --text: #e4e4e7;
+            --text-strong: #ffffff;
+            --muted: var(--apple-text-muted);
+            --amber: var(--apple-yellow);
+            --amber-light: rgba(245, 158, 11, 0.12);
+            --danger: #a1a1aa;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%;
+            height: 100vh; height: 100dvh;
+            overflow: hidden;
+            background-color: var(--apple-bg);
+            transition: background-color 0.3s ease;
+            -webkit-font-smoothing: antialiased;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--apple-text);
+        }
+
+        #vhesap-viewport {
+            color: var(--apple-text); display: flex; justify-content: center; align-items: flex-start;
+            position: absolute; top: 0; left: 0; width: 100vw;
+            height: 100vh; height: 100dvh; overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            background-color: var(--apple-bg);
+            transition: background-color 0.3s ease;
+        }
+
+        .apple-container {
+            background: var(--apple-container-bg); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+            width: 100%; max-width: 500px; min-height: 100vh; min-height: 100dvh;
+            display: flex; flex-direction: column; position: relative;
+            padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (min-width: 641px) {
+            #vhesap-viewport { padding: 0; }
+            .apple-container {
+                margin: 40px 0;
+                height: auto; min-height: 890px; max-height: none;
+                border-radius: 36px; border: 1px solid var(--apple-border);
+                box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); overflow: clip;
+            }
+        }
+
+        #progressBar {
+            position: fixed; top: 0; left: 0; height: 3px;
+            background: var(--apple-yellow); z-index: 9999; width: 0%;
+            transition: width 0.15s ease;
+        }
+
+        input, select, textarea, button, a {
+            -webkit-appearance: none; appearance: none; outline: none; font-family: inherit; touch-action: manipulation;
+        }
+        button { background: transparent; border: none; }
+        a { text-decoration: none; color: inherit; }
+
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--apple-card-border); border-radius: 10px; }
+
+        .scroll-area { flex: 1; padding: 12px 16px 36px; }
+
+        .input-card {
+            background: var(--apple-card); border-radius: 16px; padding: 12px 16px;
+            margin-bottom: 10px; border: 1px solid var(--apple-card-border); transition: all 0.3s;
+        }
+        .input-card:focus-within {
+            border-color: var(--apple-yellow); box-shadow: 0 0 15px var(--apple-glow); transform: translateY(-1px);
+        }
+        .apple-input, .apple-select {
+            width: 100%; border: none; color: var(--apple-text); font-size: 14px;
+            font-weight: 600; padding: 4px 0; background: transparent;
+        }
+        .apple-select option { background: var(--apple-card); color: var(--apple-text); }
+        .label-text {
+            color: var(--apple-text-muted); font-size: 10px; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 2px; display: block; font-weight: 700;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--apple-yellow) 0%, var(--apple-yellow-hover) 100%);
+            width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 16px; font-weight: 800;
+            font-size: 13px; color: #000000; text-transform: uppercase; letter-spacing: 0.8px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 10px 20px -10px var(--apple-glow); transition: all 0.2s; cursor: pointer;
+        }
+        .action-btn:active { transform: scale(0.98); opacity: 0.9; }
+        .action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .global-theme-btn {
+            width: 34px; height: 34px; border-radius: 50%; background: var(--apple-card);
+            border: 1px solid rgba(128, 128, 128, 0.2); color: var(--apple-yellow);
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            transition: all 0.25s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-decoration: none;
+        }
+        .global-theme-btn:active { transform: scale(0.92); }
+        .global-theme-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Yazı Kartları & Sabit (Sticky) Yatay Konu Başlıkları Şeridi */
+        #homePage { display: flex; flex-direction: column; width: 100%; }
+        .sticky-topics-bar {
+            position: sticky; top: 0; z-index: 35;
+            display: flex; align-items: center; gap: 6px;
+            margin: 0 -16px 8px; padding: 8px 12px;
+            background: rgba(249, 250, 251, 0.92);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid var(--apple-card-border);
+            border-bottom: 1px solid var(--apple-border);
+            transition: box-shadow 0.2s ease, background-color 0.25s ease;
+        }
+        body.dark .sticky-topics-bar {
+            background: rgba(14, 14, 17, 0.92);
+        }
+        .sticky-topics-bar.is-stuck {
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+        }
+        .topic-scroll-arrow {
+            width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+            background: var(--apple-card); border: 1px solid var(--apple-card-border);
+            color: var(--apple-yellow); display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.2s ease; font-size: 10px;
+        }
+        .topic-scroll-arrow:hover {
+            border-color: var(--apple-yellow); background: var(--amber-light);
+        }
+        .topic-scroll-arrow:active { transform: scale(0.92); }
+        .index-bar {
+            flex: 1; min-width: 0;
+            display: flex; align-items: center; gap: 6px;
+            overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch; touch-action: pan-x;
+            padding: 2px 2px; cursor: grab; user-select: none;
+        }
+        .index-bar.dragging { cursor: grabbing; scroll-behavior: auto; }
+        .index-bar::-webkit-scrollbar { display: none; }
+        .cat-chip {
+            padding: 6px 12px; border-radius: 10px; background: var(--apple-card);
+            border: 1px solid var(--apple-card-border); color: var(--apple-text-muted);
+            font-size: 11px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+            cursor: pointer; transition: all 0.2s ease;
+        }
+        .cat-chip:hover { border-color: var(--apple-yellow); color: var(--apple-yellow); }
+        .cat-chip.active {
+            background: var(--apple-yellow); border-color: var(--apple-yellow);
+            color: #000000; font-weight: 800; box-shadow: 0 4px 12px var(--apple-glow);
+        }
+
+        .cat-header {
+            font-size: 12px; font-weight: 800; color: var(--apple-text-muted);
+            text-transform: uppercase; letter-spacing: 0.8px;
+            margin: 14px 0 8px; display: flex; align-items: center; gap: 8px;
+            scroll-margin-top: 66px;
+        }
+        .cat-header::before { content: ""; width: 3px; height: 14px; background: var(--apple-yellow); border-radius: 4px; }
+
+        .post-list { display: flex; flex-direction: column; gap: 10px; }
+        .post-card {
+            background: var(--apple-card); border: 1px solid var(--apple-card-border);
+            border-radius: 18px; padding: 14px; display: flex; flex-direction: column;
+            gap: 8px; cursor: pointer; transition: all 0.2s;
+        }
+        .post-card:hover { border-color: var(--apple-border); transform: translateY(-1px); }
+        .post-card-top { display: flex; align-items: flex-start; gap: 11px; }
+        .post-icon {
+            width: 38px; height: 38px; border-radius: 12px; background: var(--amber-light);
+            color: var(--apple-yellow); display: flex; justify-content: center; align-items: center;
+            font-size: 15px; flex-shrink: 0; border: 1px solid var(--apple-border);
+        }
+        .post-card-title {
+            font-size: 13.5px; font-weight: 800; color: var(--apple-text); line-height: 1.35;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .post-card-desc {
+            font-size: 11.5px; color: var(--apple-text-muted); line-height: 1.45;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .post-card-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 10.5px; font-weight: 700; color: var(--apple-text-muted);
+            padding-top: 6px; border-top: 1px solid var(--apple-card-border);
+        }
+        .post-card-footer .read-cta { color: var(--apple-yellow); font-weight: 800; }
+
+        /* Admin Kontrolleri */
+        .admin-panel { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+        .admin-btn {
+            height: 38px; border-radius: 12px; font-size: 11px; font-weight: 800;
+            display: flex; justify-content: center; align-items: center; gap: 6px;
+            cursor: pointer; border: 1px solid var(--apple-border);
+            background: var(--apple-card); color: var(--apple-yellow); transition: 0.2s;
+        }
+        .admin-btn:hover { background: var(--apple-yellow); color: #000000; }
+
+        /* Okuma Ekranı */
+        #viewer { display: none; flex-direction: column; gap: 12px; }
+        .viewer-actions { display: flex; justify-content: space-between; align-items: center; }
+        .btn-back {
+            background: var(--apple-card); border: 1px solid var(--apple-card-border);
+            color: var(--apple-text); padding: 7px 13px; border-radius: 12px;
+            font-size: 11.5px; font-weight: 800; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+        }
+        .btn-back:hover { border-color: var(--apple-yellow); color: var(--apple-yellow); }
+
+        .article-box {
+            background: var(--apple-card); border: 1px solid var(--apple-card-border);
+            border-radius: 24px; padding: 20px; overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        .article-meta {
+            display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+            font-size: 11px; font-weight: 700; color: var(--apple-text-muted);
+        }
+        .article-cat-label { color: var(--apple-yellow); font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; }
+        .article-title {
+            font-size: 20px; font-weight: 900; color: var(--apple-text);
+            line-height: 1.28; margin-bottom: 16px;
+        }
+
+        .article-body { font-size: 14px; line-height: 1.72; text-align: left; word-wrap: break-word; color: var(--text); }
+        .article-body h1, .article-body h2, .article-body h3, .article-body h4 {
+            color: var(--apple-text); font-weight: 800; margin: 18px 0 10px; line-height: 1.3;
+        }
+        .article-body h2 { font-size: 16px; }
+        .article-body h3 { font-size: 14.5px; }
+        .article-body p { margin-bottom: 12px; }
+        .article-body ul, .article-body ol { padding-left: 18px; margin-bottom: 12px; }
+        .article-body li { margin-bottom: 6px; }
+        .article-body strong, .article-body b { color: var(--apple-text); font-weight: 700; }
+        .article-body a { color: var(--apple-yellow); text-decoration: underline; }
+        .article-body img { max-width: 100%; height: auto !important; border-radius: 12px; display: block; margin: 12px 0; }
+        .article-body blockquote {
+            border-left: 3px solid var(--apple-yellow); padding: 8px 12px; margin: 12px 0;
+            background: var(--apple-input-bg); border-radius: 0 10px 10px 0; font-style: italic;
+        }
+        .article-body pre {
+            background: var(--apple-input-bg) !important; padding: 12px; border-radius: 12px;
+            overflow-x: auto; border: 1px solid var(--apple-card-border); font-size: 12px;
+        }
+        .article-body code { font-family: monospace; color: var(--apple-yellow); }
+
+        .table-responsive {
+            width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+            margin-bottom: 14px; border: 1px solid var(--apple-card-border);
+            border-radius: 12px; background: var(--apple-input-bg);
+        }
+        .article-body table { width: 100% !important; border-collapse: collapse; font-size: 12px; }
+        .article-body table td, .article-body table th { border: 1px solid var(--apple-card-border) !important; padding: 8px 10px; }
+        .article-body table th { background: var(--apple-card); color: var(--apple-text); font-weight: 800; text-align: left; }
+
+        /* Yorumlar */
+        .comments-section {
+            background: var(--apple-card); border: 1px solid var(--apple-card-border);
+            border-radius: 24px; padding: 18px;
+        }
+        .comments-title {
+            font-size: 13px; font-weight: 800; color: var(--apple-text);
+            margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+        }
+        .comments-title i { color: var(--apple-yellow); }
+        .login-warning {
+            background: var(--apple-input-bg); border: 1px solid var(--apple-input-border);
+            border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 14px;
+        }
+        .login-warning p { font-size: 11.5px; color: var(--apple-text-muted); font-weight: 600; margin-bottom: 10px; }
+        .comment-box { display: none; margin-bottom: 14px; }
+        .comment-textarea {
+            width: 100%; height: 84px; background: var(--apple-input-bg);
+            border: 1px solid var(--apple-card-border); border-radius: 14px;
+            padding: 12px; font-size: 13px; color: var(--apple-text); resize: none; margin-bottom: 8px;
+        }
+        .comment-textarea:focus { border-color: var(--apple-yellow); }
+        .comment-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .char-count { font-size: 11px; color: var(--apple-text-muted); font-weight: 700; }
+        .comment-item {
+            background: var(--apple-input-bg); border: 1px solid var(--apple-input-border);
+            border-radius: 14px; padding: 12px; margin-bottom: 10px; position: relative;
+        }
+        .comment-top { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+        .comment-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+        .comment-name { font-size: 12px; font-weight: 800; color: var(--apple-text); }
+        .comment-date { font-size: 10px; color: var(--apple-text-muted); }
+        .comment-text { font-size: 12.5px; color: var(--text); line-height: 1.5; }
+        .btn-del-comment {
+            position: absolute; top: 12px; right: 12px; color: var(--apple-text-muted);
+            cursor: pointer; font-size: 12px; opacity: 0.7;
+        }
+        .btn-del-comment:hover { color: var(--apple-yellow); opacity: 1; }
+
+        /* Editör ve Modal */
+        #adminEditor { display: none; flex-direction: column; gap: 12px; }
+        .editor-container {
+            background: var(--apple-card); border: 1px solid var(--apple-card-border);
+            border-radius: 24px; padding: 16px;
+        }
+        .icon-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+            gap: 6px; max-height: 110px; overflow-y: auto; padding: 8px;
+            background: var(--apple-input-bg); border: 1px solid var(--apple-card-border); border-radius: 12px;
+        }
+        .icon-item {
+            height: 34px; border-radius: 8px; background: var(--apple-card);
+            border: 1px solid var(--apple-card-border); color: var(--apple-text);
+            display: flex; justify-content: center; align-items: center; font-size: 14px; cursor: pointer;
+        }
+        .icon-item.selected { background: var(--apple-yellow); color: #000000; border-color: var(--apple-yellow); }
+
+        .jodit-container { border-radius: 12px !important; overflow: hidden; border: 1px solid var(--apple-card-border) !important; }
+        .jodit-toolbar__box { background: var(--apple-input-bg) !important; border-bottom: 1px solid var(--apple-card-border) !important; }
+
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+            z-index: 10000; align-items: center; justify-content: center; padding: 16px;
+            backdrop-filter: blur(6px);
+        }
+        .modal-content {
+            background: var(--apple-card); border: 1px solid var(--apple-border);
+            border-radius: 24px; padding: 20px; width: 100%; max-width: 420px;
+        }
+        .loading {
+            text-align: center; padding: 40px 16px; color: var(--apple-text-muted);
+            font-size: 12.5px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 10px;
+        }
+        .loading i { font-size: 24px; color: var(--apple-yellow); }
+
+        #toast {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: var(--apple-card); border: 1px solid var(--apple-border);
+            color: var(--apple-text); padding: 10px 16px; border-radius: 14px;
+            font-size: 11.5px; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            z-index: 10001; display: none; max-width: 90vw; text-align: center;
+        }
+
+        @media print {
+            body, html, #swipe-wrapper, #vhesap-viewport, .apple-container {
+                height: auto !important; overflow: visible !important; max-width: 100% !important;
+                background: #ffffff !important; color: #000000 !important; box-shadow: none !important; border: none !important;
+            }
+            header, .sticky-topics-bar, .viewer-actions, .comments-section, #ad-container-blog-top, #ad-container-blog-mid, #ad-container-blog-bottom, #ad-container-bottom { display: none !important; }
+        }
+    </style>
+</head>
+<body class="dark selection:bg-amber-500/30">
+
+    <script>
+        // Vhesap Küresel Tema Senkronizasyonu
+        if (localStorage.getItem("vhesap_global_theme") === "light" || localStorage.getItem("vhesap_theme") === "light") {
+            document.body.classList.remove("dark");
+            document.body.classList.add("light-mode");
+        }
+
+        window.trackEvent = function(eventName, params = {}) {
+            try {
+                const analyticsConf = JSON.parse(localStorage.getItem('vhesap_analytics_config') || '{"enabled":true}');
+                if (!analyticsConf.enabled) return;
+                const evConf = analyticsConf.events && analyticsConf.events[eventName];
+                if (evConf && evConf.enabled === false) return;
+                if (typeof gtag === 'function') gtag('event', eventName, params);
+            } catch(e) {}
+        };
+
+        window.getAdHtml = function(placement, asPostCard = false) {
+            try {
+                const localAds = JSON.parse(localStorage.getItem('vhesap_ads_draft_vamber_2') || '[]');
+                const ads = window.GLOBAL_ADS || localAds;
+                const activeAds = typeof window.getActiveAdsForPlacement === 'function'
+                    ? window.getActiveAdsForPlacement(placement, ads)
+                    : ads.filter(a => a.active && a.placement === placement).sort((a,b) => b.priority - a.priority);
+                if (activeAds.length === 0) return '';
+                const ad = activeAds[0];
+                setTimeout(() => {
+                    window.trackEvent('ad_impression', { placement: placement });
+                    if (typeof window.trackAdMetric === 'function') window.trackAdMetric(placement, 'impression');
+                }, 200);
+
+                if (ad.type === 'AdSense') {
+                    return `<div class="w-full my-2 text-center" onclick="window.trackEvent('ad_click', { placement: '${placement}' }); if(window.trackAdMetric) window.trackAdMetric('${placement}','click');">${ad.scriptCode || ad.code || ''}</div>`;
+                } else {
+                    let cleanDesc = ad.description ? ad.description.replace(/<[^>]*>?/gm, '') : '';
+                    if (asPostCard) {
+                        return `
+                        <a href="${ad.link}" target="_blank" onclick="window.trackEvent('ad_click', { placement: '${placement}' }); if(window.trackAdMetric) window.trackAdMetric('${placement}','click');" class="post-card" style="border-color: var(--apple-border); background: var(--amber-light);">
+                            <div class="post-card-top">
+                                <div class="post-icon" style="background: var(--apple-yellow); color: #000;"><i class="${ad.icon || 'fa-solid fa-star'}"></i></div>
+                                <h4 class="post-card-title">${ad.title}</h4>
+                            </div>
+                            <p class="post-card-desc">${cleanDesc}</p>
+                            <div class="post-card-footer">
+                                <span>${ad.badge || 'Sponsor'}</span><span class="read-cta">${ad.buttonText || 'İncele'} →</span>
+                            </div>
+                        </a>`;
+                    }
+                    return `
+                    <a href="${ad.link}" target="_blank" onclick="window.trackEvent('ad_click', { placement: '${placement}' }); if(window.trackAdMetric) window.trackAdMetric('${placement}','click');" class="block w-full my-2 bg-[var(--apple-card)] border border-[var(--apple-border)] rounded-2xl p-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 flex-shrink-0">
+                                <i class="${ad.icon || 'fa-solid fa-star'}"></i>
+                            </div>
+                            <div class="flex-1 min-w-0 text-left">
+                                <h4 class="text-xs font-extrabold text-[var(--apple-text)] truncate">${ad.title}</h4>
+                                <div class="text-[10.5px] text-[var(--apple-text-muted)] truncate">${cleanDesc}</div>
+                            </div>
+                            <span class="bg-amber-500 text-black px-2.5 py-1.5 rounded-lg text-[10px] font-black flex-shrink-0">${ad.buttonText || 'İncele'}</span>
+                        </div>
+                    </a>`;
+                }
+            } catch(e) { return ''; }
+        };
+
+        window.renderAds = function(placement, containerId, asPostCard = false) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = window.getAdHtml(placement, asPostCard);
+        };
+    </script>
+
+    <div id="progressBar"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Vhesap Standart 500px Konteyner Kabuğu (Bireysel, Ticari, Vadeli, Vanaliz, Öneri ile birebir aynı) -->
+    <div id="swipe-wrapper" style="position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden;">
+        <div id="vhesap-viewport">
+            <main class="apple-container" id="main-container">
+
+                <!-- Simetrik Üst Başlık -->
+                <header class="flex items-center justify-between px-5 pt-4 pb-2 flex-shrink-0">
+                    <div class="w-16 flex items-center gap-1.5 justify-start">
+                        <button id="loginBtn" type="button" class="global-theme-btn" disabled title="Google ile Giriş Yap" aria-label="Google ile Giriş Yap">
+                            <i class="fa-brands fa-google text-xs"></i>
+                        </button>
+
+                        <div id="userArea" class="hidden items-center gap-1 bg-[var(--apple-card)] border border-[var(--apple-card-border)] rounded-full p-0.5 pr-2 h-[34px]">
+                            <img id="userPhoto" src="" alt="Profil" class="w-7 h-7 rounded-full object-cover">
+                            <span id="userName" class="hidden"></span>
+                            <span id="userRoleBadge" class="hidden">Üye</span>
+                            <button id="logoutBtn" type="button" class="text-[var(--apple-text-muted)] hover:text-amber-500 transition-colors cursor-pointer pl-0.5" title="Çıkış Yap" aria-label="Çıkış Yap">
+                                <i class="fa-solid fa-right-from-bracket text-[11px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-baseline gap-2">
+                        <h1 class="text-2xl font-extrabold tracking-tight text-amber-500">Rehber</h1>
+                        <span class="text-[9px] text-amber-500 opacity-85 font-bold uppercase tracking-wider bg-[var(--apple-badge-bg)] px-1.5 py-0.5 rounded border border-[var(--apple-badge-border)]">BLOG</span>
+                    </div>
+
+                    <div class="w-16 flex justify-end">
+                        <a href="index.html" class="global-theme-btn" title="Ana Sayfa" aria-label="Ana Sayfa">
+                            <i class="fa-solid fa-house text-sm"></i>
+                        </a>
+                    </div>
+                </header>
+
+                <!-- Kaydırılabilir İçerik Alanı -->
+                <div class="scroll-area flex-1">
+
+                    <!-- ==================== LİSTE / ANA EKRAN ==================== -->
+                    <div id="homePage">
+                        <!-- Vhesap Standart Arama Kartı -->
+                        <div class="input-card">
+                            <label for="searchInput" class="label-text">Finans Rehberinde Ara</label>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass text-amber-500 text-xs"></i>
+                                <input type="text" id="searchInput" class="apple-input" placeholder="Kredi, stopaj, BSMV, KKDF...">
+                            </div>
+                        </div>
+
+                        <!-- Sayfa Başında Sabit Kalan, Fare/Dokunmatik Kaydırılabilir Konu Başlıkları -->
+                        <nav id="stickyTopicsBar" class="sticky-topics-bar" aria-label="Konu Başlıkları" style="display:none;">
+                            <button type="button" id="topicsScrollLeft" class="topic-scroll-arrow" title="Sola Kaydır" aria-label="Konuları Sola Kaydır">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <div id="topicsScrollTrack" class="index-bar"></div>
+                            <button type="button" id="topicsScrollRight" class="topic-scroll-arrow" title="Sağa Kaydır" aria-label="Konuları Sağa Kaydır">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </nav>
+
+                        <!-- Yönetici / Yazar Hızlı Kontrolleri -->
+                        <div id="adminPanelControls" class="admin-panel">
+                            <button type="button" id="adminPanelBtn" class="admin-btn"><i class="fa-solid fa-pen-nib"></i> Yeni Makale</button>
+                            <button type="button" id="writerManageBtn" class="admin-btn"><i class="fa-solid fa-users-gear"></i> Yazarlar</button>
+                            <a href="vanaliz.html" id="vanalizNavBtn" class="admin-btn" style="display:none;"><i class="fa-solid fa-chart-pie"></i> Vanaliz</a>
+                            <a href="vhesap.html" id="panelNavBtn" class="admin-btn" style="display:none;"><i class="fa-solid fa-bolt"></i> Yönetici Paneli</a>
+                        </div>
+
+                        <div id="postsContent">
+                            <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Rehber içerikleri yükleniyor...</div>
+                        </div>
+
+                        <!-- Kapalı SSS Accordion (Diğer Vhesap sayfaları ile birebir aynı) -->
+                        <details class="mt-5 rounded-2xl border border-[var(--apple-card-border)] bg-[var(--apple-card)] text-left overflow-hidden">
+                            <summary class="px-4 py-3 text-[11px] font-bold text-[var(--apple-text-muted)] cursor-pointer select-none flex items-center justify-between list-none">
+                                <span><i class="fa-solid fa-circle-question text-amber-500 mr-1.5"></i>Finans Rehberi Hakkında (SSS)</span>
+                                <i class="fa-solid fa-chevron-down text-[10px] opacity-60"></i>
+                            </summary>
+                            <div class="px-4 pb-4 pt-1 text-[11px] text-[var(--apple-text-muted)] space-y-2 leading-relaxed border-t border-[var(--apple-card-border)]">
+                                <p><strong class="text-[var(--apple-text)]">İçerikler Nasıl Hazırlanır?</strong> BSMV, KKDF, mevduat stopajı, erken kapama ve kredi karşılaştırma rehberleri güncel mevzuat oranlarıyla uyumlu hazırlanır.</p>
+                                <p><strong class="text-[var(--apple-text)]">Yorum Nasıl Yapılır?</strong> Üstteki Google simgesinden giriş yaparak makale altındaki değerlendirme alanından görüş paylaşabilirsiniz.</p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- ==================== MAKALE OKUMA EKRANI ==================== -->
+                    <div id="viewer">
+                        <div class="viewer-actions">
+                            <button type="button" id="backBtn" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Yazılara Dön</button>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="window.trackEvent('payment_plan_download_pdf', { module: 'blog_article', article_id: activePost }); window.print()" class="global-theme-btn" title="Yazdır / PDF" aria-label="Yazdır">
+                                    <i class="fa-solid fa-print text-xs"></i>
+                                </button>
+                                <button type="button" id="editActivePostBtn" class="global-theme-btn" style="display:none;" title="Düzenle" aria-label="Düzenle">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button type="button" id="deleteActivePostBtn" class="global-theme-btn" style="display:none;" title="Sil" aria-label="Sil">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="ad-container-blog-top"></div>
+
+                        <article class="article-box">
+                            <div class="article-meta">
+                                <span id="articleCategory" class="article-cat-label"></span>
+                                <span>·</span>
+                                <span id="articleReadTime"></span>
+                            </div>
+                            <h2 id="articleTitle" class="article-title"></h2>
+                            <div id="articleBody" class="article-body"></div>
+                        </article>
+
+                        <div id="ad-container-blog-mid"></div>
+
+                        <section class="comments-section">
+                            <h3 class="comments-title"><i class="fa-solid fa-comments"></i> Değerlendirme &amp; Yorumlar (<span id="commentCount">0</span>)</h3>
+
+                            <div id="loginWarning" class="login-warning">
+                                <p>Bu makale size yardımcı oldu mu? Görüş bildirmek için Google hesabınızla giriş yapabilirsiniz.</p>
+                                <button type="button" id="warningLoginBtn" class="btn-back" disabled><i class="fa-brands fa-google text-amber-500"></i> Google ile Giriş Yap</button>
+                            </div>
+
+                            <div id="commentBox" class="comment-box">
+                                <textarea id="commentText" class="comment-textarea" maxlength="500" placeholder="Fikirlerinizi paylaşın... (Maks. 500 karakter)"></textarea>
+                                <div class="comment-actions">
+                                    <span id="charCount" class="char-count">0/500</span>
+                                    <button type="button" id="sendComment" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-black text-xs font-black cursor-pointer">Yorumu Gönder</button>
+                                </div>
+                            </div>
+
+                            <div id="commentsList"></div>
+                        </section>
+
+                        <div id="ad-container-blog-bottom"></div>
+                    </div>
+
+                    <!-- ==================== ADMİN MAKALE EDİTÖRÜ ==================== -->
+                    <div id="adminEditor">
+                        <div class="viewer-actions">
+                            <button type="button" id="closeEditorBtn" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Vazgeç</button>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-500">Makale Editörü</span>
+                        </div>
+
+                        <div class="editor-container space-y-3">
+                            <div class="input-card !mb-0 !bg-[var(--apple-input-bg)]">
+                                <label for="editTitle" class="label-text">Makale Başlığı</label>
+                                <input type="text" id="editTitle" class="apple-input" placeholder="Etkili bir başlık girin...">
+                            </div>
+
+                            <div class="input-card !mb-0 !bg-[var(--apple-input-bg)]">
+                                <label for="editCategory" class="label-text">Kategori Seçimi</label>
+                                <select id="editCategory" class="apple-select"></select>
+                            </div>
+
+                            <div>
+                                <label class="label-text mb-1.5">Vitrin İkonu</label>
+                                <div id="iconPickerGrid" class="icon-grid"></div>
+                                <input type="hidden" id="selectedIconInput" value="fa-file-lines">
+                            </div>
+
+                            <div>
+                                <label class="label-text mb-1.5">İçerik</label>
+                                <textarea id="editBody"></textarea>
+                            </div>
+
+                            <button type="button" id="publishPostBtn" class="action-btn">
+                                <i class="fa-solid fa-paper-plane"></i> Zengin Metni Yayına Al
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="ad-container-bottom" class="mt-4"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Yazar Yönetimi Modal -->
+    <div id="writerManagerModal" class="modal">
+        <div class="modal-content">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[var(--apple-card-border)]">
+                <h2 class="text-sm font-extrabold text-[var(--apple-text)] flex items-center gap-2">
+                    <i class="fa-solid fa-users-gear text-amber-500"></i> Yazar Yönetimi
+                </h2>
+                <button type="button" id="closeWriterModal" class="global-theme-btn !w-8 !h-8"><i class="fa-solid fa-xmark text-xs"></i></button>
+            </div>
+            <div class="mb-4">
+                <label class="label-text mb-1.5">Yeni Yazar Ekle (Gmail)</label>
+                <div class="flex gap-2">
+                    <input type="email" id="newWriterEmail" class="flex-1 bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] rounded-xl px-3 py-2 text-xs text-[var(--apple-text)]" placeholder="yazar@gmail.com">
+                    <button type="button" id="addWriterBtn" class="w-10 h-10 rounded-xl bg-amber-500 text-black font-black cursor-pointer flex items-center justify-center"><i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+            <div>
+                <label class="label-text pb-1.5 border-b border-[var(--apple-card-border)] mb-2">Sistemdeki Yazarlar</label>
+                <ul id="writersList" class="list-none max-h-48 overflow-y-auto text-xs text-[var(--apple-text)]"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, collection, query, where, serverTimestamp, onSnapshot, addDoc, getDocs, doc, deleteDoc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const SUPER_ADMIN_EMAILS = ["vhesap.com@gmail.com", "ttanalizci@gmail.com"];
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCXCeJn7Nyz1hfYt0RRcW5yPOtDxgDpE_4",
+            authDomain: "vhesap-tr.firebaseapp.com",
+            projectId: "vhesap-tr",
+            storageBucket: "vhesap-tr.firebasestorage.app",
+            messagingSenderId: "705403983274",
+            appId: "1:705403983274:web:497f04d17ef59465eb07d3"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        let currentUser = null;
+        let isSuperAdmin = false;
+        let isWriter = false;
+        let activePost = null;
+        let activeTopicSlug = null;
+        let topicsDidDrag = false;
+        let toastTimeout;
+        let unsubscribeComments = null;
+
+        let loadedPosts = [];
+        let globalJoditEditor = null;
+
+        const baseCategories = ["Bireysel Finans", "Ticari Finans", "Mevduat", "Yatırım", "Analiz", "Kredi Kartı", "Kredi", "Finansal Rehber", "Vergi", "Sigorta", "Ekonomi", "Hukuk", "Gayrimenkul", "Diğer"];
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'vhesap_global_theme' || e.key === 'vhesap_theme') {
+                const isLight = e.newValue === "light";
+                document.body.classList.toggle("dark", !isLight);
+                document.body.classList.toggle("light-mode", isLight);
+                if (globalJoditEditor) globalJoditEditor.setTheme(isLight ? "default" : "dark");
+            }
+        });
+
+        // Okuma İlerleme Çubuğu + Sabit Konu Şeridi Aktif Kategori Takibi
+        const viewportEl = document.getElementById('vhesap-viewport');
+        viewportEl.addEventListener('scroll', function() {
+            if (document.getElementById('viewer').style.display === 'flex') {
+                const winScroll = this.scrollTop;
+                const height = this.scrollHeight - this.clientHeight;
+                let scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+                document.getElementById('progressBar').style.width = Math.min(100, Math.max(0, scrolled)) + "%";
+            } else {
+                document.getElementById('progressBar').style.width = "0%";
+                const bar = document.getElementById('stickyTopicsBar');
+                if (bar && bar.style.display !== 'none') {
+                    const barRect = bar.getBoundingClientRect();
+                    bar.classList.toggle('is-stuck', barRect.top <= 4);
+                    const headers = document.querySelectorAll('#postsContent .cat-header');
+                    let currentSlug = null;
+                    headers.forEach(h => {
+                        if (h.getBoundingClientRect().top <= barRect.bottom + 24) {
+                            currentSlug = h.id.replace(/^cat-/, '');
+                        }
+                    });
+                    if (!currentSlug && headers.length > 0) {
+                        currentSlug = headers[0].id.replace(/^cat-/, '');
+                    }
+                    if (currentSlug && currentSlug !== activeTopicSlug) {
+                        setActiveTopicChip(currentSlug, false);
+                    }
+                }
+            }
+        });
+
+        function scrollViewportTop() {
+            const vp = document.getElementById('vhesap-viewport');
+            if (vp) vp.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function toast(text) {
+            const t = document.getElementById("toast");
+            t.innerHTML = text;
+            t.style.display = "block";
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => { t.style.display = "none"; }, 3500);
+        }
+
+        function setActiveTopicChip(slug, scrollChipIntoView = true) {
+            activeTopicSlug = slug;
+            const track = document.getElementById('topicsScrollTrack');
+            if (!track) return;
+            track.querySelectorAll('.cat-chip').forEach(btn => {
+                const match = btn.getAttribute('data-slug') === slug;
+                btn.classList.toggle('active', match);
+                if (match && scrollChipIntoView) {
+                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
+        }
+
+        window.scrollToBlogCategory = function(slug) {
+            if (topicsDidDrag) return;
+            setActiveTopicChip(slug, true);
+            const target = document.getElementById('cat-' + slug);
+            if (!target) return;
+            const vp = document.getElementById('vhesap-viewport');
+            const bar = document.getElementById('stickyTopicsBar');
+            const barHeight = bar ? bar.offsetHeight : 50;
+            if (vp) {
+                const vpRect = vp.getBoundingClientRect();
+                const targetRect = target.getBoundingClientRect();
+                const nextTop = vp.scrollTop + (targetRect.top - vpRect.top) - barHeight - 10;
+                vp.scrollTo({ top: Math.max(0, nextTop), behavior: 'smooth' });
+            } else {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+
+        // Konu başlıkları şeridi: Fare sürükleme (drag), fare tekerleği ve ok butonları
+        (function initTopicsScroller() {
+            const track = document.getElementById('topicsScrollTrack');
+            const leftBtn = document.getElementById('topicsScrollLeft');
+            const rightBtn = document.getElementById('topicsScrollRight');
+            if (!track) return;
+
+            let isDown = false;
+            let startX = 0;
+            let startScrollLeft = 0;
+
+            track.addEventListener('mousedown', (e) => {
+                isDown = true;
+                topicsDidDrag = false;
+                track.classList.add('dragging');
+                startX = e.pageX - track.offsetLeft;
+                startScrollLeft = track.scrollLeft;
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                const x = e.pageX - track.offsetLeft;
+                const walk = x - startX;
+                if (Math.abs(walk) > 5) topicsDidDrag = true;
+                track.scrollLeft = startScrollLeft - walk * 1.25;
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isDown) return;
+                isDown = false;
+                track.classList.remove('dragging');
+                setTimeout(() => { topicsDidDrag = false; }, 60);
+            });
+
+            track.addEventListener('wheel', (e) => {
+                if (track.scrollWidth <= track.clientWidth) return;
+                if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
+                    e.preventDefault();
+                    track.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+
+            if (leftBtn) {
+                leftBtn.addEventListener('click', () => {
+                    track.scrollBy({ left: -180, behavior: 'smooth' });
+                });
+            }
+            if (rightBtn) {
+                rightBtn.addEventListener('click', () => {
+                    track.scrollBy({ left: 180, behavior: 'smooth' });
+                });
+            }
+        })();
+
+        function applyFiltersAndRender() {
+            const val = (document.getElementById('searchInput')?.value || '').trim().toLocaleLowerCase('tr-TR');
+            const filtered = loadedPosts.filter(p => {
+                if (!val) return true;
+                return (p.title || '').toLocaleLowerCase('tr-TR').includes(val) ||
+                       (p.category || '').toLocaleLowerCase('tr-TR').includes(val);
+            });
+            renderGroupedPosts(filtered);
+        }
+
+        const fontAwesomeIcons = [
+            'fa-file-lines', 'fa-calculator', 'fa-coins', 'fa-chart-pie', 'fa-chart-line',
+            'fa-money-bill', 'fa-money-bill-transfer', 'fa-wallet', 'fa-house', 'fa-house-user',
+            'fa-car', 'fa-building', 'fa-briefcase', 'fa-store', 'fa-earth-europe',
+            'fa-book-open', 'fa-truck-fast', 'fa-cash-register', 'fa-shield-halved', 'fa-piggy-bank',
+            'fa-gem', 'fa-arrow-trend-up', 'fa-credit-card', 'fa-plane-departure', 'fa-scissors',
+            'fa-rotate', 'fa-key', 'fa-scale-unbalanced', 'fa-file-invoice', 'fa-graduation-cap',
+            'fa-scale-balanced', 'fa-gavel', 'fa-heart-pulse', 'fa-building-columns', 'fa-handshake',
+            'fa-house-chimney', 'fa-percent', 'fa-chart-bar', 'fa-landmark'
+        ];
+
+        function initIconPicker() {
+            const grid = document.getElementById('iconPickerGrid');
+            let html = '';
+            fontAwesomeIcons.forEach(icon => {
+                const isSelected = (icon === 'fa-file-lines') ? 'selected' : '';
+                html += `<div class="icon-item ${isSelected}" data-icon="${icon}" onclick="selectIcon('${icon}', this)"><i class="fa-solid ${icon}"></i></div>`;
+            });
+            grid.innerHTML = html;
+        }
+
+        window.selectIcon = function(iconClass, element) {
+            document.querySelectorAll('.icon-item').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('selectedIconInput').value = iconClass;
+        };
+        initIconPicker();
+
+        function getReadTime(htmlContent) {
+            const text = (htmlContent || '').replace(/<[^>]*>?/gm, '');
+            return Math.max(1, Math.ceil(text.split(/\s+/).filter(Boolean).length / 200));
+        }
+
+        function checkUrlParams() {
+            const yaziId = new URLSearchParams(window.location.search).get('yazi');
+            if (yaziId && loadedPosts.length > 0) {
+                const post = loadedPosts.find(p => p.id === yaziId);
+                if (post) openPost(post.id, false);
+            }
+        }
+
+        function updateCategoryDropdown(postsArray) {
+            let catSet = new Set(baseCategories);
+            postsArray.forEach(p => { if (p.category) catSet.add(p.category); });
+            let html = "";
+            Array.from(catSet).sort().forEach(c => { html += `<option value="${c}">${c}</option>`; });
+            document.getElementById("editCategory").innerHTML = html;
+        }
+
+        function renderGroupedPosts(postsArray) {
+            const uniquePosts = Array.from(new Map(postsArray.map(item => [item.id, item])).values());
+            const container = document.getElementById("postsContent");
+            const stickyBar = document.getElementById("stickyTopicsBar");
+            const topicsTrack = document.getElementById("topicsScrollTrack");
+
+            if (uniquePosts.length === 0) {
+                if (stickyBar) stickyBar.style.display = 'none';
+                container.innerHTML = `<div class="loading">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Eşleşen makale bulunamadı.</span>
+                </div>`;
+                updateCategoryDropdown(loadedPosts);
+                return;
+            }
+
+            const categories = [...new Set(uniquePosts.map(p => p.category || 'Genel'))];
+            updateCategoryDropdown(loadedPosts);
+
+            if (stickyBar && topicsTrack) {
+                if (categories.length > 1) {
+                    let chipsHtml = '';
+                    categories.forEach((cat, idx) => {
+                        const slug = cat.replace(/\s+/g, '-').toLowerCase();
+                        const isActive = (activeTopicSlug ? slug === activeTopicSlug : idx === 0);
+                        chipsHtml += `<button type="button" class="cat-chip${isActive ? ' active' : ''}" data-slug="${slug}" onclick="scrollToBlogCategory('${slug}')">${cat}</button>`;
+                    });
+                    topicsTrack.innerHTML = chipsHtml;
+                    stickyBar.style.display = 'flex';
+                    if (!activeTopicSlug && categories.length > 0) {
+                        activeTopicSlug = categories[0].replace(/\s+/g, '-').toLowerCase();
+                    }
+                } else {
+                    stickyBar.style.display = 'none';
+                }
+            }
+
+            let contentHtml = '';
+            categories.forEach(cat => {
+                const slug = cat.replace(/\s+/g, '-').toLowerCase();
+                contentHtml += `<h3 class="cat-header" id="cat-${slug}">${cat}</h3><div class="post-list">`;
+                uniquePosts.filter(p => (p.category || 'Genel') === cat).forEach(p => {
+                    const cleanExcerpt = (p.body || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().substring(0, 95);
+                    contentHtml += `
+                    <article class="post-card" onclick="openPost('${p.id}')">
+                        <div class="post-card-top">
+                            <div class="post-icon"><i class="fa-solid ${p.icon || 'fa-file-lines'}"></i></div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="post-card-title">${p.title}</h4>
+                                <p class="post-card-desc mt-1">${cleanExcerpt}${cleanExcerpt.length >= 95 ? '...' : ''}</p>
+                            </div>
+                        </div>
+                        <div class="post-card-footer">
+                            <span>${cat} · ${getReadTime(p.body)} dk okuma</span>
+                            <span class="read-cta">Oku →</span>
+                        </div>
+                    </article>`;
+                });
+                const adHtmlTop = window.getAdHtml ? window.getAdHtml('blogCategoryEnd', true) : '';
+                if (adHtmlTop) contentHtml += adHtmlTop;
+                contentHtml += `</div>`;
+            });
+            container.innerHTML = contentHtml;
+        }
+
+        document.getElementById('searchInput').addEventListener('input', () => {
+            if (document.getElementById("viewer").style.display === "flex") {
+                document.getElementById("backBtn").click();
+            }
+            applyFiltersAndRender();
+        });
+
+        async function fetchAndRenderPosts() {
+            try {
+                const q = query(collection(db, "posts"));
+                const querySnapshot = await getDocs(q);
+
+                let serverPosts = [];
+                querySnapshot.forEach(docSnap => { serverPosts.push({ id: docSnap.id, ...docSnap.data() }); });
+
+                loadedPosts = serverPosts;
+                applyFiltersAndRender();
+                checkUrlParams();
+            } catch (error) {
+                console.error("Firebase Çekme Hatası:", error);
+                document.getElementById("postsContent").innerHTML = `<div class="loading"><i class="fa-solid fa-triangle-exclamation"></i> Sunucuya bağlanılamadı.</div>`;
+            }
+        }
+
+        window.openPost = function(id, changeUrl = true) {
+            activePost = id;
+            const p = loadedPosts.find(x => x.id === id);
+            if (!p) return;
+
+            document.getElementById("homePage").style.display = "none";
+            document.getElementById("adminEditor").style.display = "none";
+            document.getElementById("viewer").style.display = "flex";
+            document.getElementById("articleTitle").innerHTML = p.title;
+            document.getElementById("articleCategory").innerHTML = p.category || 'Rehber';
+            document.getElementById("articleReadTime").innerHTML = `${getReadTime(p.body)} dk okuma`;
+
+            const delBtn = document.getElementById("deleteActivePostBtn");
+            const editBtn = document.getElementById("editActivePostBtn");
+            const userMailStr = currentUser?.email ? currentUser.email.toLowerCase() : "";
+            let currentPostAuthorMail = p.authorEmail ? p.authorEmail.toLowerCase() : "";
+
+            if (isSuperAdmin || (isWriter && currentPostAuthorMail === userMailStr)) {
+                delBtn.style.display = "flex";
+                delBtn.onclick = () => { deletePost(p.id); };
+                editBtn.style.display = "flex";
+            } else {
+                delBtn.style.display = "none";
+                editBtn.style.display = "none";
+            }
+
+            let safeBody = p.body || "";
+            safeBody = safeBody.replace(/background-color:\s*(rgb\(255,\s*255,\s*255\)|#ffffff|#fff|rgb\(0,\s*0,\s*0\)|#000000|#000)[;"]/gi, 'background-color: transparent;"');
+            safeBody = safeBody.replace(/color:\s*(rgb\(255,\s*255,\s*255\)|#ffffff|#fff|rgb\(0,\s*0,\s*0\)|#000000|#000)[;"]/gi, 'color: inherit;"');
+
+            const articleBodyEl = document.getElementById("articleBody");
+            articleBodyEl.innerHTML = safeBody;
+
+            articleBodyEl.querySelectorAll("table").forEach(table => {
+                if (table.parentElement && table.parentElement.classList.contains('table-responsive')) return;
+                const wrapper = document.createElement('div');
+                wrapper.className = 'table-responsive';
+                table.parentNode.insertBefore(wrapper, table);
+                wrapper.appendChild(table);
+            });
+
+            document.title = `${p.title} | Vhesap`;
+
+            if (changeUrl) {
+                try {
+                    const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?yazi=' + p.id;
+                    window.history.pushState({ path: newUrl }, '', newUrl);
+                } catch(e) {}
+            }
+
+            if (window.renderAds) {
+                window.renderAds('blogTop', 'ad-container-blog-top');
+                window.renderAds('blogMid', 'ad-container-blog-mid');
+                window.renderAds('blogBottom', 'ad-container-blog-bottom');
+            }
+
+            if (window.trackEvent) window.trackEvent('page_view', { page: 'blog_article', article_id: id });
+            scrollViewportTop();
+            loadComments();
+        };
+
+        window.deletePost = async function(id) {
+            if (!confirm("Kalıcı olarak silmek istediğinize emin misiniz?")) return;
+            try {
+                await deleteDoc(doc(db, "posts", id));
+                toast("Makale başarıyla silindi.");
+                document.getElementById("backBtn").click();
+                fetchAndRenderPosts();
+            } catch (e) {
+                console.error("Firebase Silme Hatası:", e);
+                toast("Silme Hatası: Yetkiniz reddedildi.");
+            }
+        };
+
+        function initJodit() {
+            if (globalJoditEditor) return;
+            const isLight = !document.body.classList.contains('dark');
+            globalJoditEditor = Jodit.make('#editBody', {
+                theme: isLight ? 'default' : 'dark',
+                language: 'tr',
+                height: 420,
+                uploader: { insertImageAsBase64URI: true },
+                controls: {
+                    fontsize: { list: "10,12,14,16,18,20,22,24,28,32,36,48".split(",") }
+                },
+                buttons: "bold,italic,underline,|,ul,ol,|,paragraph,fontsize,|,image,table,link,|,align,undo,redo,|,source,fullsize"
+            });
+        }
+
+        document.getElementById("editActivePostBtn").onclick = () => {
+            const p = loadedPosts.find(x => x.id === activePost);
+            if (!p) return;
+
+            document.getElementById("viewer").style.display = "none";
+            document.getElementById("adminEditor").style.display = "flex";
+            initJodit();
+
+            document.getElementById("editTitle").value = p.title;
+            let catSelect = document.getElementById("editCategory");
+            if ([...catSelect.options].some(o => o.value === p.category)) catSelect.value = p.category;
+            else catSelect.value = "Diğer";
+
+            document.getElementById("selectedIconInput").value = p.icon || 'fa-file-lines';
+            document.querySelectorAll('.icon-item').forEach(el => el.classList.remove('selected'));
+            const iconEl = document.querySelector(`.icon-item[data-icon="${p.icon}"]`);
+            if (iconEl) iconEl.classList.add('selected');
+
+            globalJoditEditor.value = p.body || "";
+
+            const btn = document.getElementById("publishPostBtn");
+            btn.innerHTML = `<i class="fa-solid fa-save"></i> Değişiklikleri Güncelle`;
+            btn.dataset.mode = "edit";
+            btn.dataset.id = p.id;
+            scrollViewportTop();
+        };
+
+        document.getElementById("backBtn").onclick = () => {
+            document.getElementById("viewer").style.display = "none";
+            document.getElementById("homePage").style.display = "flex";
+            document.title = "Finans Rehberi | Vhesap";
+            try {
+                const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+                window.history.pushState({ path: cleanUrl }, '', cleanUrl);
+            } catch(e) {}
+            if (unsubscribeComments) { unsubscribeComments(); unsubscribeComments = null; }
+            scrollViewportTop();
+            applyFiltersAndRender();
+        };
+
+        document.getElementById("adminPanelBtn").onclick = () => {
+            document.getElementById("homePage").style.display = "none";
+            document.getElementById("adminEditor").style.display = "flex";
+            initJodit();
+
+            document.getElementById("editTitle").value = "";
+            let catSelect = document.getElementById("editCategory");
+            if (catSelect.options.length > 0) catSelect.selectedIndex = 0;
+            globalJoditEditor.value = "";
+
+            const btn = document.getElementById("publishPostBtn");
+            btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Zengin Metni Yayına Al`;
+            btn.dataset.mode = "create";
+            delete btn.dataset.id;
+            scrollViewportTop();
+        };
+
+        document.getElementById("closeEditorBtn").onclick = () => {
+            document.getElementById("adminEditor").style.display = "none";
+            document.getElementById("homePage").style.display = "flex";
+            scrollViewportTop();
+        };
+        document.getElementById("writerManageBtn").onclick = () => {
+            document.getElementById("writerManagerModal").style.display = "flex";
+            loadWriters();
+        };
+        document.getElementById("closeWriterModal").onclick = () => {
+            document.getElementById("writerManagerModal").style.display = "none";
+        };
+
+        document.getElementById("publishPostBtn").onclick = async function() {
+            const title = document.getElementById("editTitle").value.trim();
+            const cat = document.getElementById("editCategory").value.trim();
+            const icon = document.getElementById("selectedIconInput").value.trim();
+            const bodyHtml = globalJoditEditor ? globalJoditEditor.value.trim() : "";
+
+            if (!title || !cat || bodyHtml === "" || bodyHtml === "<br>") {
+                if (window.trackEvent) window.trackEvent('calculation_error', { module: 'blog_publish', error_type: 'empty_fields' });
+                return toast("Başlık, Kategori ve İçerik boş bırakılamaz.");
+            }
+
+            const mode = this.dataset.mode || "create";
+            const editId = this.dataset.id;
+            const btn = document.getElementById("publishPostBtn");
+            btn.disabled = true; btn.innerHTML = "İşlem Yapılıyor...";
+            try {
+                const userMailStr = currentUser?.email ? currentUser.email.toLowerCase() : "";
+                if (mode === "edit" && editId) {
+                    await updateDoc(doc(db, "posts", editId), { title, category: cat, icon, body: bodyHtml, updatedAt: serverTimestamp() });
+                    toast("Makale başarıyla güncellendi!");
+                } else {
+                    await addDoc(collection(db, "posts"), { title, category: cat, icon, body: bodyHtml, authorEmail: userMailStr, createdAt: serverTimestamp() });
+                    toast("Makale yayına alındı!");
+                }
+                if (window.trackEvent) window.trackEvent('calculation_complete', { module: 'blog_publish' });
+                document.getElementById("closeEditorBtn").click();
+                fetchAndRenderPosts();
+            } catch(e) {
+                console.error("Yayınlama Hatası:", e);
+                toast("İşlem Hatası: Yetkiniz reddedildi.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Zengin Metni Yayına Al`;
+            }
+        };
+
+        async function loadWriters() {
+            if (!isSuperAdmin) return;
+            try {
+                const snap = await getDocs(collection(db, "roles"));
+                let html = "";
+                snap.forEach(docSnap => {
+                    if (docSnap.data().role === 'writer') {
+                        html += `<li class="flex justify-between items-center py-2 border-b border-[var(--apple-card-border)]">
+                            <span>${docSnap.id}</span>
+                            <button type="button" onclick="removeWriter('${docSnap.id}')" class="text-[var(--apple-text-muted)] hover:text-amber-500 cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+                        </li>`;
+                    }
+                });
+                document.getElementById("writersList").innerHTML = html || "<li class='text-center text-xs text-[var(--apple-text-muted)] py-3'>Henüz yazar yok.</li>";
+            } catch(e) {
+                document.getElementById("writersList").innerHTML = "<li class='text-center text-xs text-[var(--apple-text-muted)] py-3'>Liste yüklenemedi.</li>";
+            }
+        }
+
+        window.removeWriter = async function(email) {
+            if (!confirm(email + " yetkisini almak istediğinize emin misiniz?")) return;
+            try { await deleteDoc(doc(db, "roles", email)); toast("Yazar silindi."); loadWriters(); } catch(e) { toast("Hata oluştu."); }
+        };
+
+        document.getElementById("addWriterBtn").onclick = async () => {
+            const email = document.getElementById("newWriterEmail").value.trim().toLowerCase();
+            if (!email || !email.includes("@")) return toast("Geçerli bir adres girin.");
+            try {
+                await setDoc(doc(db, "roles", email), { role: 'writer', email, addedAt: serverTimestamp() });
+                toast("Yazar başarıyla eklendi."); document.getElementById("newWriterEmail").value = ""; loadWriters();
+            } catch(e) { toast("Hata. Yetkiniz yok."); }
+        };
+
+        function loadComments() {
+            if (unsubscribeComments) unsubscribeComments();
+            const q = query(collection(db, "comments"), where("postId", "==", activePost));
+            unsubscribeComments = onSnapshot(q, snapshot => {
+                let commentsData = [];
+                snapshot.forEach(docSnap => commentsData.push({ id: docSnap.id, ...docSnap.data() }));
+                commentsData.sort((a, b) => (b.createdAt?.toMillis() || Date.now()) - (a.createdAt?.toMillis() || Date.now()));
+                let html = "";
+                document.getElementById("commentCount").innerHTML = commentsData.length;
+                if (commentsData.length === 0) {
+                    html = `<div class="text-center text-[var(--apple-text-muted)] text-xs py-4">İlk yorumu siz yazın.</div>`;
+                } else {
+                    commentsData.forEach(d => {
+                        const tarih = d.createdAt ? d.createdAt.toDate().toLocaleString("tr-TR") : "Az önce";
+                        const txt = document.createElement("div"); txt.textContent = d.text;
+                        let delBtn = isSuperAdmin ? `<button type="button" onclick="deleteComment('${d.id}')" class="btn-del-comment"><i class="fa-solid fa-trash"></i></button>` : "";
+                        html += `
+                        <div class="comment-item">
+                            ${delBtn}
+                            <div class="comment-top">
+                                <img src="${d.authorPhoto}" class="comment-avatar" referrerpolicy="no-referrer" alt="">
+                                <div><div class="comment-name">${d.authorName}</div><div class="comment-date">${tarih}</div></div>
+                            </div>
+                            <div class="comment-text">${txt.innerHTML}</div>
+                        </div>`;
+                    });
+                }
+                document.getElementById("commentsList").innerHTML = html;
+            });
+        }
+
+        window.deleteComment = async function(commentId) {
+            if (!confirm("Yorumu silmek istediğinize emin misiniz?")) return;
+            try { await deleteDoc(doc(db, "comments", commentId)); toast("Yorum silindi."); } catch (err) {}
+        };
+
+        async function checkUserRole(user) {
+            const userEmail = user.email ? user.email.toLowerCase() : "";
+            isSuperAdmin = SUPER_ADMIN_EMAILS.includes(userEmail);
+            isWriter = false;
+
+            if (!isSuperAdmin && userEmail) {
+                try {
+                    const roleDoc = await getDoc(doc(db, "roles", userEmail));
+                    if (roleDoc.exists() && roleDoc.data().role === 'writer') isWriter = true;
+                } catch(e) {}
+            }
+
+            const roleBadge = document.getElementById("userRoleBadge");
+            const vanalizBtn = document.getElementById("vanalizNavBtn");
+            const panelBtn = document.getElementById("panelNavBtn");
+
+            if (isSuperAdmin) {
+                roleBadge.innerText = 'Kurucu Admin';
+                document.getElementById("adminPanelControls").style.display = "grid";
+                document.getElementById("writerManageBtn").style.display = "flex";
+                if (vanalizBtn) vanalizBtn.style.display = "flex";
+                if (panelBtn) panelBtn.style.display = "flex";
+            } else if (isWriter) {
+                roleBadge.innerText = 'Yazar';
+                document.getElementById("adminPanelControls").style.display = "grid";
+                document.getElementById("writerManageBtn").style.display = "none";
+                if (vanalizBtn) vanalizBtn.style.display = "none";
+                if (panelBtn) panelBtn.style.display = "none";
+            } else {
+                roleBadge.innerText = 'Okuyucu';
+                document.getElementById("adminPanelControls").style.display = "none";
+            }
+        }
+
+        onAuthStateChanged(auth, async user => {
+            if (user) {
+                const lastActivity = localStorage.getItem("vhesap_last_activity");
+                if (lastActivity && (Date.now() - parseInt(lastActivity, 10)) > 3600000) {
+                    await signOut(auth);
+                    localStorage.removeItem("vhesap_last_activity");
+                    toast("Oturum süreniz doldu. Lütfen tekrar giriş yapın.");
+                    return;
+                }
+                localStorage.setItem("vhesap_last_activity", Date.now().toString());
+
+                currentUser = user;
+                document.getElementById("loginBtn").style.display = "none";
+                const ua = document.getElementById("userArea");
+                ua.classList.remove("hidden");
+                ua.classList.add("flex");
+                document.getElementById("userPhoto").src = user.photoURL;
+                document.getElementById("userName").innerHTML = user.displayName;
+                document.getElementById("loginWarning").style.display = "none";
+                document.getElementById("commentBox").style.display = "block";
+                await checkUserRole(user);
+            } else {
+                currentUser = null; isSuperAdmin = false; isWriter = false;
+                const loginBtn = document.getElementById("loginBtn");
+                loginBtn.style.display = "flex"; loginBtn.disabled = false;
+                document.getElementById("warningLoginBtn").disabled = false;
+                const ua = document.getElementById("userArea");
+                ua.classList.add("hidden");
+                ua.classList.remove("flex");
+                document.getElementById("loginWarning").style.display = "block";
+                document.getElementById("commentBox").style.display = "none";
+                document.getElementById("adminPanelControls").style.display = "none";
+            }
+        });
+
+        const handleLogin = async () => {
+            if (currentUser) return;
+            const btn = document.getElementById("loginBtn");
+            if (btn.disabled) return;
+            btn.disabled = true;
+            try {
+                await signInWithPopup(auth, provider);
+                localStorage.setItem("vhesap_last_activity", Date.now().toString());
+                toast("Giriş yapıldı.");
+            } catch (e) {
+                if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
+                    toast("Giriş iptal edildi veya hata oluştu.");
+                }
+            } finally { if (!currentUser) btn.disabled = false; }
+        };
+        document.getElementById("loginBtn").onclick = handleLogin;
+        document.getElementById("warningLoginBtn").onclick = handleLogin;
+
+        document.getElementById("logoutBtn").onclick = async () => {
+            await signOut(auth);
+            localStorage.removeItem("vhesap_last_activity");
+            toast("Çıkış yapıldı.");
+        };
+
+        const SPAM_COOLDOWN_MS = 10000;
+        document.getElementById("commentText").addEventListener("input", function() {
+            const length = this.value.length;
+            document.getElementById("charCount").innerText = `${length}/500`;
+            document.getElementById("charCount").style.color = (length >= 500) ? "var(--apple-yellow)" : "var(--apple-text-muted)";
+        });
+
+        document.getElementById("sendComment").onclick = async () => {
+            if (!currentUser) return;
+            const text = document.getElementById("commentText").value.trim();
+            if (text.length < 5) return toast("Yorumunuz çok kısa.");
+            if (text.length > 500) return toast("Yorumunuz sınırı aşıyor.");
+
+            const lastTime = localStorage.getItem("vhesap_last_comment_time");
+            if (lastTime && (Date.now() - parseInt(lastTime, 10) < SPAM_COOLDOWN_MS)) return toast("Lütfen bekleyin.");
+
+            const btn = document.getElementById("sendComment");
+            btn.disabled = true; btn.innerHTML = "Gönderiliyor...";
+            try {
+                await addDoc(collection(db, "comments"), {
+                    postId: activePost,
+                    uid: currentUser.uid,
+                    authorName: currentUser.displayName,
+                    authorPhoto: currentUser.photoURL,
+                    text: text,
+                    createdAt: serverTimestamp()
+                });
+                localStorage.setItem("vhesap_last_comment_time", Date.now().toString());
+                document.getElementById("commentText").value = "";
+                document.getElementById("charCount").innerText = "0/500";
+                const postTitle = (loadedPosts.find(x => x.id === activePost) || {}).title || activePost;
+                fetch("https://formsubmit.co/ajax/vhesap.com@gmail.com", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify({
+                        _subject: `Vhesap Blog Yeni Yorum: ${postTitle}`,
+                        _captcha: "false",
+                        _template: "table",
+                        makale: postTitle,
+                        kullanici: currentUser.displayName || "Üye",
+                        eposta: currentUser.email || "-",
+                        yorum: text
+                    })
+                }).catch(() => {});
+                toast("Yorum eklendi.");
+            } catch (e) { toast("Hata oluştu."); } finally { btn.disabled = false; btn.innerHTML = "Yorumu Gönder"; }
+        };
+
+        window.addEventListener('popstate', () => {
+            const yaziId = new URLSearchParams(window.location.search).get('yazi');
+            if (yaziId && loadedPosts.length > 0) {
+                const post = loadedPosts.find(p => p.id === yaziId);
+                if (post) openPost(post.id, false);
+            } else {
+                document.getElementById("viewer").style.display = "none";
+                document.getElementById("adminEditor").style.display = "none";
+                document.getElementById("homePage").style.display = "flex";
+                document.title = "Finans Rehberi | Vhesap";
+                if (unsubscribeComments) { unsubscribeComments(); unsubscribeComments = null; }
+            }
+        });
+
+        fetchAndRenderPosts();
+        if (window.renderAds) window.renderAds('homeBottom', 'ad-container-bottom');
+        if (window.trackEvent) window.trackEvent('page_view', { page: 'blog' });
+    </script>
+</body>
+</html>

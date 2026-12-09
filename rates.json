@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "version": "2026.11.29",
+    "updatedAt": "2026-11-29",
+    "savedAt": 1
+  },
+  "bireysel": {
+    "ihtiyac": {
+      "rate": "4.09",
+      "type": "aylik",
+      "kkdf": "15",
+      "bsmv": "15"
+    },
+    "konut": {
+      "rate": "2.89",
+      "type": "aylik",
+      "kkdf": "0",
+      "bsmv": "0",
+      "kkdfIkinci": "0",
+      "bsmvIkinci": "15"
+    },
+    "arac": {
+      "rate": "3.89",
+      "type": "aylik",
+      "kkdf": "15",
+      "bsmv": "15"
+    },
+    "ekhesap": {
+      "rate": "4.25",
+      "type": "aylik",
+      "kkdf": "15",
+      "bsmv": "15"
+    }
+  },
+  "ticari": {
+    "taksitli": {
+      "rate": "48.00",
+      "type": "yillik",
+      "kkdf": "0",
+      "bsmv": "5"
+    },
+    "rotatif": {
+      "rate": "45.00",
+      "type": "yillik",
+      "kkdf": "0",
+      "bsmv": "5",
+      "komisyon": "1.20",
+      "komisyonBsmv": "5"
+    },
+    "spot": {
+      "rate": "47.00",
+      "type": "yillik",
+      "kkdf": "0",
+      "bsmv": "5",
+      "komisyon": "1.00",
+      "komisyonBsmv": "5"
+    },
+    "iskonto": {
+      "rate": "49.00",
+      "type": "yillik",
+      "kkdf": "0",
+      "bsmv": "5",
+      "komisyon": "1.00",
+      "komisyonBsmv": "5"
+    }
+  },
+  "vadeli": {
+    "tl": {
+      "rate": "41.00",
+      "type": "yillik",
+      "stopaj": {
+        "ay0_6": "17.5",
+        "ay6_12": "15",
+        "ay12Uzeri": "10"
+      }
+    },
+    "usd": {
+      "rate": "2.50",
+      "type": "yillik",
+      "stopaj": "25"
+    },
+    "eur": {
+      "rate": "1.50",
+      "type": "yillik",
+      "stopaj": "25"
+    },
+    "altin": {
+      "rate": "0.50",
+      "type": "yillik",
+      "stopaj": "25"
+    }
+  },
+  "vanaliz": {
+    "beklenenEnflasyon": "50"
+  }
+}

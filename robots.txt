@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /vhesap.html
+Disallow: /assets/
+
+Sitemap: https://ttanalizci-arch.github.io/Vhesap/sitemap.xml

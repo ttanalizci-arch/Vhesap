@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vhesap Enterprise — Merkezi Yönetim & Yayın Paneli</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="stylesheet" href="vhesap-tailwind.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="ads.js"></script>
+    <script src="analytics.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        :root {
+            --apple-bg: #f4f4f5;
+            --apple-surface: #ffffff;
+            --apple-card: #ffffff;
+            --apple-card-border: rgba(0, 0, 0, 0.08);
+            --apple-text: #18181b;
+            --apple-text-muted: #71717a;
+            --apple-yellow: #d97706;
+            --apple-yellow-hover: #b45309;
+            --apple-border: rgba(217, 119, 6, 0.22);
+            --apple-glow: rgba(217, 119, 6, 0.14);
+            --apple-input-bg: #f4f4f5;
+            --apple-input-border: rgba(0, 0, 0, 0.12);
+            --apple-badge-bg: rgba(217, 119, 6, 0.1);
+            --apple-badge-text: #b45309;
+        }
+
+        body.dark {
+            --apple-bg: #000000;
+            --apple-surface: #09090b;
+            --apple-card: #121214;
+            --apple-card-border: rgba(255, 255, 255, 0.08);
+            --apple-text: #f4f4f5;
+            --apple-text-muted: #a1a1aa;
+            --apple-yellow: #f59e0b;
+            --apple-yellow-hover: #d97706;
+            --apple-border: rgba(245, 158, 11, 0.25);
+            --apple-glow: rgba(245, 158, 11, 0.2);
+            --apple-input-bg: #18181b;
+            --apple-input-border: rgba(255, 255, 255, 0.1);
+            --apple-badge-bg: rgba(245, 158, 11, 0.12);
+            --apple-badge-text: #f59e0b;
+        }
+
+        * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        body { background-color: var(--apple-bg); color: var(--apple-text); margin: 0; padding: 0; overflow-x: hidden; transition: background-color 0.25s ease, color 0.25s ease; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.28); border-radius: 999px; }
+
+        .admin-card {
+            background: var(--apple-card);
+            border: 1px solid var(--apple-card-border);
+            border-radius: 20px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .admin-card:hover { border-color: var(--apple-border); }
+
+        .admin-input, .admin-select, .admin-textarea {
+            width: 100%;
+            background: var(--apple-input-bg);
+            border: 1px solid var(--apple-input-border);
+            color: var(--apple-text);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .admin-input:focus, .admin-select:focus, .admin-textarea:focus {
+            border-color: var(--apple-yellow);
+            box-shadow: 0 0 0 3px var(--apple-glow);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--apple-text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            text-align: left;
+            background: transparent;
+        }
+        .nav-item:hover {
+            background: rgba(245, 158, 11, 0.08);
+            color: var(--apple-text);
+        }
+        .nav-item.active {
+            background: var(--apple-yellow);
+            color: #000000;
+            box-shadow: 0 8px 20px -8px var(--apple-glow);
+        }
+
+        .filter-chip {
+            padding: 7px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--apple-card-border);
+            background: var(--apple-card);
+            color: var(--apple-text-muted);
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+        .filter-chip:hover { border-color: var(--apple-yellow); color: var(--apple-text); }
+        .filter-chip.active {
+            background: var(--apple-yellow);
+            color: #000000;
+            border-color: var(--apple-yellow);
+        }
+
+        .btn-primary {
+            background: var(--apple-yellow);
+            color: #000000;
+            font-weight: 800;
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover { background: var(--apple-yellow-hover); transform: translateY(-1px); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        .btn-secondary {
+            background: var(--apple-input-bg);
+            color: var(--apple-text);
+            font-weight: 700;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            border: 1px solid var(--apple-card-border);
+            transition: all 0.2s ease;
+        }
+        .btn-secondary:hover { border-color: var(--apple-yellow); color: var(--apple-yellow); }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 40px;
+            height: 22px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider {
+            position: absolute;
+            inset: 0;
+            background: rgba(161, 161, 170, 0.25);
+            border: 1px solid var(--apple-card-border);
+            border-radius: 999px;
+            transition: 0.2s ease;
+        }
+        .toggle-slider::before {
+            content: "";
+            position: absolute;
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            top: 2px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: 0.2s ease;
+        }
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--apple-yellow);
+            border-color: var(--apple-yellow);
+        }
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(18px);
+            background: #000000;
+        }
+
+        .tab-panel { display: none; animation: panelFade 0.22s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes panelFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        #auth-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .code-viewer {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11px;
+            line-height: 1.55;
+            background: #09090b;
+            color: #f4f4f5;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 14px;
+            width: 100%;
+            resize: vertical;
+            outline: none;
+        }
+        .code-viewer:focus { border-color: var(--apple-yellow); }
+    </style>
+</head>
+<body class="dark selection:bg-amber-500/30">
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[10000] pointer-events-none opacity-0 translate-y-[14px] transition-all duration-300 bg-zinc-900 text-white border border-amber-500/40 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 max-w-md">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-amber-500 text-base"></i>
+        <span id="toast-msg" class="text-xs font-bold leading-snug"></span>
+    </div>
+
+    <!-- AUTH OVERLAY -->
+    <div id="auth-overlay">
+        <div class="w-full max-w-md bg-zinc-950 border border-amber-500/30 rounded-3xl p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 text-2xl">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[10px] font-black uppercase tracking-widest mb-3">
+                Vhesap Enterprise
+            </div>
+            <h1 class="text-2xl font-black text-white tracking-tight">Merkezi Yönetim Paneli</h1>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+                Faiz, BSMV, KKDF, Stopaj, Reklam Slotları, GA4 Analitik ve Canlı Yayın Merkezi yalnızca yetkili yönetici hesapları ile açılır.
+            </p>
+
+            <div class="mt-6">
+                <button id="loginBtn" type="button" class="w-full bg-amber-500 hover:bg-amber-600 text-black font-black text-sm py-3.5 px-5 rounded-2xl transition-all flex items-center justify-center gap-2.5 cursor-pointer shadow-lg">
+                    <i class="fa-brands fa-google text-base"></i>
+                    Google Yönetici Hesabı ile Giriş Yap
+                </button>
+                <div id="authLoading" class="hidden py-4 text-amber-500 text-xs font-bold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i> Kimlik doğrulanıyor...
+                </div>
+                <div id="authError" class="hidden mt-4 p-4 rounded-2xl bg-zinc-900 border border-amber-500/30 text-left">
+                    <p class="text-xs font-black text-amber-500 mb-1"><i class="fa-solid fa-ban mr-1"></i> Yetkisiz Hesap</p>
+                    <p class="text-[11px] text-zinc-400 leading-relaxed">Bu hesap merkezi yönetim paneli için yetkili değil. Lütfen yetkili yönetici Google hesabınızla tekrar giriş yapın.</p>
+                    <button id="retryLogoutBtn" type="button" class="mt-3 w-full py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold cursor-pointer">Farklı Hesapla Dene</button>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-500">
+                <a href="index.html" class="hover:text-amber-500 font-bold transition-colors"><i class="fa-solid fa-arrow-left mr-1"></i> Vhesap'a Dön</a>
+                <span>Siyah · Sarı · Beyaz Standart</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP SHELL -->
+    <div id="app-wrapper" style="visibility: hidden;" class="min-h-screen flex bg-[var(--apple-bg)] text-[var(--apple-text)]">
+
+        <!-- MOBILE SIDEBAR BACKDROP -->
+        <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/80 z-40 hidden lg:hidden"></div>
+
+        <!-- SIDEBAR -->
+        <aside id="admin-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-[var(--apple-surface)] border-r border-[var(--apple-card-border)] flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 transition-transform duration-250 shrink-0">
+            <div class="space-y-6 overflow-y-auto">
+                <!-- Brand -->
+                <div class="flex items-center justify-between pb-4 border-b border-[var(--apple-card-border)]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-black border border-amber-500/40 flex items-center justify-center text-amber-500 font-black text-lg">V</div>
+                        <div>
+                            <div class="text-sm font-black tracking-tight leading-none">Vhesap <span class="text-[var(--apple-yellow)]">Admin</span></div>
+                            <div class="text-[10px] font-bold uppercase tracking-widest text-[var(--apple-text-muted)] mt-1">Merkezi Sistem v3.0</div>
+                        </div>
+                    </div>
+                    <button onclick="toggleMobileSidebar(false)" class="lg:hidden w-8 h-8 rounded-lg bg-[var(--apple-input-bg)] text-[var(--apple-text-muted)] flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="space-y-1.5" aria-label="Yönetim Menüsü">
+                    <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+                        <i class="fa-solid fa-gauge-high w-4 text-center"></i>
+                        <span>Genel Bakış</span>
+                    </button>
+                    <button class="nav-item" data-tab="rates" onclick="switchTab('rates')">
+                        <i class="fa-solid fa-percent w-4 text-center"></i>
+                        <span class="flex-1">Faiz, BSMV, KKDF & Stopaj</span>
+                        <span id="nav-rates-badge" class="hidden px-1.5 py-0.5 rounded-md bg-black/20 text-[10px] font-black">0</span>
+                    </button>
+                    <button class="nav-item" data-tab="ads" onclick="switchTab('ads')">
+                        <i class="fa-solid fa-rectangle-ad w-4 text-center"></i>
+                        <span class="flex-1">Reklam Yönetimi</span>
+                        <span id="nav-ads-count" class="text-[10px] font-black opacity-80">0</span>
+                    </button>
+                    <button class="nav-item" data-tab="analytics" onclick="switchTab('analytics')">
+                        <i class="fa-solid fa-chart-line w-4 text-center"></i>
+                        <span>Analytics (GA4)</span>
+                    </button>
+                    <button class="nav-item" data-tab="export" onclick="switchTab('export')">
+                        <i class="fa-solid fa-rocket w-4 text-center"></i>
+                        <span class="flex-1">Sistemi Canlıya Al</span>
+                        <span id="nav-deploy-dot" class="hidden w-2 h-2 rounded-full bg-amber-500"></span>
+                    </button>
+                </nav>
+
+                <!-- Quick Links -->
+                <div class="pt-4 border-t border-[var(--apple-card-border)] space-y-1.5">
+                    <div class="px-3 text-[10px] font-black uppercase tracking-widest text-[var(--apple-text-muted)] mb-2">Hızlı Bağlantılar</div>
+                    <a href="oneri.html?tab=yorumlar" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-[var(--apple-text-muted)] hover:text-[var(--apple-yellow)] hover:bg-amber-500/10 transition-colors">
+                        <span><i class="fa-solid fa-star mr-2 text-[var(--apple-yellow)]"></i> Yorum Moderasyonu</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                    <a href="blog.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-[var(--apple-text-muted)] hover:text-[var(--apple-yellow)] hover:bg-amber-500/10 transition-colors">
+                        <span><i class="fa-solid fa-newspaper mr-2 text-[var(--apple-yellow)]"></i> Blog Yönetimi</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                    <a href="index.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-[var(--apple-text-muted)] hover:text-[var(--apple-yellow)] hover:bg-amber-500/10 transition-colors">
+                        <span><i class="fa-solid fa-globe mr-2 text-[var(--apple-yellow)]"></i> Canlı Siteyi Aç</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Admin Footer Profile -->
+            <div class="pt-4 border-t border-[var(--apple-card-border)] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <img id="adminPhoto" src="icon-192.png" alt="Yönetici" class="w-9 h-9 rounded-xl object-cover border border-amber-500/30 bg-zinc-900 shrink-0">
+                    <div class="min-w-0">
+                        <div id="adminName" class="text-xs font-black truncate">Yönetici</div>
+                        <div id="adminEmail" class="text-[10px] text-[var(--apple-text-muted)] truncate">vhesap.com@gmail.com</div>
+                    </div>
+                </div>
+                <button id="logoutBtn" title="Çıkış Yap" class="w-9 h-9 rounded-xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] text-[var(--apple-text-muted)] hover:text-[var(--apple-yellow)] hover:border-amber-500/40 flex items-center justify-center shrink-0 cursor-pointer transition-colors">
+                    <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- TOP BAR -->
+            <header class="sticky top-0 z-30 bg-[var(--apple-surface)]/90 backdrop-blur-xl border-b border-[var(--apple-card-border)] px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button onclick="toggleMobileSidebar(true)" class="lg:hidden w-10 h-10 rounded-xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] flex items-center justify-center text-[var(--apple-yellow)] shrink-0">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h2 id="page-title" class="text-base sm:text-lg font-black tracking-tight truncate">Genel Bakış</h2>
+                        <p id="page-subtitle" class="text-[11px] text-[var(--apple-text-muted)] truncate">Merkezi oran, vergi, reklam ve yayın kontrol konsolu</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="header-sync-pill" onclick="switchTab('export')" class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--apple-badge-bg)] border border-[var(--apple-border)] text-[11px] font-bold text-[var(--apple-badge-text)] cursor-pointer hover:opacity-90 transition-opacity">
+                        <i class="fa-solid fa-circle-check text-[10px]"></i>
+                        <span id="header-sync-text">Canlı ile Senkron</span>
+                    </button>
+                    <button onclick="switchTab('export')" class="btn-primary !py-2 !px-3.5 text-[11px]">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span class="hidden sm:inline">Canlıya Al</span>
+                    </button>
+                    <button onclick="toggleTheme()" id="themeToggleBtn" title="Tema Değiştir" class="w-10 h-10 rounded-xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] text-[var(--apple-yellow)] flex items-center justify-center cursor-pointer hover:border-amber-500/40 transition-colors">
+                        <i class="fa-solid fa-sun text-sm"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- CONTENT CONTAINER -->
+            <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto space-y-6">
+
+                <!-- ==================== TAB 1: DASHBOARD ==================== -->
+                <section id="tab-dashboard" class="tab-panel active space-y-6">
+                    <!-- KPI Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="admin-card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-black uppercase tracking-widest text-[var(--apple-text-muted)]">Finansal Modüller</span>
+                                <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-[var(--apple-yellow)] flex items-center justify-center"><i class="fa-solid fa-percent"></i></div>
+                            </div>
+                            <div class="text-2xl font-black tracking-tight" id="kpi-rates-version">2026.11.29</div>
+                            <p class="text-[11px] text-[var(--apple-text-muted)] mt-1">12 finansal ürün · BSMV/KKDF/Stopaj aktif</p>
+                        </div>
+
+                        <div class="admin-card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-black uppercase tracking-widest text-[var(--apple-text-muted)]">Reklam Slot Kapsaması</span>
+                                <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-[var(--apple-yellow)] flex items-center justify-center"><i class="fa-solid fa-rectangle-ad"></i></div>
+                            </div>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-2xl font-black tracking-tight" id="kpi-ads-active">0</span>
+                                <span class="text-xs font-bold text-[var(--apple-text-muted)]" id="kpi-ads-slots">/ 11 slot dolu</span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-zinc-500/20 mt-2.5 overflow-hidden">
+                                <div id="kpi-ads-bar" class="h-full bg-[var(--apple-yellow)] rounded-full transition-all duration-500" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="admin-card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-black uppercase tracking-widest text-[var(--apple-text-muted)]">Analytics (GA4)</span>
+                                <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-[var(--apple-yellow)] flex items-center justify-center"><i class="fa-solid fa-chart-simple"></i></div>
+                            </div>
+                            <div class="text-xl font-black tracking-tight truncate" id="kpi-ga4-id">G-H0WX0KCEM6</div>
+                            <p class="text-[11px] text-[var(--apple-text-muted)] mt-1" id="kpi-ga4-events">10 / 10 olay aktif</p>
+                        </div>
+
+                        <div class="admin-card p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-[10px] font-black uppercase tracking-widest text-[var(--apple-text-muted)]">Yayın Senkronizasyonu</span>
+                                <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-[var(--apple-yellow)] flex items-center justify-center"><i class="fa-solid fa-rocket"></i></div>
+                            </div>
+                            <div class="text-2xl font-black tracking-tight text-[var(--apple-yellow)]" id="kpi-diff-count">Güncel</div>
+                            <p class="text-[11px] text-[var(--apple-text-muted)] mt-1" id="kpi-diff-sub">Canlı rates.json ile eşleşiyor</p>
+                        </div>
+                    </div>
+
+                    <!-- Chart + Matrix -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                        <div class="xl:col-span-7 admin-card p-5 flex flex-col">
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <h3 class="text-sm font-black">Oran & Efektif Maliyet Karşılaştırması</h3>
+                                    <p class="text-[11px] text-[var(--apple-text-muted)]">Bireysel aylık nominal vs. vergili efektif maliyet (%)</p>
+                                </div>
+                                <button onclick="switchTab('rates')" class="btn-secondary !py-1.5 !px-3 text-[11px]">Oranları Düzenle</button>
+                            </div>
+                            <div class="relative flex-1 min-h-[260px]">
+                                <canvas id="dashboardRatesChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="xl:col-span-5 admin-card p-5 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="text-sm font-black">Anlık Vergi & Stopaj Matrisi</h3>
+                                    <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)]">Canlı Özet</span>
+                                </div>
+                                <div id="dashboard-tax-matrix" class="space-y-2 text-xs"></div>
+                            </div>
+
+                            <div class="pt-3 border-t border-[var(--apple-card-border)] grid grid-cols-2 gap-2.5">
+                                <button onclick="switchTab('rates')" class="btn-secondary w-full"><i class="fa-solid fa-sliders text-[var(--apple-yellow)]"></i> Toplu Vergi/Stopaj</button>
+                                <button onclick="switchTab('export')" class="btn-primary w-full"><i class="fa-solid fa-cloud-arrow-up"></i> Sistemi Canlıya Al</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 2: RATES, BSMV, KKDF & STOPAJ ==================== -->
+                <section id="tab-rates" class="tab-panel space-y-5">
+                    <!-- Top Action & Filter Bar -->
+                    <div class="admin-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+                            <button class="filter-chip active" data-rate-cat="all" onclick="setRateCategory('all')">Tümü (13)</button>
+                            <button class="filter-chip" data-rate-cat="bireysel" onclick="setRateCategory('bireysel')">Bireysel (4)</button>
+                            <button class="filter-chip" data-rate-cat="ticari" onclick="setRateCategory('ticari')">Ticari (4)</button>
+                            <button class="filter-chip" data-rate-cat="vadeli" onclick="setRateCategory('vadeli')">Vadeli & Stopaj (4)</button>
+                            <button class="filter-chip" data-rate-cat="vanaliz" onclick="setRateCategory('vanaliz')">Vanaliz (1)</button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="text" id="rateVersionNote" placeholder="Sürüm notu (opsiyonel)..." class="admin-input !w-44 sm:!w-52 !py-2 text-xs">
+                            <input type="file" id="ratesImportInput" accept=".json" class="hidden" onchange="importRatesJson(event)">
+                            <button onclick="document.getElementById('ratesImportInput').click()" class="btn-secondary !py-2 !px-3"><i class="fa-solid fa-file-import text-[var(--apple-yellow)]"></i> JSON İçe Aktar</button>
+                            <button onclick="reloadLiveRates()" class="btn-secondary !py-2 !px-3"><i class="fa-solid fa-rotate text-[var(--apple-yellow)]"></i> Canlıdan Çek</button>
+                            <button onclick="resetRatesToDefault()" class="btn-secondary !py-2 !px-3"><i class="fa-solid fa-clock-rotate-left"></i> Varsayılan</button>
+                            <button onclick="saveRates(false)" class="btn-primary !py-2 !px-4"><i class="fa-solid fa-floppy-disk"></i> Kaydet</button>
+                        </div>
+                    </div>
+
+                    <!-- 3-Group Bulk Tax & Stopaj Panel -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <!-- Bireysel Bulk -->
+                        <div class="admin-card p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-user text-[var(--apple-yellow)]"></i> Bireysel Toplu Vergi
+                                </h3>
+                                <span class="text-[10px] text-[var(--apple-text-muted)] font-semibold">İhtiyaç · Araç · KMH</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">KKDF (%)</label>
+                                    <input type="number" step="0.1" id="bulk-bir-kkdf" value="15" class="admin-input !py-2">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">BSMV (%)</label>
+                                    <input type="number" step="0.1" id="bulk-bir-bsmv" value="15" class="admin-input !py-2">
+                                </div>
+                            </div>
+                            <button onclick="applyBulkBireyselTaxes()" class="btn-secondary w-full !py-2 text-[11px]">
+                                <i class="fa-solid fa-bolt text-[var(--apple-yellow)]"></i> Bireysel Ürünlere Uygula
+                            </button>
+                        </div>
+
+                        <!-- Ticari Bulk -->
+                        <div class="admin-card p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-briefcase text-[var(--apple-yellow)]"></i> Ticari Toplu BSMV
+                                </h3>
+                                <span class="text-[10px] text-[var(--apple-text-muted)] font-semibold">4 Ticari Kredi</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Faiz BSMV (%)</label>
+                                    <input type="number" step="0.1" id="bulk-tic-bsmv" value="5" class="admin-input !py-2">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Kom. BSMV (%)</label>
+                                    <input type="number" step="0.1" id="bulk-tic-kom-bsmv" value="5" class="admin-input !py-2">
+                                </div>
+                            </div>
+                            <button onclick="applyBulkTicariTaxes()" class="btn-secondary w-full !py-2 text-[11px]">
+                                <i class="fa-solid fa-bolt text-[var(--apple-yellow)]"></i> Ticari Ürünlere Uygula
+                            </button>
+                        </div>
+
+                        <!-- Vadeli Stopaj Bulk -->
+                        <div class="admin-card p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xs font-black uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-vault text-[var(--apple-yellow)]"></i> Toplu Stopaj Güncelle
+                                </h3>
+                                <span class="text-[10px] text-[var(--apple-text-muted)] font-semibold">TL & Döviz/Altın</span>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2">
+                                <div>
+                                    <label class="block text-[9px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">0-6 Ay</label>
+                                    <input type="number" step="0.5" id="bulk-stopaj-0-6" value="17.5" class="admin-input !py-2 !px-2 text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-[9px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">6-12 Ay</label>
+                                    <input type="number" step="0.5" id="bulk-stopaj-6-12" value="15" class="admin-input !py-2 !px-2 text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-[9px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">12+ Ay</label>
+                                    <input type="number" step="0.5" id="bulk-stopaj-12" value="10" class="admin-input !py-2 !px-2 text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-[9px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Döv/Alt</label>
+                                    <input type="number" step="0.5" id="bulk-stopaj-fx" value="25" class="admin-input !py-2 !px-2 text-center">
+                                </div>
+                            </div>
+                            <button onclick="applyBulkStopaj()" class="btn-secondary w-full !py-2 text-[11px]">
+                                <i class="fa-solid fa-bolt text-[var(--apple-yellow)]"></i> Tüm Mevduata Uygula
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Validation & Diff Banner -->
+                    <div id="rates-diff-panel" class="hidden admin-card p-4 border-amber-500/40 bg-amber-500/5 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="text-xs font-black text-[var(--apple-yellow)] flex items-center gap-2">
+                                <i class="fa-solid fa-code-compare"></i>
+                                <span id="rates-diff-title">Canlı rates.json ile Değişiklik Özeti</span>
+                            </div>
+                            <button onclick="saveRates(true)" class="btn-primary !py-1.5 !px-3 text-[11px]">Kaydet & Canlıya Al'a Geç</button>
+                        </div>
+                        <div id="rates-validation-warnings" class="hidden text-xs font-bold text-white bg-zinc-900 border border-amber-500/40 rounded-xl p-3"></div>
+                        <div id="rates-diff-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-[11px]"></div>
+                    </div>
+
+                    <!-- Bireysel Section -->
+                    <div class="rate-cat-block space-y-3" data-cat="bireysel">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-black uppercase tracking-wider flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-[var(--apple-yellow)]"></span> Bireysel Krediler (Aylık Oran + KKDF/BSMV)</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="rates-bireysel-grid"></div>
+                    </div>
+
+                    <!-- Ticari Section -->
+                    <div class="rate-cat-block space-y-3" data-cat="ticari">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-black uppercase tracking-wider flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-[var(--apple-yellow)]"></span> Ticari Krediler (Yıllık Oran + BSMV + Komisyon)</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="rates-ticari-grid"></div>
+                    </div>
+
+                    <!-- Vadeli & Stopaj Section -->
+                    <div class="rate-cat-block space-y-3" data-cat="vadeli">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-black uppercase tracking-wider flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-[var(--apple-yellow)]"></span> Vadeli Mevduat & Stopaj Oranları</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="rates-vadeli-grid"></div>
+                    </div>
+
+                    <!-- Vanaliz Section -->
+                    <div class="rate-cat-block space-y-3" data-cat="vanaliz">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-black uppercase tracking-wider flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-[var(--apple-yellow)]"></span> Vanaliz Makro Parametreleri</h3>
+                        </div>
+                        <div class="admin-card p-5 max-w-xl">
+                            <div class="flex items-center justify-between mb-3">
+                                <div>
+                                    <div class="text-sm font-black">Varsayılan Beklenen Yıllık Enflasyon</div>
+                                    <div class="text-[11px] text-[var(--apple-text-muted)]">Vanaliz Enflasyon Simülatörü açılış değeri</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)] text-xs font-black" id="eff-vanaliz-enflasyon">%50.00</span>
+                            </div>
+                            <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Beklenen Enflasyon (%)</label>
+                            <input type="number" step="0.5" id="rate-vanaliz-enflasyon" oninput="onRateInputChange()" class="admin-input">
+                        </div>
+                    </div>
+
+                    <!-- Rate Versioning & 1-Click Rollback History -->
+                    <div class="admin-card p-5 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--apple-card-border)]">
+                            <div>
+                                <h3 class="text-sm font-black flex items-center gap-2">
+                                    <i class="fa-solid fa-clock-rotate-left text-[var(--apple-yellow)]"></i>
+                                    Oran Sürüm Geçmişi & Tek Tıkla Geri Alma (Rollback)
+                                </h3>
+                                <p class="text-[11px] text-[var(--apple-text-muted)]">Her kayıtta otomatik sürüm anlık görüntüsü saklanır (maks. 25 sürüm). Tek tıkla önceki oran setine dönebilirsiniz.</p>
+                            </div>
+                            <span id="rates-history-count" class="px-2.5 py-1 rounded-lg bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)] text-[10px] font-black">0 Sürüm</span>
+                        </div>
+                        <div id="rates-history-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 3: REKLAM YÖNETİMİ ==================== -->
+                <section id="tab-ads" class="tab-panel space-y-5">
+                    <!-- Slot Coverage & Filter Bar -->
+                    <div class="admin-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-[var(--apple-yellow)] flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-layer-group text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-black">Slot Kapsaması: <span id="ads-coverage-text" class="text-[var(--apple-yellow)]">0 / 11 Slot Dolu</span></div>
+                                <div class="w-48 h-1.5 rounded-full bg-zinc-500/20 mt-1.5 overflow-hidden">
+                                    <div id="ads-coverage-bar" class="h-full bg-[var(--apple-yellow)] rounded-full transition-all" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full lg:w-auto">
+                            <input type="text" id="ad-search" oninput="renderAdsTable()" placeholder="Reklam ara..." class="admin-input !py-2">
+                            <select id="ad-filter-slot" onchange="renderAdsTable()" class="admin-select !py-2">
+                                <option value="all">Tüm Slotlar</option>
+                            </select>
+                            <select id="ad-filter-type" onchange="renderAdsTable()" class="admin-select !py-2">
+                                <option value="all">Tüm Tipler</option>
+                                <option value="Banner">Banner</option>
+                                <option value="AdSense">AdSense</option>
+                                <option value="HTML">HTML</option>
+                            </select>
+                            <select id="ad-filter-status" onchange="renderAdsTable()" class="admin-select !py-2">
+                                <option value="all">Tüm Durumlar</option>
+                                <option value="active">Aktif</option>
+                                <option value="passive">Pasif</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                        <!-- Ad Editor + Preview -->
+                        <div class="xl:col-span-5 space-y-4">
+                            <form id="adForm" onsubmit="handleAdSubmit(event)" class="admin-card p-5 space-y-3.5">
+                                <div class="flex items-center justify-between pb-3 border-b border-[var(--apple-card-border)]">
+                                    <h3 id="adFormTitle" class="text-sm font-black">Yeni Reklam Oluştur</h3>
+                                    <button type="button" onclick="resetAdForm()" class="text-[11px] font-bold text-[var(--apple-text-muted)] hover:text-[var(--apple-yellow)] cursor-pointer">Formu Temizle</button>
+                                </div>
+
+                                <input type="hidden" id="adId">
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Yerleşim Slotu</label>
+                                        <select id="adPlacement" onchange="updateAdPreview()" class="admin-select"></select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Reklam Tipi</label>
+                                        <select id="adType" onchange="toggleAdTypeFields(); updateAdPreview()" class="admin-select">
+                                            <option value="Banner">Özel Banner Kart</option>
+                                            <option value="AdSense">Google AdSense Kodu</option>
+                                            <option value="HTML">Özel HTML / Script</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div id="adBannerFields" class="space-y-3">
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Başlık</label>
+                                        <input type="text" id="adTitle" oninput="updateAdPreview()" placeholder="Örn: Vanaliz PRO ile Tasarruf Et" class="admin-input">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Açıklama</label>
+                                        <textarea id="adDescription" rows="2" oninput="updateAdPreview()" placeholder="Kısa, net değer önerisi..." class="admin-textarea"></textarea>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Buton Metni</label>
+                                            <input type="text" id="adButtonText" oninput="updateAdPreview()" placeholder="Hemen İncele" class="admin-input">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Hedef Link</label>
+                                            <input type="text" id="adLink" oninput="updateAdPreview()" placeholder="vanaliz.html veya https://..." class="admin-input">
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Rozet (Badge)</label>
+                                            <input type="text" id="adBadge" oninput="updateAdPreview()" placeholder="ÖNE ÇIKAN" class="admin-input">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">İkon Sınıfı</label>
+                                            <input type="text" id="adIcon" oninput="updateAdPreview()" value="fa-solid fa-star" class="admin-input">
+                                        </div>
+                                    </div>
+                                    <!-- Quick Icon Picker -->
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <button type="button" onclick="pickAdIcon('fa-solid fa-chart-pie')" class="px-2.5 py-1.5 rounded-lg bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] text-xs hover:border-amber-500 cursor-pointer"><i class="fa-solid fa-chart-pie text-[var(--apple-yellow)]"></i></button>
+                                        <button type="button" onclick="pickAdIcon('fa-solid fa-building-columns')" class="px-2.5 py-1.5 rounded-lg bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] text-xs hover:border-amber-500 cursor-pointer"><i class="fa-solid fa-building-columns text-[var(--apple-yellow)]"></i></button>
+                                        <button type="button" onclick="pickAdIcon('fa-solid fa-briefcase')" class="px-2.5 py-1.5 rounded-lg bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] text-xs hover:border-amber-500 cursor-pointer"><i class="fa-solid fa-briefcase text-[var(--apple-yellow)]"></i></button>
+                                        <button type="button" onclick="pickAdIcon('fa-solid fa-piggy-bank')" class="px-2.5 py-1.5 rounded-lg bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] text-xs hover:border-amber-500 cursor-pointer"><i class="fa-solid fa-piggy-bank text-[var(--apple-yellow)]"></i></button>
+                                        <button type="button" onclick="pickAdIcon('fa-solid fa-file-pdf')" class="px-2.5 py-1.5 rounded-lg bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] text-xs hover:border-amber-500 cursor-pointer"><i class="fa-solid fa-file-pdf text-[var(--apple-yellow)]"></i></button>
+                                        <button type="button" onclick="pickAdIcon('fa-solid fa-bolt')" class="px-2.5 py-1.5 rounded-lg bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] text-xs hover:border-amber-500 cursor-pointer"><i class="fa-solid fa-bolt text-[var(--apple-yellow)]"></i></button>
+                                        <button type="button" onclick="pickAdIcon('fa-solid fa-shield-halved')" class="px-2.5 py-1.5 rounded-lg bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] text-xs hover:border-amber-500 cursor-pointer"><i class="fa-solid fa-shield-halved text-[var(--apple-yellow)]"></i></button>
+                                    </div>
+                                </div>
+
+                                <div id="adCodeField" class="hidden">
+                                    <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">AdSense / HTML Kodu</label>
+                                    <textarea id="adCode" rows="4" oninput="updateAdPreview()" placeholder="<ins class='adsbygoogle' ...></ins>" class="admin-textarea font-mono text-xs"></textarea>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3 pt-2 border-t border-[var(--apple-card-border)]">
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Yayın Başlangıcı (Ops.)</label>
+                                        <input type="date" id="adStartDate" class="admin-input !py-1.5 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Yayın Bitişi (Ops.)</label>
+                                        <input type="date" id="adEndDate" class="admin-input !py-1.5 text-xs">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-3 pt-2 border-t border-[var(--apple-card-border)] items-center">
+                                    <div>
+                                        <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Öncelik (1-10)</label>
+                                        <input type="number" min="1" max="10" id="adPriority" value="8" class="admin-input !py-1.5 text-center">
+                                    </div>
+                                    <label class="flex items-center gap-2 text-xs font-bold cursor-pointer pt-4">
+                                        <input type="checkbox" id="adTransparent" onchange="updateAdPreview()" class="accent-amber-500 w-4 h-4">
+                                        Şeffaf Zemin
+                                    </label>
+                                    <label class="flex items-center gap-2 text-xs font-bold cursor-pointer pt-4">
+                                        <input type="checkbox" id="adActive" checked class="accent-amber-500 w-4 h-4">
+                                        Aktif
+                                    </label>
+                                </div>
+
+                                <button type="submit" id="adSubmitBtn" class="btn-primary w-full !py-3">
+                                    <i class="fa-solid fa-plus"></i> Reklamı Kaydet
+                                </button>
+                            </form>
+
+                            <!-- Live Ad Preview -->
+                            <div class="admin-card p-4 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-black uppercase tracking-wider text-[var(--apple-text-muted)]">Canlı Kart Önizleme</span>
+                                    <div class="flex items-center gap-1 bg-[var(--apple-input-bg)] p-1 rounded-lg border border-[var(--apple-card-border)]">
+                                        <button type="button" id="preview-dark-btn" onclick="setAdPreviewTheme('dark')" class="px-2 py-1 rounded text-[10px] font-bold bg-[var(--apple-yellow)] text-black cursor-pointer">Koyu</button>
+                                        <button type="button" id="preview-light-btn" onclick="setAdPreviewTheme('light')" class="px-2 py-1 rounded text-[10px] font-bold text-[var(--apple-text-muted)] cursor-pointer">Açık</button>
+                                    </div>
+                                </div>
+                                <div id="adLivePreviewShell" class="p-4 rounded-2xl bg-black border border-white/10">
+                                    <div id="adLivePreview"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ad Inventory Table -->
+                        <div class="xl:col-span-7 admin-card p-5 flex flex-col">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-sm font-black">Reklam Envanteri</h3>
+                                    <p class="text-[11px] text-[var(--apple-text-muted)]">Satır üzerinden tek tıkla Aktif/Pasif yapabilir, kopyalayabilir veya düzenleyebilirsiniz.</p>
+                                </div>
+                                <button onclick="reloadLiveAds()" class="btn-secondary !py-1.5 !px-3 text-[11px]"><i class="fa-solid fa-rotate text-[var(--apple-yellow)]"></i> ads.js Yenile</button>
+                            </div>
+                            <div class="overflow-x-auto flex-1">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead>
+                                        <tr class="border-b border-[var(--apple-card-border)] text-[10px] font-black uppercase tracking-wider text-[var(--apple-text-muted)]">
+                                            <th class="py-2.5 pr-3">Durum</th>
+                                            <th class="py-2.5 pr-3">Başlık / Zamanlama</th>
+                                            <th class="py-2.5 pr-3">Slot</th>
+                                            <th class="py-2.5 pr-3 text-center">Gör. / Tık. / CTR</th>
+                                            <th class="py-2.5 pr-3 text-center">Öncelik</th>
+                                            <th class="py-2.5 text-right">İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adsTableBody" class="divide-y divide-[var(--apple-card-border)]"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 4: ANALYTICS (GA4) ==================== -->
+                <section id="tab-analytics" class="tab-panel space-y-5">
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                        <!-- GA4 Config Card -->
+                        <div class="xl:col-span-5 admin-card p-5 space-y-4">
+                            <div class="flex items-center justify-between pb-3 border-b border-[var(--apple-card-border)]">
+                                <div>
+                                    <h3 class="text-sm font-black">GA4 Yapılandırma</h3>
+                                    <p class="text-[11px] text-[var(--apple-text-muted)]">analytics.js ile birebir senkronize çalışır</p>
+                                </div>
+                                <label class="toggle-switch" title="GA4 Takibini Aç/Kapat">
+                                    <input type="checkbox" id="ga4Enabled" checked onchange="saveAnalyticsConfig(false)">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Ölçüm Kimliği (Measurement ID)</label>
+                                    <input type="text" id="ga4MeasurementId" value="G-H0WX0KCEM6" class="admin-input font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">GA4 Mülk Kimliği (Property ID)</label>
+                                    <input type="text" id="ga4PropertyId" value="539908008" class="admin-input font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Google OAuth Client ID</label>
+                                    <input type="text" id="ga4ClientId" value="192875788685-4jjcnail09heeq2aoppt614efgnp9f6q.apps.googleusercontent.com" class="admin-input font-mono text-[11px]">
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2 pt-2">
+                                <button onclick="saveAnalyticsConfig(true)" class="btn-primary flex-1"><i class="fa-solid fa-floppy-disk"></i> Ayarları Kaydet</button>
+                                <button onclick="switchTab('export')" class="btn-secondary"><i class="fa-solid fa-code text-[var(--apple-yellow)]"></i> analytics.js Al</button>
+                            </div>
+                        </div>
+
+                        <!-- GA4 Live API Reporting Card -->
+                        <div class="xl:col-span-7 admin-card p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--apple-card-border)]">
+                                <div>
+                                    <h3 class="text-sm font-black flex items-center gap-2">
+                                        <i class="fa-solid fa-chart-column text-[var(--apple-yellow)]"></i>
+                                        Canlı GA4 Data API Raporu
+                                    </h3>
+                                    <p id="ga4-status-text" class="text-[11px] text-[var(--apple-text-muted)]">Canlı metrikleri görmek için Google Analytics okuma izni verin.</p>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    <select id="ga4DateRange" onchange="refreshGA4IfConnected()" class="admin-select !w-auto !py-2 text-xs">
+                                        <option value="7daysAgo">Son 7 Gün</option>
+                                        <option value="30daysAgo" selected>Son 30 Gün</option>
+                                        <option value="90daysAgo">Son 90 Gün</option>
+                                    </select>
+                                    <button id="ga4ConnectBtn" onclick="connectGA4DataApi()" class="btn-primary !py-2 !px-3.5 text-xs">
+                                        <i class="fa-brands fa-google"></i> Yetkilendir
+                                    </button>
+                                    <button id="ga4RefreshBtn" onclick="fetchGA4Reports()" class="hidden btn-secondary !py-2 !px-3 text-xs">
+                                        <i class="fa-solid fa-rotate text-[var(--apple-yellow)]"></i> Yenile
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Monochrome GA4 KPI Strip -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div class="p-3.5 rounded-2xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)]">
+                                    <div class="text-[10px] font-bold uppercase text-[var(--apple-text-muted)]">Aktif Kullanıcı</div>
+                                    <div id="ga4-metric-users" class="text-xl font-black mt-1 text-[var(--apple-yellow)]">—</div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)]">
+                                    <div class="text-[10px] font-bold uppercase text-[var(--apple-text-muted)]">Oturumlar</div>
+                                    <div id="ga4-metric-sessions" class="text-xl font-black mt-1">—</div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)]">
+                                    <div class="text-[10px] font-bold uppercase text-[var(--apple-text-muted)]">Sayfa Gör.</div>
+                                    <div id="ga4-metric-views" class="text-xl font-black mt-1">—</div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)]">
+                                    <div class="text-[10px] font-bold uppercase text-[var(--apple-text-muted)]">Anlık Aktif</div>
+                                    <div id="ga4-metric-realtime" class="text-xl font-black mt-1 text-[var(--apple-yellow)]">—</div>
+                                </div>
+                            </div>
+
+                            <!-- Top Pages & Device Breakdown -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)]">
+                                    <div class="text-[11px] font-black uppercase tracking-wider mb-3">En Çok Ziyaret Edilen Sayfalar</div>
+                                    <div id="ga4-top-pages" class="space-y-2 text-xs text-[var(--apple-text-muted)]">Yetkilendirme sonrası canlı veriler listelenir.</div>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)]">
+                                    <div class="text-[11px] font-black uppercase tracking-wider mb-3">Cihaz Dağılımı</div>
+                                    <div id="ga4-devices" class="space-y-2.5 text-xs text-[var(--apple-text-muted)]">Yetkilendirme sonrası cihaz dağılımı gösterilir.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Tracking Matrix -->
+                    <div class="admin-card p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-black">Özel Olay (Event) Takip Matrisi</h3>
+                                <p class="text-[11px] text-[var(--apple-text-muted)]">Buradaki anahtarlar dışa aktarılan <code class="text-[var(--apple-yellow)]">analytics.js</code> dosyasındaki <code class="text-[var(--apple-yellow)]">trackEvent()</code> filtresini doğrudan yönetir.</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="toggleAllAnalyticsEvents(true)" class="btn-secondary !py-1.5 !px-3 text-[11px]">Tümünü Aç</button>
+                                <button onclick="toggleAllAnalyticsEvents(false)" class="btn-secondary !py-1.5 !px-3 text-[11px]">Tümünü Kapat</button>
+                            </div>
+                        </div>
+                        <div id="ga4-events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3"></div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 5: SİSTEMİ CANLIYA AL (RELEASE CENTER) ==================== -->
+                <section id="tab-export" class="tab-panel space-y-5">
+                    <!-- Pre-Flight Release Readiness -->
+                    <div class="admin-card p-5 border-amber-500/30 space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)] text-[10px] font-black uppercase tracking-widest mb-1.5">
+                                    Yayın Öncesi Kontrol Merkezi
+                                </div>
+                                <h3 class="text-base font-black">Sistemi Canlıya Al — 3 Dosya Tam Senkron</h3>
+                                <p class="text-xs text-[var(--apple-text-muted)]">Tüm faiz/vergi/stopaj oranları, reklam yerleşimleri ve GA4 ayarları canlı yayın için doğrulanıp tek paket halinde üretilir.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="vhesap-github-ready.zip" download="vhesap-github-ready.zip" id="downloadFullSiteZipBtn" class="btn-primary !py-2.5 !px-4 no-underline">
+                                    <i class="fa-solid fa-file-zipper"></i> GitHub Tam Site Paketi (.ZIP) İndir
+                                </a>
+                                <button onclick="downloadAllReleaseFiles()" class="btn-secondary !py-2.5 !px-3.5">
+                                    <i class="fa-solid fa-download text-[var(--apple-yellow)]"></i> 3 Dosyayı İndir
+                                </button>
+                                <button onclick="exportFullBackup()" class="btn-secondary !py-2.5 !px-3.5">
+                                    <i class="fa-solid fa-box-archive text-[var(--apple-yellow)]"></i> Tam Yedek Al
+                                </button>
+                                <input type="file" id="fullBackupImportInput" accept=".json" class="hidden" onchange="importFullBackup(event)">
+                                <button onclick="document.getElementById('fullBackupImportInput').click()" class="btn-secondary !py-2.5 !px-3.5">
+                                    <i class="fa-solid fa-upload"></i> Yedekten Yükle
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="preflight-checks" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+                    </div>
+
+                    <!-- Firestore Hybrid Live Publish (Zero-Deploy + Static Fallback) -->
+                    <div class="admin-card p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--apple-card-border)]">
+                            <div>
+                                <h3 class="text-sm font-black flex items-center gap-2">
+                                    <i class="fa-solid fa-bolt text-[var(--apple-yellow)]"></i>
+                                    Firestore Hibrit Anlık Yayın (Sıfır Deploy)
+                                </h3>
+                                <p class="text-[11px] text-[var(--apple-text-muted)]">Oranları ve reklamları GitHub commit beklemeden anında <code class="text-[var(--apple-yellow)]">vhesap_config/rates</code> & <code class="text-[var(--apple-yellow)]">vhesap_config/ads</code> üzerine yazın. Ziyaretçiler anlık Firestore'dan okur, çevrimdışında statik dosyalara düşer.</p>
+                            </div>
+                            <span id="firestore-sync-badge" class="px-2.5 py-1 rounded-lg bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)] text-[10px] font-black">Hibrit Hazır</span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button onclick="publishToFirestore('all')" id="fsPushAllBtn" class="btn-primary !py-2.5 !px-4">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Oranları & Reklamları Anlık Yayınla
+                            </button>
+                            <button onclick="publishToFirestore('rates')" class="btn-secondary !py-2.5 !px-3.5">
+                                <i class="fa-solid fa-percent text-[var(--apple-yellow)]"></i> Sadece Oranları Yayınla
+                            </button>
+                            <button onclick="publishToFirestore('ads')" class="btn-secondary !py-2.5 !px-3.5">
+                                <i class="fa-solid fa-rectangle-ad text-[var(--apple-yellow)]"></i> Sadece Reklamları Yayınla
+                            </button>
+                            <button onclick="pullFromFirestore()" class="btn-secondary !py-2.5 !px-3.5">
+                                <i class="fa-solid fa-cloud-arrow-down text-[var(--apple-yellow)]"></i> Firestore'dan Çek
+                            </button>
+                        </div>
+
+                        <details class="rounded-xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] p-3 text-xs">
+                            <summary class="cursor-pointer font-bold text-[var(--apple-text)] flex items-center justify-between">
+                                <span><i class="fa-solid fa-shield-halved text-[var(--apple-yellow)] mr-1.5"></i> Firebase Firestore Güvenlik Kuralı (firestore.rules)</span>
+                                <span class="text-[10px] text-[var(--apple-text-muted)]">Tek seferlik ekleyin</span>
+                            </summary>
+                            <pre class="mt-3 p-3 rounded-lg bg-zinc-950 text-zinc-200 font-mono text-[11px] overflow-x-auto border border-white/10">match /vhesap_config/{docId} {
+  allow read: if true;
+  allow write: if request.auth != null &amp;&amp;
+    request.auth.token.email in ['vhesap.com@gmail.com', 'ttanalizci@gmail.com'];
+}</pre>
+                        </details>
+                    </div>
+
+                    <!-- Direct GitHub Publish (Optional 1-Click Deploy) -->
+                    <div class="admin-card p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--apple-card-border)]">
+                            <div>
+                                <h3 class="text-sm font-black flex items-center gap-2">
+                                    <i class="fa-brands fa-github text-[var(--apple-yellow)] text-base"></i>
+                                    GitHub'a Doğrudan Yayınla (Tek Tıkla Canlıya Al)
+                                </h3>
+                                <p class="text-[11px] text-[var(--apple-text-muted)]">İsterseniz dosyaları tek tek yüklemek yerine GitHub Personal Access Token (Fine-grained · Contents: Read & Write) ile doğrudan <code class="text-[var(--apple-yellow)]">ttanalizci-arch/Vhesap</code> reposuna commit atabilirsiniz. Token yalnızca bu tarayıcı sekmesinde tutulur.</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] text-[10px] font-bold text-[var(--apple-text-muted)]">GitHub REST API v3</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Repo Sahibi</label>
+                                <input type="text" id="ghOwner" value="ttanalizci-arch" class="admin-input font-mono text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Repo Adı</label>
+                                <input type="text" id="ghRepo" value="Vhesap" class="admin-input font-mono text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Dal (Branch)</label>
+                                <input type="text" id="ghBranch" value="main" class="admin-input font-mono text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Klasör Ön Eki (Ops.)</label>
+                                <input type="text" id="ghPrefix" value="" placeholder="boş veya public/" class="admin-input font-mono text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">GitHub PAT (Oturumluk)</label>
+                                <input type="password" id="ghToken" autocomplete="off" placeholder="github_pat_..." class="admin-input font-mono text-xs">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+                            <div class="flex flex-wrap items-center gap-4 text-xs font-bold">
+                                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="ghPushRates" checked class="accent-amber-500 w-4 h-4"> rates.json</label>
+                                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="ghPushAds" checked class="accent-amber-500 w-4 h-4"> ads.js</label>
+                                <label class="inline-flex items-center gap-2 cursor-pointer"><input type="checkbox" id="ghPushAnalytics" checked class="accent-amber-500 w-4 h-4"> analytics.js</label>
+                            </div>
+                            <div class="flex flex-1 md:max-w-md items-center gap-2">
+                                <input type="text" id="ghCommitMsg" value="Vhesap Admin: Oran, reklam ve analitik güncellemesi" class="admin-input !py-2 text-xs">
+                                <button id="ghPublishBtn" onclick="publishToGitHub()" class="btn-primary shrink-0 !py-2.5 !px-4">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> GitHub'a Yayınla
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="ghPublishLog" class="hidden p-3.5 rounded-xl bg-zinc-950 border border-white/10 font-mono text-[11px] text-zinc-300 space-y-1"></div>
+                    </div>
+
+                    <!-- 3 Export File Cards -->
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+                        <!-- rates.json -->
+                        <div class="admin-card p-4 flex flex-col gap-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-sm font-black flex items-center gap-2"><i class="fa-solid fa-file-code text-[var(--apple-yellow)]"></i> rates.json</div>
+                                    <div class="text-[10px] text-[var(--apple-text-muted)]">Faiz, BSMV, KKDF & Stopaj</div>
+                                </div>
+                                <div class="flex gap-1.5">
+                                    <button onclick="copyExportCode('exportRatesCode', 'rates.json')" class="btn-secondary !py-1.5 !px-2.5 text-[11px]" title="Kopyala"><i class="fa-regular fa-copy"></i></button>
+                                    <button onclick="downloadFile('rates.json', document.getElementById('exportRatesCode').value, 'application/json')" class="btn-primary !py-1.5 !px-3 text-[11px]"><i class="fa-solid fa-download"></i> İndir</button>
+                                </div>
+                            </div>
+                            <textarea id="exportRatesCode" rows="14" readonly class="code-viewer"></textarea>
+                        </div>
+
+                        <!-- ads.js -->
+                        <div class="admin-card p-4 flex flex-col gap-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-sm font-black flex items-center gap-2"><i class="fa-solid fa-rectangle-ad text-[var(--apple-yellow)]"></i> ads.js</div>
+                                    <div class="text-[10px] text-[var(--apple-text-muted)]">Merkezi Reklam Veritabanı</div>
+                                </div>
+                                <div class="flex gap-1.5">
+                                    <button onclick="copyExportCode('exportAdsCode', 'ads.js')" class="btn-secondary !py-1.5 !px-2.5 text-[11px]" title="Kopyala"><i class="fa-regular fa-copy"></i></button>
+                                    <button onclick="downloadFile('ads.js', document.getElementById('exportAdsCode').value, 'application/javascript')" class="btn-primary !py-1.5 !px-3 text-[11px]"><i class="fa-solid fa-download"></i> İndir</button>
+                                </div>
+                            </div>
+                            <textarea id="exportAdsCode" rows="14" readonly class="code-viewer"></textarea>
+                        </div>
+
+                        <!-- analytics.js -->
+                        <div class="admin-card p-4 flex flex-col gap-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <div class="text-sm font-black flex items-center gap-2"><i class="fa-solid fa-chart-line text-[var(--apple-yellow)]"></i> analytics.js</div>
+                                    <div class="text-[10px] text-[var(--apple-text-muted)]">GA4 & Olay Filtre Motoru</div>
+                                </div>
+                                <div class="flex gap-1.5">
+                                    <button onclick="copyExportCode('exportAnalyticsCode', 'analytics.js')" class="btn-secondary !py-1.5 !px-2.5 text-[11px]" title="Kopyala"><i class="fa-regular fa-copy"></i></button>
+                                    <button onclick="downloadFile('analytics.js', document.getElementById('exportAnalyticsCode').value, 'application/javascript')" class="btn-primary !py-1.5 !px-3 text-[11px]"><i class="fa-solid fa-download"></i> İndir</button>
+                                </div>
+                            </div>
+                            <textarea id="exportAnalyticsCode" rows="14" readonly class="code-viewer"></textarea>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- FIREBASE ADMIN AUTH -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+        const AUTHORIZED_EMAILS = [
+            "vhesap.com@gmail.com",
+            "ttanalizci@gmail.com"
+        ];
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCXCeJn7Nyz1hfYt0RRcW5yPOtDxgDpE_4",
+            authDomain: "vhesap-tr.firebaseapp.com",
+            projectId: "vhesap-tr",
+            storageBucket: "vhesap-tr.firebasestorage.app",
+            messagingSenderId: "705403983274",
+            appId: "1:705403983274:web:497f04d17ef59465eb07d3"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        window.vhesapFirestoreSync = {
+            async pushRates(ratesObj) {
+                await setDoc(doc(db, 'vhesap_config', 'rates'), {
+                    payload: JSON.stringify(ratesObj),
+                    version: ratesObj?.meta?.version || '',
+                    updatedAt: new Date().toISOString()
+                });
+            },
+            async pushAds(adsArr) {
+                await setDoc(doc(db, 'vhesap_config', 'ads'), {
+                    payload: JSON.stringify(adsArr),
+                    count: Array.isArray(adsArr) ? adsArr.length : 0,
+                    updatedAt: new Date().toISOString()
+                });
+            },
+            async pullRates() {
+                const snap = await getDoc(doc(db, 'vhesap_config', 'rates'));
+                if (!snap.exists()) return null;
+                const d = snap.data();
+                return d && d.payload ? JSON.parse(d.payload) : null;
+            },
+            async pullAds() {
+                const snap = await getDoc(doc(db, 'vhesap_config', 'ads'));
+                if (!snap.exists()) return null;
+                const d = snap.data();
+                return d && d.payload ? JSON.parse(d.payload) : null;
+            }
+        };
+
+        const authOverlay = document.getElementById('auth-overlay');
+        const appWrapper = document.getElementById('app-wrapper');
+        const authError = document.getElementById('authError');
+        const loginBtn = document.getElementById('loginBtn');
+        const authLoading = document.getElementById('authLoading');
+
+        onAuthStateChanged(auth, (user) => {
+            if (user && user.email) {
+                if (AUTHORIZED_EMAILS.includes(user.email.toLowerCase())) {
+                    authOverlay.style.display = 'none';
+                    appWrapper.style.visibility = 'visible';
+                    if (user.photoURL) document.getElementById('adminPhoto').src = user.photoURL;
+                    document.getElementById('adminName').innerText = user.displayName || 'Vhesap Yönetici';
+                    document.getElementById('adminEmail').innerText = user.email;
+                    window.initializeAppLogic();
+                } else {
+                    authLoading.classList.add('hidden');
+                    loginBtn.classList.add('hidden');
+                    authError.classList.remove('hidden');
+                }
+            } else {
+                authOverlay.style.display = 'flex';
+                appWrapper.style.visibility = 'hidden';
+                loginBtn.classList.remove('hidden');
+                authError.classList.add('hidden');
+                authLoading.classList.add('hidden');
+            }
+        });
+
+        loginBtn.onclick = async () => {
+            loginBtn.classList.add('hidden');
+            authError.classList.add('hidden');
+            authLoading.classList.remove('hidden');
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (e) {
+                loginBtn.classList.remove('hidden');
+                authLoading.classList.add('hidden');
+            }
+        };
+
+        const doSignOut = async () => {
+            await signOut(auth);
+            window.location.reload();
+        };
+        document.getElementById('logoutBtn').onclick = doSignOut;
+        document.getElementById('retryLogoutBtn').onclick = doSignOut;
+    </script>
+
+    <!-- ENTERPRISE ADMIN LOGIC -->
+    <script>
+        const DEFAULT_RATES = {
+            meta: { version: '2026.11.29', updatedAt: '2026-11-29', savedAt: 1 },
+            bireysel: {
+                ihtiyac: { rate: '4.09', type: 'aylik', kkdf: '15', bsmv: '15' },
+                konut: { rate: '2.89', type: 'aylik', kkdf: '0', bsmv: '0', kkdfIkinci: '0', bsmvIkinci: '15' },
+                arac: { rate: '3.89', type: 'aylik', kkdf: '15', bsmv: '15' },
+                ekhesap: { rate: '4.25', type: 'aylik', kkdf: '15', bsmv: '15' }
+            },
+            ticari: {
+                taksitli: { rate: '48.00', type: 'yillik', kkdf: '0', bsmv: '5' },
+                rotatif: { rate: '45.00', type: 'yillik', kkdf: '0', bsmv: '5', komisyon: '1.20', komisyonBsmv: '5' },
+                spot: { rate: '47.00', type: 'yillik', kkdf: '0', bsmv: '5', komisyon: '1.00', komisyonBsmv: '5' },
+                iskonto: { rate: '49.00', type: 'yillik', kkdf: '0', bsmv: '5', komisyon: '1.00', komisyonBsmv: '5' }
+            },
+            vadeli: {
+                tl: { rate: '41.00', type: 'yillik', stopaj: { ay0_6: '17.5', ay6_12: '15', ay12Uzeri: '10' } },
+                usd: { rate: '2.50', type: 'yillik', stopaj: '25' },
+                eur: { rate: '1.50', type: 'yillik', stopaj: '25' },
+                altin: { rate: '0.50', type: 'yillik', stopaj: '25' }
+            },
+            vanaliz: { beklenenEnflasyon: '50' }
+        };
+
+        const AD_SLOTS = [
+            { id: 'homeBottom', label: 'Ana Sayfa Alt (homeBottom)' },
+            { id: 'bireyselResult', label: 'Bireysel Sonuç (bireyselResult)' },
+            { id: 'ticariResult', label: 'Ticari Sonuç (ticariResult)' },
+            { id: 'vadeliResult', label: 'Vadeli Sonuç (vadeliResult)' },
+            { id: 'converterBottom', label: 'Kur Çevirici Alt (converterBottom)' },
+            { id: 'planMid', label: 'Ödeme Planı İçi (planMid)' },
+            { id: 'blogTop', label: 'Blog Üst (blogTop)' },
+            { id: 'blogMid', label: 'Blog Orta (blogMid)' },
+            { id: 'blogBottom', label: 'Blog Alt (blogBottom)' },
+            { id: 'blogCategoryEnd', label: 'Blog Kategori Sonu (blogCategoryEnd)' },
+            { id: 'vanalizAd', label: 'Vanaliz Paneli (vanalizAd)' }
+        ];
+
+        const ANALYTICS_EVENT_META = [
+            { key: 'page_view', label: 'Sayfa Görüntüleme', desc: 'Tüm sayfa ziyaretleri' },
+            { key: 'calculation_complete', label: 'Hesaplama Tamamlama', desc: 'Kredi & mevduat sonuçları' },
+            { key: 'payment_plan_view', label: 'Ödeme Planı Açma', desc: 'Taksit tablosu inceleme' },
+            { key: 'payment_plan_download_pdf', label: 'PDF Rapor İndirme', desc: 'PDF dışa aktarma' },
+            { key: 'ad_impression', label: 'Reklam Gösterim', desc: 'Slot gösterim takibi' },
+            { key: 'ad_click', label: 'Reklam Tıklama', desc: 'Banner CTA tıklamaları' },
+            { key: 'share_deeplink', label: 'Link Kopyalama', desc: 'Deep Link paylaşımı' },
+            { key: 'share_whatsapp', label: 'WhatsApp Paylaşım', desc: 'WhatsApp ile sonuç paylaşma' },
+            { key: 'bireysel_compare_add', label: 'Kredi Karşılaştırma', desc: 'Bireysel karşılaştırma ekleme' },
+            { key: 'pwa_install_accepted', label: 'PWA Kurulum', desc: 'Ana ekrana ekleme' }
+        ];
+
+        const TAB_TITLES = {
+            dashboard: ['Genel Bakış', 'Merkezi oran, vergi, reklam ve yayın kontrol konsolu'],
+            rates: ['Faiz, BSMV, KKDF & Stopaj Yönetimi', 'Canlı efektif maliyet ve net getiri hesaplı merkezi oran motoru'],
+            ads: ['Reklam Yönetimi', '11 yerleşim slotu, öncelik sıralaması ve canlı tema önizleme'],
+            analytics: ['Analytics (GA4)', 'Ölçüm kimliği, canlı Data API raporları ve olay filtresi'],
+            export: ['Sistemi Canlıya Al', 'Yayın öncesi kontrol, 3 dosya dışa aktarma ve GitHub doğrudan dağıtım']
+        };
+
+        let liveRatesBaseline = structuredClone(DEFAULT_RATES);
+        let ratesState = structuredClone(DEFAULT_RATES);
+        let adsState = [];
+        let analyticsState = {
+            enabled: true,
+            measurementId: 'G-H0WX0KCEM6',
+            propertyId: '539908008',
+            oauthClientId: '192875788685-4jjcnail09heeq2aoppt614efgnp9f6q.apps.googleusercontent.com',
+            events: {}
+        };
+        let ga4AccessToken = null;
+        let dashboardChartInstance = null;
+        let adPreviewTheme = 'dark';
+        let initialized = false;
+
+        function deepClone(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            el.classList.remove('opacity-0', 'translate-y-[14px]');
+            el.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-[14px]');
+                el.classList.remove('opacity-100', 'translate-y-0');
+            }, 3200);
+        }
+
+        function toggleMobileSidebar(open) {
+            const sb = document.getElementById('admin-sidebar');
+            const bd = document.getElementById('sidebar-backdrop');
+            if (open) {
+                sb.classList.remove('-translate-x-full');
+                bd.classList.remove('hidden');
+            } else {
+                sb.classList.add('-translate-x-full');
+                bd.classList.add('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle('dark');
+            const mode = isDark ? 'dark' : 'light';
+            localStorage.setItem('vhesap_theme', mode);
+            localStorage.setItem('vhesap_global_theme', mode);
+            updateThemeIcon();
+            renderDashboardChart();
+        }
+
+        function updateThemeIcon() {
+            const isDark = document.body.classList.contains('dark');
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) btn.innerHTML = isDark ? '<i class="fa-solid fa-sun text-sm"></i>' : '<i class="fa-solid fa-moon text-sm"></i>';
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach((b) => b.classList.remove('active'));
+            const panel = document.getElementById('tab-' + tabId);
+            const btn = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+            if (panel) panel.classList.add('active');
+            if (btn) btn.classList.add('active');
+            if (TAB_TITLES[tabId]) {
+                document.getElementById('page-title').innerText = TAB_TITLES[tabId][0];
+                document.getElementById('page-subtitle').innerText = TAB_TITLES[tabId][1];
+            }
+            toggleMobileSidebar(false);
+            if (tabId === 'dashboard') renderDashboard();
+            if (tabId === 'export') refreshReleaseCenter();
+        }
+
+        // ==================== EFFECTIVE RATE & DIFF ENGINE ====================
+        function numVal(v) {
+            const n = parseFloat(String(v ?? '').replace(',', '.'));
+            return Number.isFinite(n) ? n : 0;
+        }
+
+        function calcEffectiveLoanRate(rate, kkdf, bsmv) {
+            return numVal(rate) * (1 + (numVal(kkdf) + numVal(bsmv)) / 100);
+        }
+
+        function calcNetDepositYield(grossRate, stopajPct) {
+            return numVal(grossRate) * (1 - numVal(stopajPct) / 100);
+        }
+
+        function computeRatesDiff(baseObj, draftObj) {
+            const diffs = [];
+            const walk = (b, d, path) => {
+                if (typeof d !== 'object' || d === null) {
+                    if (String(b ?? '') !== String(d ?? '')) {
+                        diffs.push({ path: path.join(' > '), oldVal: String(b ?? '-'), newVal: String(d ?? '-') });
+                    }
+                    return;
+                }
+                const keys = Object.keys(d).filter((k) => k !== 'meta');
+                keys.forEach((k) => walk(b ? b[k] : undefined, d[k], path.concat(k)));
+            };
+            walk(baseObj, draftObj, []);
+            return diffs;
+        }
+
+        function validateRatesState(cfg) {
+            const errors = [];
+            const checkNum = (val, label, min, max) => {
+                const n = parseFloat(String(val ?? '').replace(',', '.'));
+                if (!Number.isFinite(n)) errors.push(`${label}: Geçersiz sayı.`);
+                else if (n < min || n > max) errors.push(`${label}: ${min}% - ${max}% aralığında olmalı (girilen: ${n}%).`);
+            };
+            Object.entries(cfg.bireysel).forEach(([k, v]) => {
+                checkNum(v.rate, `Bireysel ${k} faiz`, 0, 25);
+                checkNum(v.kkdf, `Bireysel ${k} KKDF`, 0, 50);
+                checkNum(v.bsmv, `Bireysel ${k} BSMV`, 0, 50);
+                if (k === 'konut') {
+                    checkNum(v.kkdfIkinci, 'Konut 2. Ev KKDF', 0, 50);
+                    checkNum(v.bsmvIkinci, 'Konut 2. Ev BSMV', 0, 50);
+                }
+            });
+            Object.entries(cfg.ticari).forEach(([k, v]) => {
+                checkNum(v.rate, `Ticari ${k} faiz`, 0, 250);
+                checkNum(v.bsmv, `Ticari ${k} BSMV`, 0, 50);
+                if (v.komisyon !== undefined) checkNum(v.komisyon, `Ticari ${k} komisyon`, 0, 30);
+                if (v.komisyonBsmv !== undefined) checkNum(v.komisyonBsmv, `Ticari ${k} kom. BSMV`, 0, 50);
+            });
+            checkNum(cfg.vadeli.tl.rate, 'Vadeli TL faiz', 0, 200);
+            checkNum(cfg.vadeli.tl.stopaj.ay0_6, 'TL 0-6 Ay Stopaj', 0, 50);
+            checkNum(cfg.vadeli.tl.stopaj.ay6_12, 'TL 6-12 Ay Stopaj', 0, 50);
+            checkNum(cfg.vadeli.tl.stopaj.ay12Uzeri, 'TL 12+ Ay Stopaj', 0, 50);
+            ['usd', 'eur', 'altin'].forEach((c) => {
+                checkNum(cfg.vadeli[c].rate, `Vadeli ${c.toUpperCase()} faiz`, 0, 100);
+                checkNum(cfg.vadeli[c].stopaj, `Vadeli ${c.toUpperCase()} stopaj`, 0, 50);
+            });
+            checkNum(cfg.vanaliz.beklenenEnflasyon, 'Vanaliz Enflasyon', 0, 300);
+            return errors;
+        }
+
+        // ==================== RATES UI BUILD & SYNC ====================
+        const BIREYSEL_META = [
+            { key: 'ihtiyac', title: 'İhtiyaç Kredisi', icon: 'fa-wallet', subtitle: 'Standart tüketici kredisi' },
+            { key: 'konut', title: 'Konut Kredisi', icon: 'fa-house', subtitle: '1. ve 2. konut vergi ayrımı destekli' },
+            { key: 'arac', title: 'Taşıt Kredisi', icon: 'fa-car', subtitle: 'Bireysel araç finansmanı' },
+            { key: 'ekhesap', title: 'Ek Hesap (KMH)', icon: 'fa-credit-card', subtitle: 'Kredili mevduat hesabı' }
+        ];
+
+        const TICARI_META = [
+            { key: 'taksitli', title: 'Ticari Taksitli Kredi', icon: 'fa-calendar-check', hasKom: false },
+            { key: 'rotatif', title: 'Rotatif (BCH) Kredi', icon: 'fa-arrows-spin', hasKom: true },
+            { key: 'spot', title: 'Ticari Spot Kredi', icon: 'fa-bolt', hasKom: true },
+            { key: 'iskonto', title: 'Çek / Senet İskonto', icon: 'fa-file-invoice-dollar', hasKom: true }
+        ];
+
+        const VADELI_META = [
+            { key: 'tl', title: 'TL Vadeli Mevduat', icon: 'fa-turkish-lira-sign', tiered: true },
+            { key: 'usd', title: 'USD Vadeli Mevduat', icon: 'fa-dollar-sign', tiered: false },
+            { key: 'eur', title: 'EUR Vadeli Mevduat', icon: 'fa-euro-sign', tiered: false },
+            { key: 'altin', title: 'Altın Vadeli Mevduat', icon: 'fa-coins', tiered: false }
+        ];
+
+        function buildRateCards() {
+            document.getElementById('rates-bireysel-grid').innerHTML = BIREYSEL_META.map((item) => `
+                <div class="admin-card p-5 space-y-3.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-[var(--apple-yellow)] flex items-center justify-center"><i class="fa-solid ${item.icon}"></i></div>
+                            <div>
+                                <div class="text-sm font-black">${item.title}</div>
+                                <div class="text-[11px] text-[var(--apple-text-muted)]">${item.subtitle}</div>
+                            </div>
+                        </div>
+                        <div id="eff-bir-${item.key}" class="text-right text-[10px] font-black px-2.5 py-1 rounded-lg bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)]"></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Aylık Faiz (%)</label>
+                            <input type="number" step="0.01" id="rate-bir-${item.key}-rate" oninput="onRateInputChange()" class="admin-input">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">KKDF (%)</label>
+                            <input type="number" step="0.1" id="rate-bir-${item.key}-kkdf" oninput="onRateInputChange()" class="admin-input">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">BSMV (%)</label>
+                            <input type="number" step="0.1" id="rate-bir-${item.key}-bsmv" oninput="onRateInputChange()" class="admin-input">
+                        </div>
+                    </div>
+                    ${item.key === 'konut' ? `
+                        <div class="pt-3 border-t border-[var(--apple-card-border)] grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">2. Konut KKDF (%)</label>
+                                <input type="number" step="0.1" id="rate-bir-konut-kkdf2" oninput="onRateInputChange()" class="admin-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">2. Konut BSMV (%)</label>
+                                <input type="number" step="0.1" id="rate-bir-konut-bsmv2" oninput="onRateInputChange()" class="admin-input">
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            document.getElementById('rates-ticari-grid').innerHTML = TICARI_META.map((item) => `
+                <div class="admin-card p-5 space-y-3.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-[var(--apple-yellow)] flex items-center justify-center"><i class="fa-solid ${item.icon}"></i></div>
+                            <div>
+                                <div class="text-sm font-black">${item.title}</div>
+                                <div class="text-[11px] text-[var(--apple-text-muted)]">Yıllık nominal faiz & vergi</div>
+                            </div>
+                        </div>
+                        <div id="eff-tic-${item.key}" class="text-right text-[10px] font-black px-2.5 py-1 rounded-lg bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)]"></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Yıllık Faiz (%)</label>
+                            <input type="number" step="0.01" id="rate-tic-${item.key}-rate" oninput="onRateInputChange()" class="admin-input">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">KKDF (%)</label>
+                            <input type="number" step="0.1" id="rate-tic-${item.key}-kkdf" oninput="onRateInputChange()" class="admin-input">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Faiz BSMV (%)</label>
+                            <input type="number" step="0.1" id="rate-tic-${item.key}-bsmv" oninput="onRateInputChange()" class="admin-input">
+                        </div>
+                    </div>
+                    ${item.hasKom ? `
+                        <div class="pt-3 border-t border-[var(--apple-card-border)] grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Komisyon (%)</label>
+                                <input type="number" step="0.05" id="rate-tic-${item.key}-kom" oninput="onRateInputChange()" class="admin-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Komisyon BSMV (%)</label>
+                                <input type="number" step="0.1" id="rate-tic-${item.key}-komBsmv" oninput="onRateInputChange()" class="admin-input">
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            document.getElementById('rates-vadeli-grid').innerHTML = VADELI_META.map((item) => `
+                <div class="admin-card p-5 space-y-3.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-[var(--apple-yellow)] flex items-center justify-center"><i class="fa-solid ${item.icon}"></i></div>
+                            <div>
+                                <div class="text-sm font-black">${item.title}</div>
+                                <div class="text-[11px] text-[var(--apple-text-muted)]">Brüt yıllık getiri & stopaj kesintisi</div>
+                            </div>
+                        </div>
+                        <div id="eff-vad-${item.key}" class="text-right text-[10px] font-black px-2.5 py-1 rounded-lg bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)]"></div>
+                    </div>
+                    ${item.tiered ? `
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Brüt Yıllık (%)</label>
+                                <input type="number" step="0.05" id="rate-vad-tl-rate" oninput="onRateInputChange()" class="admin-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">0-6 Ay Stp (%)</label>
+                                <input type="number" step="0.5" id="rate-vad-tl-s06" oninput="onRateInputChange()" class="admin-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">6-12 Ay Stp (%)</label>
+                                <input type="number" step="0.5" id="rate-vad-tl-s612" oninput="onRateInputChange()" class="admin-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">12+ Ay Stp (%)</label>
+                                <input type="number" step="0.5" id="rate-vad-tl-s12" oninput="onRateInputChange()" class="admin-input">
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Brüt Yıllık (%)</label>
+                                <input type="number" step="0.05" id="rate-vad-${item.key}-rate" oninput="onRateInputChange()" class="admin-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-[var(--apple-text-muted)] mb-1">Stopaj (%)</label>
+                                <input type="number" step="0.5" id="rate-vad-${item.key}-stopaj" oninput="onRateInputChange()" class="admin-input">
+                            </div>
+                        </div>
+                    `}
+                </div>
+            `).join('');
+        }
+
+        function populateRatesForm(cfg) {
+            BIREYSEL_META.forEach(({ key }) => {
+                document.getElementById(`rate-bir-${key}-rate`).value = cfg.bireysel[key].rate;
+                document.getElementById(`rate-bir-${key}-kkdf`).value = cfg.bireysel[key].kkdf;
+                document.getElementById(`rate-bir-${key}-bsmv`).value = cfg.bireysel[key].bsmv;
+                if (key === 'konut') {
+                    document.getElementById('rate-bir-konut-kkdf2').value = cfg.bireysel.konut.kkdfIkinci ?? '0';
+                    document.getElementById('rate-bir-konut-bsmv2').value = cfg.bireysel.konut.bsmvIkinci ?? '15';
+                }
+            });
+            TICARI_META.forEach(({ key, hasKom }) => {
+                document.getElementById(`rate-tic-${key}-rate`).value = cfg.ticari[key].rate;
+                document.getElementById(`rate-tic-${key}-kkdf`).value = cfg.ticari[key].kkdf;
+                document.getElementById(`rate-tic-${key}-bsmv`).value = cfg.ticari[key].bsmv;
+                if (hasKom) {
+                    document.getElementById(`rate-tic-${key}-kom`).value = cfg.ticari[key].komisyon ?? '1.00';
+                    document.getElementById(`rate-tic-${key}-komBsmv`).value = cfg.ticari[key].komisyonBsmv ?? '5';
+                }
+            });
+            document.getElementById('rate-vad-tl-rate').value = cfg.vadeli.tl.rate;
+            document.getElementById('rate-vad-tl-s06').value = cfg.vadeli.tl.stopaj.ay0_6;
+            document.getElementById('rate-vad-tl-s612').value = cfg.vadeli.tl.stopaj.ay6_12;
+            document.getElementById('rate-vad-tl-s12').value = cfg.vadeli.tl.stopaj.ay12Uzeri;
+            ['usd', 'eur', 'altin'].forEach((c) => {
+                document.getElementById(`rate-vad-${c}-rate`).value = cfg.vadeli[c].rate;
+                document.getElementById(`rate-vad-${c}-stopaj`).value = cfg.vadeli[c].stopaj;
+            });
+            document.getElementById('rate-vanaliz-enflasyon').value = cfg.vanaliz.beklenenEnflasyon;
+            onRateInputChange();
+        }
+
+        function readRatesFromForm() {
+            const today = new Date().toISOString().slice(0, 10);
+            const next = deepClone(ratesState);
+            next.meta = {
+                version: today.replace(/-/g, '.'),
+                updatedAt: today,
+                savedAt: Date.now()
+            };
+            BIREYSEL_META.forEach(({ key }) => {
+                next.bireysel[key].rate = document.getElementById(`rate-bir-${key}-rate`).value;
+                next.bireysel[key].kkdf = document.getElementById(`rate-bir-${key}-kkdf`).value;
+                next.bireysel[key].bsmv = document.getElementById(`rate-bir-${key}-bsmv`).value;
+                if (key === 'konut') {
+                    next.bireysel.konut.kkdfIkinci = document.getElementById('rate-bir-konut-kkdf2').value;
+                    next.bireysel.konut.bsmvIkinci = document.getElementById('rate-bir-konut-bsmv2').value;
+                }
+            });
+            TICARI_META.forEach(({ key, hasKom }) => {
+                next.ticari[key].rate = document.getElementById(`rate-tic-${key}-rate`).value;
+                next.ticari[key].kkdf = document.getElementById(`rate-tic-${key}-kkdf`).value;
+                next.ticari[key].bsmv = document.getElementById(`rate-tic-${key}-bsmv`).value;
+                if (hasKom) {
+                    next.ticari[key].komisyon = document.getElementById(`rate-tic-${key}-kom`).value;
+                    next.ticari[key].komisyonBsmv = document.getElementById(`rate-tic-${key}-komBsmv`).value;
+                }
+            });
+            next.vadeli.tl.rate = document.getElementById('rate-vad-tl-rate').value;
+            next.vadeli.tl.stopaj.ay0_6 = document.getElementById('rate-vad-tl-s06').value;
+            next.vadeli.tl.stopaj.ay6_12 = document.getElementById('rate-vad-tl-s612').value;
+            next.vadeli.tl.stopaj.ay12Uzeri = document.getElementById('rate-vad-tl-s12').value;
+            ['usd', 'eur', 'altin'].forEach((c) => {
+                next.vadeli[c].rate = document.getElementById(`rate-vad-${c}-rate`).value;
+                next.vadeli[c].stopaj = document.getElementById(`rate-vad-${c}-stopaj`).value;
+            });
+            next.vanaliz.beklenenEnflasyon = document.getElementById('rate-vanaliz-enflasyon').value;
+            return next;
+        }
+
+        function onRateInputChange() {
+            const draft = readRatesFromForm();
+            // Update effective badges
+            BIREYSEL_META.forEach(({ key }) => {
+                const item = draft.bireysel[key];
+                const effM = calcEffectiveLoanRate(item.rate, item.kkdf, item.bsmv);
+                let text = `Efektif: %${effM.toFixed(2)}/ay`;
+                if (key === 'konut') {
+                    const eff2 = calcEffectiveLoanRate(item.rate, item.kkdfIkinci, item.bsmvIkinci);
+                    text += ` · 2.Ev: %${eff2.toFixed(2)}`;
+                }
+                document.getElementById(`eff-bir-${key}`).innerText = text;
+            });
+            TICARI_META.forEach(({ key, hasKom }) => {
+                const item = draft.ticari[key];
+                const effY = calcEffectiveLoanRate(item.rate, item.kkdf, item.bsmv);
+                let text = `Efektif: %${effY.toFixed(2)}/yıl`;
+                if (hasKom) {
+                    const effK = calcEffectiveLoanRate(item.komisyon, 0, item.komisyonBsmv);
+                    text += ` · Kom: %${effK.toFixed(2)}`;
+                }
+                document.getElementById(`eff-tic-${key}`).innerText = text;
+            });
+            const tlNet06 = calcNetDepositYield(draft.vadeli.tl.rate, draft.vadeli.tl.stopaj.ay0_6);
+            const tlNet12 = calcNetDepositYield(draft.vadeli.tl.rate, draft.vadeli.tl.stopaj.ay12Uzeri);
+            document.getElementById('eff-vad-tl').innerText = `Net: %${tlNet06.toFixed(2)} – %${tlNet12.toFixed(2)}`;
+            ['usd', 'eur', 'altin'].forEach((c) => {
+                const net = calcNetDepositYield(draft.vadeli[c].rate, draft.vadeli[c].stopaj);
+                document.getElementById(`eff-vad-${c}`).innerText = `Net Yıllık: %${net.toFixed(2)}`;
+            });
+            document.getElementById('eff-vanaliz-enflasyon').innerText = `%${numVal(draft.vanaliz.beklenenEnflasyon).toFixed(2)}`;
+
+            // Compute diff vs live baseline & validation
+            const diffs = computeRatesDiff(liveRatesBaseline, draft);
+            const warnings = validateRatesState(draft);
+            const panel = document.getElementById('rates-diff-panel');
+            const warnBox = document.getElementById('rates-validation-warnings');
+            const listBox = document.getElementById('rates-diff-list');
+
+            if (diffs.length > 0 || warnings.length > 0) {
+                panel.classList.remove('hidden');
+                document.getElementById('rates-diff-title').innerText = `${diffs.length} Oran / Vergi Değişikliği Tespit Edildi`;
+                listBox.innerHTML = diffs.map((d) => `
+                    <div class="px-2.5 py-1.5 rounded-lg bg-[var(--apple-card)] border border-[var(--apple-card-border)] flex items-center justify-between gap-2">
+                        <span class="font-semibold truncate text-[var(--apple-text-muted)]">${escapeHtml(d.path)}</span>
+                        <span class="font-mono font-black shrink-0"><span class="line-through opacity-50 mr-1">${escapeHtml(d.oldVal)}</span><span class="text-[var(--apple-yellow)]">${escapeHtml(d.newVal)}</span></span>
+                    </div>
+                `).join('');
+                if (warnings.length > 0) {
+                    warnBox.classList.remove('hidden');
+                    warnBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-[var(--apple-yellow)] mr-1"></i> ${warnings.map(escapeHtml).join(' · ')}`;
+                } else {
+                    warnBox.classList.add('hidden');
+                }
+            } else {
+                panel.classList.add('hidden');
+            }
+            updateSyncIndicators(diffs.length);
+        }
+
+        function updateSyncIndicators(diffCount) {
+            const navBadge = document.getElementById('nav-rates-badge');
+            const deployDot = document.getElementById('nav-deploy-dot');
+            const headerText = document.getElementById('header-sync-text');
+            if (diffCount > 0) {
+                navBadge.innerText = diffCount;
+                navBadge.classList.remove('hidden');
+                deployDot.classList.remove('hidden');
+                headerText.innerText = `${diffCount} Değişiklik Yayına Hazır`;
+            } else {
+                navBadge.classList.add('hidden');
+                deployDot.classList.add('hidden');
+                headerText.innerText = 'Canlı ile Senkron';
+            }
+        }
+
+        function setRateCategory(cat) {
+            document.querySelectorAll('[data-rate-cat]').forEach((b) => b.classList.toggle('active', b.dataset.rateCat === cat));
+            document.querySelectorAll('.rate-cat-block').forEach((blk) => {
+                blk.style.display = (cat === 'all' || blk.dataset.cat === cat) ? 'block' : 'none';
+            });
+        }
+
+        function applyBulkBireyselTaxes() {
+            const kkdf = document.getElementById('bulk-bir-kkdf').value;
+            const bsmv = document.getElementById('bulk-bir-bsmv').value;
+            ['ihtiyac', 'arac', 'ekhesap'].forEach((k) => {
+                document.getElementById(`rate-bir-${k}-kkdf`).value = kkdf;
+                document.getElementById(`rate-bir-${k}-bsmv`).value = bsmv;
+            });
+            document.getElementById('rate-bir-konut-bsmv2').value = bsmv;
+            onRateInputChange();
+            showToast('Bireysel KKDF & BSMV oranları toplu uygulandı.');
+        }
+
+        function applyBulkTicariTaxes() {
+            const bsmv = document.getElementById('bulk-tic-bsmv').value;
+            const komBsmv = document.getElementById('bulk-tic-kom-bsmv').value;
+            TICARI_META.forEach(({ key, hasKom }) => {
+                document.getElementById(`rate-tic-${key}-bsmv`).value = bsmv;
+                if (hasKom) document.getElementById(`rate-tic-${key}-komBsmv`).value = komBsmv;
+            });
+            onRateInputChange();
+            showToast('Ticari Faiz & Komisyon BSMV oranları toplu uygulandı.');
+        }
+
+        function applyBulkStopaj() {
+            document.getElementById('rate-vad-tl-s06').value = document.getElementById('bulk-stopaj-0-6').value;
+            document.getElementById('rate-vad-tl-s612').value = document.getElementById('bulk-stopaj-6-12').value;
+            document.getElementById('rate-vad-tl-s12').value = document.getElementById('bulk-stopaj-12').value;
+            const fxStopaj = document.getElementById('bulk-stopaj-fx').value;
+            ['usd', 'eur', 'altin'].forEach((c) => {
+                document.getElementById(`rate-vad-${c}-stopaj`).value = fxStopaj;
+            });
+            onRateInputChange();
+            showToast('Tüm vadeli mevduat stopaj oranları güncellendi.');
+        }
+
+        const RATES_HISTORY_KEY = 'vhesap_rates_history';
+
+        function getRatesHistory() {
+            try {
+                const arr = JSON.parse(localStorage.getItem(RATES_HISTORY_KEY) || '[]');
+                return Array.isArray(arr) ? arr : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function pushRatesHistorySnapshot(cfg, note) {
+            const history = getRatesHistory();
+            const entry = {
+                id: 'ver_' + Date.now(),
+                version: cfg?.meta?.version || new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
+                savedAt: Date.now(),
+                note: (note || '').trim() || 'Manuel oran güncellemesi',
+                snapshot: deepClone(cfg)
+            };
+            const next = [entry, ...history].slice(0, 25);
+            localStorage.setItem(RATES_HISTORY_KEY, JSON.stringify(next));
+            renderRatesHistory();
+        }
+
+        function renderRatesHistory() {
+            const listEl = document.getElementById('rates-history-list');
+            const badgeEl = document.getElementById('rates-history-count');
+            if (!listEl) return;
+            const history = getRatesHistory();
+            if (badgeEl) badgeEl.innerText = `${history.length} Sürüm`;
+            if (history.length === 0) {
+                listEl.innerHTML = `<div class="text-xs text-[var(--apple-text-muted)] py-4 text-center">Henüz kayıtlı sürüm geçmişi yok. Oranları kaydettiğinizde burada otomatik anlık görüntüler oluşur.</div>`;
+                return;
+            }
+            listEl.innerHTML = history.map((h) => {
+                const dt = new Date(h.savedAt).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                const ih = h.snapshot?.bireysel?.ihtiyac?.rate || '-';
+                const tl = h.snapshot?.vadeli?.tl?.rate || '-';
+                return `
+                    <div class="p-3 rounded-xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <div class="font-black text-[var(--apple-text)] flex items-center gap-2">
+                                <span class="px-1.5 py-0.5 rounded bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)] text-[10px] font-mono">v${escapeHtml(h.version)}</span>
+                                <span class="truncate">${escapeHtml(h.note)}</span>
+                            </div>
+                            <div class="text-[10px] text-[var(--apple-text-muted)] mt-0.5">${dt} · İhtiyaç %${escapeHtml(ih)} · TL Mevduat %${escapeHtml(tl)}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="rollbackRatesVersion('${escapeHtml(h.id)}')" class="btn-secondary !py-1.5 !px-2.5 text-[11px]"><i class="fa-solid fa-rotate-left text-[var(--apple-yellow)]"></i> Geri Yükle</button>
+                            <button type="button" onclick="deleteRatesHistoryItem('${escapeHtml(h.id)}')" title="Sil" class="w-8 h-8 rounded-lg bg-[var(--apple-card)] border border-[var(--apple-card-border)] text-[var(--apple-text-muted)] hover:text-[var(--apple-yellow)] cursor-pointer"><i class="fa-solid fa-trash-can text-[11px]"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function rollbackRatesVersion(id) {
+            const history = getRatesHistory();
+            const found = history.find((h) => h.id === id);
+            if (!found || !found.snapshot) return;
+            ratesState = deepClone(found.snapshot);
+            ratesState.meta = {
+                version: new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
+                updatedAt: new Date().toISOString().slice(0, 10),
+                savedAt: Date.now()
+            };
+            localStorage.setItem('vhesap_rates_config', JSON.stringify(ratesState));
+            localStorage.setItem('vhesap_rates_draft_v1', JSON.stringify(ratesState));
+            populateRatesForm(ratesState);
+            renderDashboard();
+            refreshReleaseCenter();
+            showToast(`v${found.version} sürümüne geri dönüldü.`);
+        }
+
+        function deleteRatesHistoryItem(id) {
+            const next = getRatesHistory().filter((h) => h.id !== id);
+            localStorage.setItem(RATES_HISTORY_KEY, JSON.stringify(next));
+            renderRatesHistory();
+            showToast('Sürüm kaydı silindi.');
+        }
+
+        function saveRates(goToExport) {
+            const draft = readRatesFromForm();
+            const errs = validateRatesState(draft);
+            if (errs.length > 0) {
+                showToast('Kaydetmeden önce hatalı oran alanlarını düzeltin.');
+                return;
+            }
+            const noteEl = document.getElementById('rateVersionNote');
+            const note = noteEl ? noteEl.value : '';
+            ratesState = draft;
+            localStorage.setItem('vhesap_rates_config', JSON.stringify(ratesState));
+            localStorage.setItem('vhesap_rates_draft_v1', JSON.stringify(ratesState));
+            pushRatesHistorySnapshot(ratesState, note);
+            if (noteEl) noteEl.value = '';
+            showToast('Oranlar kaydedildi ve sürüm geçmişine eklendi!');
+            renderDashboard();
+            refreshReleaseCenter();
+            if (goToExport) switchTab('export');
+        }
+
+        async function reloadLiveRates() {
+            try {
+                const res = await fetch('rates.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const live = await res.json();
+                liveRatesBaseline = deepClone(live);
+                ratesState = deepClone(live);
+                localStorage.setItem('vhesap_rates_config', JSON.stringify(ratesState));
+                populateRatesForm(ratesState);
+                renderDashboard();
+                showToast('Canlı rates.json başarıyla yüklendi.');
+            } catch (e) {
+                showToast('Canlı rates.json yüklenemedi, yerel yapı korunuyor.');
+            }
+        }
+
+        function resetRatesToDefault() {
+            ratesState = deepClone(DEFAULT_RATES);
+            populateRatesForm(ratesState);
+            showToast('Varsayılan oranlar yüklendi (Kaydet butonuna basın).');
+        }
+
+        function importRatesJson(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    if (!parsed.bireysel || !parsed.ticari || !parsed.vadeli) throw new Error('Eksik şema');
+                    ratesState = parsed;
+                    populateRatesForm(ratesState);
+                    showToast('rates.json dosyası içe aktarıldı.');
+                } catch (e) {
+                    showToast('Geçersiz rates.json dosyası.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ==================== ADS MANAGEMENT ====================
+        function initAdSlotsSelects() {
+            const formSel = document.getElementById('adPlacement');
+            const filterSel = document.getElementById('ad-filter-slot');
+            formSel.innerHTML = AD_SLOTS.map((s) => `<option value="${s.id}">${s.label}</option>`).join('');
+            filterSel.innerHTML = '<option value="all">Tüm Slotlar</option>' + AD_SLOTS.map((s) => `<option value="${s.id}">${s.id}</option>`).join('');
+        }
+
+        function toggleAdTypeFields() {
+            const type = document.getElementById('adType').value;
+            document.getElementById('adBannerFields').classList.toggle('hidden', type !== 'Banner');
+            document.getElementById('adCodeField').classList.toggle('hidden', type === 'Banner');
+        }
+
+        function pickAdIcon(iconClass) {
+            document.getElementById('adIcon').value = iconClass;
+            updateAdPreview();
+        }
+
+        function setAdPreviewTheme(mode) {
+            adPreviewTheme = mode;
+            const shell = document.getElementById('adLivePreviewShell');
+            const darkBtn = document.getElementById('preview-dark-btn');
+            const lightBtn = document.getElementById('preview-light-btn');
+            if (mode === 'dark') {
+                shell.className = 'p-4 rounded-2xl bg-black border border-white/10 text-white';
+                darkBtn.className = 'px-2 py-1 rounded text-[10px] font-bold bg-[var(--apple-yellow)] text-black cursor-pointer';
+                lightBtn.className = 'px-2 py-1 rounded text-[10px] font-bold text-[var(--apple-text-muted)] cursor-pointer';
+            } else {
+                shell.className = 'p-4 rounded-2xl bg-zinc-100 border border-black/10 text-zinc-900';
+                lightBtn.className = 'px-2 py-1 rounded text-[10px] font-bold bg-[var(--apple-yellow)] text-black cursor-pointer';
+                darkBtn.className = 'px-2 py-1 rounded text-[10px] font-bold text-[var(--apple-text-muted)] cursor-pointer';
+            }
+            updateAdPreview();
+        }
+
+        function updateAdPreview() {
+            const type = document.getElementById('adType').value;
+            const box = document.getElementById('adLivePreview');
+            if (type !== 'Banner') {
+                box.innerHTML = `<div class="p-4 rounded-xl border border-dashed border-amber-500/40 text-center text-xs font-mono opacity-80">${escapeHtml(type)} Kod Bloğu Önizleme Alanı</div>`;
+                return;
+            }
+            const title = document.getElementById('adTitle').value || 'Reklam Başlığı';
+            const desc = document.getElementById('adDescription').value || 'Reklam açıklaması burada görünür.';
+            const btn = document.getElementById('adButtonText').value || 'İncele';
+            const badge = document.getElementById('adBadge').value || 'ÖNE ÇIKAN';
+            const icon = document.getElementById('adIcon').value || 'fa-solid fa-star';
+            const transparent = document.getElementById('adTransparent').checked;
+            const cardBg = transparent ? 'bg-transparent border-amber-500/25' : (adPreviewTheme === 'dark' ? 'bg-zinc-900 border-white/10' : 'bg-white border-black/10');
+            const mutedText = adPreviewTheme === 'dark' ? 'text-zinc-400' : 'text-zinc-600';
+
+            box.innerHTML = `
+                <div class="p-3.5 rounded-2xl border ${cardBg} flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+                        <i class="${escapeHtml(icon)}"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-1.5 mb-0.5">
+                            <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-500 text-[9px] font-black uppercase">${escapeHtml(badge)}</span>
+                            <span class="text-xs font-black truncate">${escapeHtml(title)}</span>
+                        </div>
+                        <p class="text-[11px] ${mutedText} line-clamp-2">${escapeHtml(desc)}</p>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-xl bg-amber-500 text-black text-[10px] font-black shrink-0">${escapeHtml(btn)}</span>
+                </div>
+            `;
+        }
+
+        function handleAdSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('adId').value || ('ad_' + Date.now());
+            const type = document.getElementById('adType').value;
+            const startDate = (document.getElementById('adStartDate')?.value || '').trim();
+            const endDate = (document.getElementById('adEndDate')?.value || '').trim();
+            if (startDate && endDate && endDate < startDate) {
+                showToast('Bitiş tarihi başlangıç tarihinden önce olamaz.');
+                return;
+            }
+            const adObj = {
+                id,
+                placement: document.getElementById('adPlacement').value,
+                type,
+                title: document.getElementById('adTitle').value.trim() || `${type} Reklamı`,
+                description: document.getElementById('adDescription').value.trim(),
+                buttonText: document.getElementById('adButtonText').value.trim() || 'İncele',
+                link: document.getElementById('adLink').value.trim() || '#',
+                icon: document.getElementById('adIcon').value.trim() || 'fa-solid fa-star',
+                badge: document.getElementById('adBadge').value.trim() || 'TANITIM',
+                code: type !== 'Banner' ? document.getElementById('adCode').value : undefined,
+                transparentBg: document.getElementById('adTransparent').checked,
+                active: document.getElementById('adActive').checked,
+                priority: Math.max(1, Math.min(10, parseInt(document.getElementById('adPriority').value, 10) || 5)),
+                startDate,
+                endDate
+            };
+            if (type === 'Banner') delete adObj.code;
+
+            const idx = adsState.findIndex((a) => a.id === id);
+            if (idx >= 0) adsState[idx] = adObj;
+            else adsState.unshift(adObj);
+
+            persistAds();
+            resetAdForm();
+            renderAdsTable();
+            renderDashboard();
+            showToast(idx >= 0 ? 'Reklam güncellendi.' : 'Yeni reklam eklendi.');
+        }
+
+        function editAd(id) {
+            const ad = adsState.find((a) => a.id === id);
+            if (!ad) return;
+            document.getElementById('adId').value = ad.id;
+            document.getElementById('adPlacement').value = ad.placement;
+            document.getElementById('adType').value = ad.type || 'Banner';
+            document.getElementById('adTitle').value = ad.title || '';
+            document.getElementById('adDescription').value = ad.description || '';
+            document.getElementById('adButtonText').value = ad.buttonText || '';
+            document.getElementById('adLink').value = ad.link || '';
+            document.getElementById('adIcon').value = ad.icon || 'fa-solid fa-star';
+            document.getElementById('adBadge').value = ad.badge || '';
+            document.getElementById('adCode').value = ad.code || '';
+            document.getElementById('adPriority').value = ad.priority ?? 5;
+            document.getElementById('adStartDate').value = ad.startDate || '';
+            document.getElementById('adEndDate').value = ad.endDate || '';
+            document.getElementById('adTransparent').checked = !!ad.transparentBg;
+            document.getElementById('adActive').checked = ad.active !== false;
+            document.getElementById('adFormTitle').innerText = 'Reklamı Düzenle';
+            document.getElementById('adSubmitBtn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Değişiklikleri Kaydet';
+            toggleAdTypeFields();
+            updateAdPreview();
+        }
+
+        function duplicateAd(id) {
+            const ad = adsState.find((a) => a.id === id);
+            if (!ad) return;
+            const copy = deepClone(ad);
+            copy.id = 'ad_' + Date.now();
+            copy.title = (copy.title || 'Reklam') + ' (Kopya)';
+            adsState.unshift(copy);
+            persistAds();
+            renderAdsTable();
+            renderDashboard();
+            showToast('Reklam kopyalandı.');
+        }
+
+        function toggleAdStatusInline(id) {
+            const ad = adsState.find((a) => a.id === id);
+            if (!ad) return;
+            ad.active = !ad.active;
+            persistAds();
+            renderAdsTable();
+            renderDashboard();
+            showToast(ad.active ? 'Reklam aktif edildi.' : 'Reklam pasife alındı.');
+        }
+
+        function deleteAd(id) {
+            adsState = adsState.filter((a) => a.id !== id);
+            persistAds();
+            renderAdsTable();
+            renderDashboard();
+            showToast('Reklam silindi.');
+        }
+
+        function resetAdForm() {
+            document.getElementById('adForm').reset();
+            document.getElementById('adId').value = '';
+            document.getElementById('adIcon').value = 'fa-solid fa-star';
+            document.getElementById('adPriority').value = 8;
+            document.getElementById('adStartDate').value = '';
+            document.getElementById('adEndDate').value = '';
+            document.getElementById('adActive').checked = true;
+            document.getElementById('adFormTitle').innerText = 'Yeni Reklam Oluştur';
+            document.getElementById('adSubmitBtn').innerHTML = '<i class="fa-solid fa-plus"></i> Reklamı Kaydet';
+            toggleAdTypeFields();
+            updateAdPreview();
+        }
+
+        function persistAds() {
+            const serialized = JSON.stringify(adsState);
+            localStorage.setItem('vhesap_ads_list', serialized);
+            localStorage.setItem('vhesap_ads_draft_vamber_2', serialized);
+            localStorage.setItem('vhesap_ads', serialized);
+            refreshReleaseCenter();
+        }
+
+        function getAdScheduleStatus(ad) {
+            const today = new Date().toISOString().slice(0, 10);
+            const s = (ad.startDate || '').trim();
+            const e = (ad.endDate || '').trim();
+            if (!s && !e) return { label: 'Süresiz', activeWindow: true };
+            if (s && today < s) return { label: `Zamanlandı (${s})`, activeWindow: false };
+            if (e && today > e) return { label: `Süresi Doldu (${e})`, activeWindow: false };
+            return { label: `Yayında (${s || '∞'} – ${e || '∞'})`, activeWindow: true };
+        }
+
+        function getLocalAdMetrics() {
+            try {
+                return JSON.parse(localStorage.getItem('vhesap_ad_metrics') || '{}');
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function reloadLiveAds() {
+            if (Array.isArray(window.GLOBAL_ADS)) {
+                adsState = deepClone(window.GLOBAL_ADS);
+                persistAds();
+                renderAdsTable();
+                renderDashboard();
+                showToast('ads.js kaynağından reklamlar yenilendi.');
+            }
+        }
+
+        function renderAdsTable() {
+            const q = (document.getElementById('ad-search').value || '').toLowerCase();
+            const fSlot = document.getElementById('ad-filter-slot').value;
+            const fType = document.getElementById('ad-filter-type').value;
+            const fStatus = document.getElementById('ad-filter-status').value;
+            const metricsMap = getLocalAdMetrics();
+
+            const filtered = adsState
+                .filter((a) => {
+                    if (fSlot !== 'all' && a.placement !== fSlot) return false;
+                    if (fType !== 'all' && (a.type || 'Banner') !== fType) return false;
+                    if (fStatus === 'active' && a.active === false) return false;
+                    if (fStatus === 'passive' && a.active !== false) return false;
+                    if (q && !(a.title || '').toLowerCase().includes(q) && !(a.placement || '').toLowerCase().includes(q)) return false;
+                    return true;
+                })
+                .sort((a, b) => (b.priority || 0) - (a.priority || 0));
+
+            const activeSlots = new Set(adsState.filter((a) => a.active !== false && getAdScheduleStatus(a).activeWindow).map((a) => a.placement)).size;
+            const covPct = Math.round((activeSlots / AD_SLOTS.length) * 100);
+            document.getElementById('ads-coverage-text').innerText = `${activeSlots} / ${AD_SLOTS.length} Slot Dolu`;
+            document.getElementById('ads-coverage-bar').style.width = `${covPct}%`;
+            document.getElementById('nav-ads-count').innerText = adsState.length;
+
+            const tbody = document.getElementById('adsTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-[var(--apple-text-muted)]">Filtreye uyan reklam bulunamadı.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = filtered.map((ad) => {
+                const sched = getAdScheduleStatus(ad);
+                const m = metricsMap[ad.placement] || { impressions: 0, clicks: 0 };
+                const ctr = m.impressions > 0 ? ((m.clicks / m.impressions) * 100).toFixed(1) : '0.0';
+                return `
+                <tr class="hover:bg-amber-500/5 transition-colors">
+                    <td class="py-3 pr-3">
+                        <label class="toggle-switch">
+                            <input type="checkbox" ${ad.active !== false ? 'checked' : ''} onchange="toggleAdStatusInline('${escapeHtml(ad.id)}')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </td>
+                    <td class="py-3 pr-3">
+                        <div class="font-bold text-[var(--apple-text)]">${escapeHtml(ad.title)}</div>
+                        <div class="text-[10px] text-[var(--apple-text-muted)] flex flex-wrap items-center gap-1.5 mt-0.5">
+                            <span>${escapeHtml(ad.type || 'Banner')} · ${escapeHtml(ad.badge || '-')}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-[var(--apple-badge-bg)] text-[var(--apple-badge-text)] font-bold">${escapeHtml(sched.label)}</span>
+                        </div>
+                    </td>
+                    <td class="py-3 pr-3 font-mono text-[11px] text-[var(--apple-yellow)]">${escapeHtml(ad.placement)}</td>
+                    <td class="py-3 pr-3 text-center whitespace-nowrap">
+                        <div class="text-[11px] font-bold">${m.impressions} / ${m.clicks}</div>
+                        <div class="text-[10px] font-black text-[var(--apple-yellow)]">%${ctr} CTR</div>
+                    </td>
+                    <td class="py-3 pr-3 text-center"><span class="px-2 py-0.5 rounded-md bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] font-black text-[11px]">${ad.priority ?? 5}</span></td>
+                    <td class="py-3 text-right whitespace-nowrap">
+                        <button onclick="editAd('${escapeHtml(ad.id)}')" title="Düzenle" class="w-8 h-8 rounded-lg bg-[var(--apple-input-bg)] hover:text-[var(--apple-yellow)] cursor-pointer mr-1"><i class="fa-solid fa-pen text-[11px]"></i></button>
+                        <button onclick="duplicateAd('${escapeHtml(ad.id)}')" title="Kopyala" class="w-8 h-8 rounded-lg bg-[var(--apple-input-bg)] hover:text-[var(--apple-yellow)] cursor-pointer mr-1"><i class="fa-regular fa-clone text-[11px]"></i></button>
+                        <button onclick="deleteAd('${escapeHtml(ad.id)}')" title="Sil" class="w-8 h-8 rounded-lg bg-[var(--apple-input-bg)] text-[var(--apple-text-muted)] hover:text-[var(--apple-yellow)] cursor-pointer"><i class="fa-solid fa-trash-can text-[11px]"></i></button>
+                    </td>
+                </tr>
+            `;
+            }).join('');
+        }
+
+        // ==================== ANALYTICS (GA4) ====================
+        function loadAnalyticsState() {
+            const defEvents = {};
+            ANALYTICS_EVENT_META.forEach((e) => { defEvents[e.key] = true; });
+            analyticsState = {
+                enabled: true,
+                measurementId: 'G-H0WX0KCEM6',
+                propertyId: '539908008',
+                oauthClientId: '192875788685-4jjcnail09heeq2aoppt614efgnp9f6q.apps.googleusercontent.com',
+                events: defEvents
+            };
+            try {
+                const saved = JSON.parse(localStorage.getItem('vhesap_analytics_config') || localStorage.getItem('vhesap_analytics_api_config') || 'null');
+                if (saved && typeof saved === 'object') {
+                    analyticsState.enabled = saved.enabled !== false;
+                    if (saved.measurementId) analyticsState.measurementId = saved.measurementId;
+                    if (saved.propertyId) analyticsState.propertyId = saved.propertyId;
+                    if (saved.oauthClientId) analyticsState.oauthClientId = saved.oauthClientId;
+                    if (saved.events && typeof saved.events === 'object') {
+                        Object.keys(defEvents).forEach((k) => {
+                            if (saved.events[k] !== undefined) {
+                                analyticsState.events[k] = typeof saved.events[k] === 'object' ? saved.events[k].enabled !== false : saved.events[k] !== false;
+                            }
+                        });
+                    }
+                }
+            } catch (_) {}
+
+            document.getElementById('ga4Enabled').checked = analyticsState.enabled;
+            document.getElementById('ga4MeasurementId').value = analyticsState.measurementId;
+            document.getElementById('ga4PropertyId').value = analyticsState.propertyId;
+            document.getElementById('ga4ClientId').value = analyticsState.oauthClientId;
+            renderAnalyticsEventsGrid();
+        }
+
+        function renderAnalyticsEventsGrid() {
+            document.getElementById('ga4-events-grid').innerHTML = ANALYTICS_EVENT_META.map((ev) => `
+                <div class="p-3.5 rounded-2xl bg-[var(--apple-input-bg)] border border-[var(--apple-card-border)] flex flex-col justify-between gap-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-black truncate">${ev.label}</div>
+                            <div class="text-[10px] font-mono text-[var(--apple-yellow)] truncate">${ev.key}</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" ${analyticsState.events[ev.key] !== false ? 'checked' : ''} onchange="toggleSingleEvent('${ev.key}', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="text-[10px] text-[var(--apple-text-muted)]">${ev.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSingleEvent(key, checked) {
+            analyticsState.events[key] = checked;
+            saveAnalyticsConfig(false);
+        }
+
+        function toggleAllAnalyticsEvents(enabled) {
+            ANALYTICS_EVENT_META.forEach((ev) => { analyticsState.events[ev.key] = enabled; });
+            renderAnalyticsEventsGrid();
+            saveAnalyticsConfig(true);
+        }
+
+        function saveAnalyticsConfig(notify) {
+            analyticsState.enabled = document.getElementById('ga4Enabled').checked;
+            analyticsState.measurementId = document.getElementById('ga4MeasurementId').value.trim() || 'G-H0WX0KCEM6';
+            analyticsState.propertyId = document.getElementById('ga4PropertyId').value.trim() || '539908008';
+            analyticsState.oauthClientId = document.getElementById('ga4ClientId').value.trim();
+
+            const serialized = JSON.stringify(analyticsState);
+            localStorage.setItem('vhesap_analytics_config', serialized);
+            localStorage.setItem('vhesap_analytics_api_config', serialized);
+            renderDashboard();
+            refreshReleaseCenter();
+            if (notify) showToast('GA4 ayarları kaydedildi ve analytics.js ile senkronize edildi.');
+        }
+
+        function connectGA4DataApi() {
+            saveAnalyticsConfig(false);
+            if (!window.google || !google.accounts || !google.accounts.oauth2) {
+                showToast('Google Identity kütüphanesi henüz yüklenmedi.');
+                return;
+            }
+            const tokenClient = google.accounts.oauth2.initTokenClient({
+                client_id: analyticsState.oauthClientId,
+                scope: 'https://www.googleapis.com/auth/analytics.readonly',
+                callback: (resp) => {
+                    if (resp && resp.access_token) {
+                        ga4AccessToken = resp.access_token;
+                        document.getElementById('ga4RefreshBtn').classList.remove('hidden');
+                        document.getElementById('ga4-status-text').innerText = 'GA4 Data API bağlantısı aktif.';
+                        fetchGA4Reports();
+                    } else {
+                        showToast('GA4 yetkilendirmesi iptal edildi.');
+                    }
+                }
+            });
+            tokenClient.requestAccessToken({ prompt: '' });
+        }
+
+        function refreshGA4IfConnected() {
+            if (ga4AccessToken) fetchGA4Reports();
+        }
+
+        async function fetchGA4Reports() {
+            if (!ga4AccessToken) return;
+            const propId = analyticsState.propertyId;
+            const startDate = document.getElementById('ga4DateRange').value;
+            const headers = { Authorization: `Bearer ${ga4AccessToken}`, 'Content-Type': 'application/json' };
+
+            try {
+                const [summaryRes, pagesRes, devicesRes, rtRes] = await Promise.all([
+                    fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propId}:runReport`, {
+                        method: 'POST', headers,
+                        body: JSON.stringify({
+                            dateRanges: [{ startDate, endDate: 'today' }],
+                            metrics: [{ name: 'activeUsers' }, { name: 'sessions' }, { name: 'screenPageViews' }]
+                        })
+                    }),
+                    fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propId}:runReport`, {
+                        method: 'POST', headers,
+                        body: JSON.stringify({
+                            dateRanges: [{ startDate, endDate: 'today' }],
+                            dimensions: [{ name: 'pagePath' }],
+                            metrics: [{ name: 'screenPageViews' }],
+                            limit: 6
+                        })
+                    }),
+                    fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propId}:runReport`, {
+                        method: 'POST', headers,
+                        body: JSON.stringify({
+                            dateRanges: [{ startDate, endDate: 'today' }],
+                            dimensions: [{ name: 'deviceCategory' }],
+                            metrics: [{ name: 'activeUsers' }]
+                        })
+                    }),
+                    fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${propId}:runRealtimeReport`, {
+                        method: 'POST', headers,
+                        body: JSON.stringify({ metrics: [{ name: 'activeUsers' }] })
+                    })
+                ]);
+
+                const summary = await summaryRes.json();
+                const pages = await pagesRes.json();
+                const devices = await devicesRes.json();
+                const rt = await rtRes.json();
+
+                const row = summary.rows && summary.rows[0] ? summary.rows[0].metricValues : [];
+                document.getElementById('ga4-metric-users').innerText = Number(row[0]?.value || 0).toLocaleString('tr-TR');
+                document.getElementById('ga4-metric-sessions').innerText = Number(row[1]?.value || 0).toLocaleString('tr-TR');
+                document.getElementById('ga4-metric-views').innerText = Number(row[2]?.value || 0).toLocaleString('tr-TR');
+                document.getElementById('ga4-metric-realtime').innerText = Number(rt.rows?.[0]?.metricValues?.[0]?.value || 0).toLocaleString('tr-TR');
+
+                document.getElementById('ga4-top-pages').innerHTML = (pages.rows || []).map((r) => `
+                    <div class="flex items-center justify-between gap-2 py-1 border-b border-[var(--apple-card-border)] last:border-0">
+                        <span class="font-mono text-[11px] truncate text-[var(--apple-text)]">${escapeHtml(r.dimensionValues[0].value)}</span>
+                        <span class="font-black text-[var(--apple-yellow)] shrink-0">${Number(r.metricValues[0].value).toLocaleString('tr-TR')}</span>
+                    </div>
+                `).join('') || 'Veri bulunamadı.';
+
+                const totalDev = (devices.rows || []).reduce((acc, r) => acc + Number(r.metricValues[0].value || 0), 0) || 1;
+                document.getElementById('ga4-devices').innerHTML = (devices.rows || []).map((r) => {
+                    const count = Number(r.metricValues[0].value || 0);
+                    const pct = Math.round((count / totalDev) * 100);
+                    return `
+                        <div>
+                            <div class="flex justify-between text-[11px] font-bold mb-1">
+                                <span class="uppercase text-[var(--apple-text)]">${escapeHtml(r.dimensionValues[0].value)}</span>
+                                <span class="text-[var(--apple-yellow)]">%${pct}</span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-zinc-500/20 overflow-hidden">
+                                <div class="h-full bg-[var(--apple-yellow)] rounded-full" style="width:${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('') || 'Veri bulunamadı.';
+
+                showToast('GA4 canlı raporları güncellendi.');
+            } catch (e) {
+                showToast('GA4 API verileri alınamadı. Mülk yetkisini kontrol edin.');
+            }
+        }
+
+        // ==================== DASHBOARD ====================
+        function renderDashboard() {
+            document.getElementById('kpi-rates-version').innerText = ratesState.meta?.version || '2026.11.29';
+            const activeAds = adsState.filter((a) => a.active !== false);
+            const activeSlots = new Set(activeAds.map((a) => a.placement)).size;
+            document.getElementById('kpi-ads-active').innerText = activeAds.length;
+            document.getElementById('kpi-ads-slots').innerText = `/ ${AD_SLOTS.length} slot (${activeSlots} dolu)`;
+            document.getElementById('kpi-ads-bar').style.width = `${Math.round((activeSlots / AD_SLOTS.length) * 100)}%`;
+
+            const activeEvCount = ANALYTICS_EVENT_META.filter((e) => analyticsState.events[e.key] !== false).length;
+            document.getElementById('kpi-ga4-id').innerText = analyticsState.enabled ? analyticsState.measurementId : 'DEVRE DIŞI';
+            document.getElementById('kpi-ga4-events').innerText = `${activeEvCount} / ${ANALYTICS_EVENT_META.length} olay aktif`;
+
+            const diffs = computeRatesDiff(liveRatesBaseline, ratesState);
+            document.getElementById('kpi-diff-count').innerText = diffs.length === 0 ? 'Güncel' : `${diffs.length} Değişiklik`;
+            document.getElementById('kpi-diff-sub').innerText = diffs.length === 0 ? 'Canlı rates.json ile eşleşiyor' : 'Sistemi Canlıya Al sekmesinden yayınlayın';
+
+            const matrixRows = [
+                ['Bireysel İhtiyaç (Efektif)', `%${calcEffectiveLoanRate(ratesState.bireysel.ihtiyac.rate, ratesState.bireysel.ihtiyac.kkdf, ratesState.bireysel.ihtiyac.bsmv).toFixed(2)}/ay`],
+                ['Konut 1. Ev / 2. Ev', `%${calcEffectiveLoanRate(ratesState.bireysel.konut.rate, ratesState.bireysel.konut.kkdf, ratesState.bireysel.konut.bsmv).toFixed(2)} / %${calcEffectiveLoanRate(ratesState.bireysel.konut.rate, ratesState.bireysel.konut.kkdfIkinci, ratesState.bireysel.konut.bsmvIkinci).toFixed(2)}`],
+                ['Ticari Rotatif (Efektif)', `%${calcEffectiveLoanRate(ratesState.ticari.rotatif.rate, ratesState.ticari.rotatif.kkdf, ratesState.ticari.rotatif.bsmv).toFixed(2)}/yıl`],
+                ['TL Mevduat Net (0-6 / 12+)', `%${calcNetDepositYield(ratesState.vadeli.tl.rate, ratesState.vadeli.tl.stopaj.ay0_6).toFixed(2)} / %${calcNetDepositYield(ratesState.vadeli.tl.rate, ratesState.vadeli.tl.stopaj.ay12Uzeri).toFixed(2)}`],
+                ['Döviz / Altın Stopaj', `%${ratesState.vadeli.usd.stopaj} / %${ratesState.vadeli.altin.stopaj}`],
+                ['Vanaliz Beklenen Enflasyon', `%${ratesState.vanaliz.beklenenEnflasyon}`]
+            ];
+            document.getElementById('dashboard-tax-matrix').innerHTML = matrixRows.map(([k, v]) => `
+                <div class="flex items-center justify-between py-2 border-b border-[var(--apple-card-border)] last:border-0">
+                    <span class="text-[var(--apple-text-muted)] font-semibold">${k}</span>
+                    <span class="font-black text-[var(--apple-yellow)]">${v}</span>
+                </div>
+            `).join('');
+
+            renderDashboardChart();
+        }
+
+        function renderDashboardChart() {
+            const canvas = document.getElementById('dashboardRatesChart');
+            if (!canvas || typeof Chart === 'undefined') return;
+            const isDark = document.body.classList.contains('dark');
+            const tickColor = isDark ? '#a1a1aa' : '#52525b';
+            const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+
+            const labels = ['İhtiyaç', 'Konut', 'Araç', 'Ek Hesap'];
+            const nominal = BIREYSEL_META.map(({ key }) => numVal(ratesState.bireysel[key].rate));
+            const effective = BIREYSEL_META.map(({ key }) => Number(calcEffectiveLoanRate(ratesState.bireysel[key].rate, ratesState.bireysel[key].kkdf, ratesState.bireysel[key].bsmv).toFixed(2)));
+
+            if (dashboardChartInstance) dashboardChartInstance.destroy();
+            dashboardChartInstance = new Chart(canvas, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        {
+                            label: 'Nominal Aylık (%)',
+                            data: nominal,
+                            backgroundColor: isDark ? '#f4f4f5' : '#18181b',
+                            borderRadius: 8
+                        },
+                        {
+                            label: 'Vergili Efektif Aylık (%)',
+                            data: effective,
+                            backgroundColor: '#f59e0b',
+                            borderRadius: 8
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: tickColor, font: { weight: 'bold', size: 11 } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: tickColor }, grid: { display: false } },
+                        y: { ticks: { color: tickColor, callback: (v) => '%' + v }, grid: { color: gridColor } }
+                    }
+                }
+            });
+        }
+
+        // ==================== RELEASE CENTER (3-FILE EXPORT & GITHUB PUBLISH) ====================
+        function generateRatesJsonContent() {
+            return JSON.stringify(ratesState, null, 2);
+        }
+
+        function generateAdsJsContent() {
+            return `// Vhesap Merkezi Reklam & Tanıtım Veritabanı
+// Bu dosya vhesap.html (Enterprise Yönetim Paneli) tarafından otomatik olarak üretilir.
+// Zamanlanmış reklamlar (startDate / endDate), CTR metrikleri ve Firestore Hibrit canlı yayın desteklidir.
+
+window.GLOBAL_ADS = ${JSON.stringify(adsState, null, 2)};
+
+window.isAdScheduledNow = function (ad, refDate) {
+  if (!ad || ad.active === false) return false;
+  const today = (refDate || new Date().toISOString().slice(0, 10)).slice(0, 10);
+  if (ad.startDate && String(ad.startDate).trim() !== '' && today < String(ad.startDate).trim()) return false;
+  if (ad.endDate && String(ad.endDate).trim() !== '' && today > String(ad.endDate).trim()) return false;
+  return true;
+};
+
+window.getActiveAdsForPlacement = function (placement, adsList) {
+  const source = Array.isArray(adsList) ? adsList : (Array.isArray(window.GLOBAL_ADS) ? window.GLOBAL_ADS : []);
+  return source
+    .filter((a) => a && a.placement === placement && window.isAdScheduledNow(a))
+    .sort((a, b) => (Number(b.priority) || 0) - (Number(a.priority) || 0));
+};
+
+window.trackAdMetric = function (placement, type) {
+  try {
+    const key = 'vhesap_ad_metrics';
+    const data = JSON.parse(localStorage.getItem(key) || '{}');
+    if (!data[placement]) data[placement] = { impressions: 0, clicks: 0 };
+    if (type === 'click') data[placement].clicks += 1;
+    else data[placement].impressions += 1;
+    data[placement].updatedAt = Date.now();
+    localStorage.setItem(key, JSON.stringify(data));
+  } catch (_) {}
+};
+
+(function hydrateAdsFromFirestore() {
+  try {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 1800) : null;
+    fetch('https://firestore.googleapis.com/v1/projects/vhesap-tr/databases/(default)/documents/vhesap_config/ads', {
+      cache: 'no-store',
+      signal: controller ? controller.signal : undefined
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((doc) => {
+        if (timer) clearTimeout(timer);
+        const raw = doc && doc.fields && doc.fields.payload && doc.fields.payload.stringValue;
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          window.GLOBAL_ADS = parsed;
+          try {
+            localStorage.setItem('vhesap_ads_draft_vamber_2', JSON.stringify(parsed));
+            localStorage.setItem('vhesap_ads', JSON.stringify(parsed));
+          } catch (_) {}
+        }
+      })
+      .catch(() => { if (timer) clearTimeout(timer); });
+  } catch (_) {}
+})();
+`;
+        }
+
+        function generateAnalyticsJsContent() {
+            const payload = {
+                enabled: analyticsState.enabled,
+                measurementId: analyticsState.measurementId,
+                propertyId: analyticsState.propertyId,
+                oauthClientId: analyticsState.oauthClientId,
+                events: analyticsState.events
+            };
+            return `// analytics.js
+// Vhesap Dynamic Google Analytics 4 (GA4) Integration
+// Generated by Vhesap Enterprise Admin Panel
+
+window.VHESAP_ANALYTICS_DEFAULT = ${JSON.stringify(payload, null, 4)};
+
+(function initDynamicAnalytics() {
+    const cfg = Object.assign({}, window.VHESAP_ANALYTICS_DEFAULT, {
+        events: Object.assign({}, window.VHESAP_ANALYTICS_DEFAULT.events)
+    });
+
+    try {
+        const storedRaw = localStorage.getItem('vhesap_analytics_config');
+        if (storedRaw) {
+            const stored = JSON.parse(storedRaw);
+            if (stored && typeof stored === 'object') {
+                if (typeof stored.enabled === 'boolean') cfg.enabled = stored.enabled;
+                if (stored.measurementId) cfg.measurementId = String(stored.measurementId).trim();
+                if (stored.propertyId) cfg.propertyId = String(stored.propertyId).trim();
+                if (stored.oauthClientId) cfg.oauthClientId = String(stored.oauthClientId).trim();
+                if (stored.events && typeof stored.events === 'object') {
+                    Object.keys(stored.events).forEach((k) => {
+                        const val = stored.events[k];
+                        cfg.events[k] = typeof val === 'object' ? val.enabled !== false : val !== false;
+                    });
+                }
+            }
+        }
+    } catch (e) {
+        console.warn('Analytics ayarları okunamadı, varsayılan ayarlara dönülüyor.', e);
+    }
+
+    window.vhesapAnalyticsMeta = cfg;
+
+    if (cfg.enabled && cfg.measurementId) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = \`https://www.googletagmanager.com/gtag/js?id=\${encodeURIComponent(cfg.measurementId)}\`;
+        document.head.appendChild(script);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', cfg.measurementId, {
+            send_page_view: cfg.events.page_view !== false
+        });
+    }
+})();
+
+window.trackEvent = function (eventName, eventParams) {
+    try {
+        const meta = window.vhesapAnalyticsMeta || window.VHESAP_ANALYTICS_DEFAULT;
+        if (!meta || meta.enabled === false) return;
+        if (meta.events && Object.prototype.hasOwnProperty.call(meta.events, eventName) && meta.events[eventName] === false) {
+            return;
+        }
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, eventParams || {});
+        }
+    } catch (_) {}
+};
+`;
+        }
+
+        function refreshReleaseCenter() {
+            document.getElementById('exportRatesCode').value = generateRatesJsonContent();
+            document.getElementById('exportAdsCode').value = generateAdsJsContent();
+            document.getElementById('exportAnalyticsCode').value = generateAnalyticsJsContent();
+
+            const errs = validateRatesState(ratesState);
+            const activeAds = adsState.filter((a) => a.active !== false).length;
+            const ga4Valid = /^G-[A-Z0-9]+$/i.test(analyticsState.measurementId || '');
+
+            const checks = [
+                {
+                    ok: errs.length === 0,
+                    title: 'rates.json Doğrulama',
+                    desc: errs.length === 0 ? `Sürüm ${ratesState.meta?.version} · Tüm oran ve vergiler geçerli` : `${errs.length} hatalı alan tespit edildi`
+                },
+                {
+                    ok: activeAds > 0,
+                    title: 'ads.js Envanter Kontrolü',
+                    desc: `${activeAds} aktif / ${adsState.length} toplam reklam kaydı hazır`
+                },
+                {
+                    ok: ga4Valid,
+                    title: 'analytics.js GA4 Kontrolü',
+                    desc: `${analyticsState.measurementId} · ${analyticsState.enabled ? 'Takip Aktif' : 'Takip Pasif'}`
+                }
+            ];
+
+            document.getElementById('preflight-checks').innerHTML = checks.map((c) => `
+                <div class="p-3.5 rounded-2xl bg-[var(--apple-input-bg)] border ${c.ok ? 'border-amber-500/30' : 'border-zinc-500/40'} flex items-start gap-3">
+                    <i class="fa-solid ${c.ok ? 'fa-circle-check text-[var(--apple-yellow)]' : 'fa-triangle-exclamation text-zinc-400'} mt-0.5"></i>
+                    <div>
+                        <div class="text-xs font-black">${c.title}</div>
+                        <div class="text-[11px] text-[var(--apple-text-muted)] mt-0.5">${escapeHtml(c.desc)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copyExportCode(textareaId, filename) {
+            const val = document.getElementById(textareaId).value;
+            navigator.clipboard.writeText(val).then(() => showToast(`${filename} panoya kopyalandı.`));
+        }
+
+        function downloadFile(filename, content, mime) {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(`${filename} indirildi.`);
+        }
+
+        function downloadAllReleaseFiles() {
+            downloadFile('rates.json', generateRatesJsonContent(), 'application/json');
+            setTimeout(() => downloadFile('ads.js', generateAdsJsContent(), 'application/javascript'), 250);
+            setTimeout(() => downloadFile('analytics.js', generateAnalyticsJsContent(), 'application/javascript'), 500);
+        }
+
+        function exportFullBackup() {
+            const backup = {
+                exportedAt: new Date().toISOString(),
+                rates: ratesState,
+                ads: adsState,
+                analytics: analyticsState
+            };
+            downloadFile(`vhesap-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(backup, null, 2), 'application/json');
+        }
+
+        function importFullBackup(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    if (parsed.rates) {
+                        ratesState = parsed.rates;
+                        localStorage.setItem('vhesap_rates_config', JSON.stringify(ratesState));
+                        populateRatesForm(ratesState);
+                    }
+                    if (Array.isArray(parsed.ads)) {
+                        adsState = parsed.ads;
+                        persistAds();
+                        renderAdsTable();
+                    }
+                    if (parsed.analytics) {
+                        localStorage.setItem('vhesap_analytics_config', JSON.stringify(parsed.analytics));
+                        loadAnalyticsState();
+                    }
+                    renderDashboard();
+                    refreshReleaseCenter();
+                    showToast('Tam yedek başarıyla geri yüklendi.');
+                } catch (e) {
+                    showToast('Yedek dosyası okunamadı.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function utf8ToBase64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            bytes.forEach((b) => { bin += String.fromCharCode(b); });
+            return btoa(bin);
+        }
+
+        async function publishToGitHub() {
+            const owner = document.getElementById('ghOwner').value.trim();
+            const repo = document.getElementById('ghRepo').value.trim();
+            const branch = document.getElementById('ghBranch').value.trim() || 'main';
+            const prefix = document.getElementById('ghPrefix').value.trim().replace(/^\/+|\/+$/g, '');
+            const token = document.getElementById('ghToken').value.trim();
+            const message = document.getElementById('ghCommitMsg').value.trim() || 'Vhesap Admin canlı güncelleme';
+
+            if (!owner || !repo || !token) {
+                showToast('Repo bilgileri ve oturumluk GitHub Token gereklidir.');
+                return;
+            }
+            sessionStorage.setItem('vhesap_gh_pat_session', token);
+
+            const files = [];
+            if (document.getElementById('ghPushRates').checked) files.push({ name: 'rates.json', content: generateRatesJsonContent() });
+            if (document.getElementById('ghPushAds').checked) files.push({ name: 'ads.js', content: generateAdsJsContent() });
+            if (document.getElementById('ghPushAnalytics').checked) files.push({ name: 'analytics.js', content: generateAnalyticsJsContent() });
+
+            if (files.length === 0) {
+                showToast('Yayınlanacak en az bir dosya seçin.');
+                return;
+            }
+
+            const logEl = document.getElementById('ghPublishLog');
+            const btn = document.getElementById('ghPublishBtn');
+            logEl.classList.remove('hidden');
+            logEl.innerHTML = '';
+            btn.disabled = true;
+
+            const appendLog = (line) => {
+                const div = document.createElement('div');
+                div.textContent = line;
+                logEl.appendChild(div);
+            };
+
+            const headers = {
+                Authorization: `Bearer ${token}`,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            };
+
+            try {
+                for (const f of files) {
+                    const remotePath = prefix ? `${prefix}/${f.name}` : f.name;
+                    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${remotePath}`;
+                    appendLog(`→ ${remotePath} kontrol ediliyor...`);
+
+                    let sha = undefined;
+                    const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+                    if (getRes.ok) {
+                        const existing = await getRes.json();
+                        sha = existing.sha;
+                    }
+
+                    const putRes = await fetch(apiUrl, {
+                        method: 'PUT',
+                        headers,
+                        body: JSON.stringify({
+                            message: `${message} (${f.name})`,
+                            content: utf8ToBase64(f.content),
+                            branch,
+                            sha
+                        })
+                    });
+
+                    if (!putRes.ok) {
+                        const errJson = await putRes.json().catch(() => ({}));
+                        throw new Error(`${remotePath}: ${errJson.message || putRes.status}`);
+                    }
+                    appendLog(`✓ ${remotePath} başarıyla yayınlandı.`);
+                }
+                liveRatesBaseline = deepClone(ratesState);
+                onRateInputChange();
+                renderDashboard();
+                showToast('Seçili dosyalar GitHub reposuna başarıyla yayınlandı!');
+            } catch (err) {
+                appendLog(`✗ Hata: ${err.message}`);
+                showToast('GitHub yayını sırasında hata oluştu.');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function publishToFirestore(scope) {
+            if (!window.vhesapFirestoreSync) {
+                showToast('Firestore modülü henüz hazır değil.');
+                return;
+            }
+            const badge = document.getElementById('firestore-sync-badge');
+            try {
+                if (badge) badge.innerText = 'Yayınlanıyor...';
+                if (scope === 'rates' || scope === 'all') {
+                    const errs = validateRatesState(ratesState);
+                    if (errs.length > 0) {
+                        showToast('Hatalı oran alanı var, lütfen önce düzeltin.');
+                        if (badge) badge.innerText = 'Doğrulama Hatası';
+                        return;
+                    }
+                    await window.vhesapFirestoreSync.pushRates(ratesState);
+                    liveRatesBaseline = deepClone(ratesState);
+                }
+                if (scope === 'ads' || scope === 'all') {
+                    await window.vhesapFirestoreSync.pushAds(adsState);
+                }
+                if (badge) badge.innerText = 'Anlık Yayında ✓';
+                onRateInputChange();
+                renderDashboard();
+                showToast('Firestore Hibrit canlı yayını tamamlandı!');
+            } catch (err) {
+                if (badge) badge.innerText = 'Yetki / Kural Gerekli';
+                showToast('Firestore yazma izni reddedildi. Aşağıdaki firestore.rules kuralını ekleyin.');
+            }
+        }
+
+        async function pullFromFirestore() {
+            if (!window.vhesapFirestoreSync) return;
+            try {
+                const [fsRates, fsAds] = await Promise.all([
+                    window.vhesapFirestoreSync.pullRates().catch(() => null),
+                    window.vhesapFirestoreSync.pullAds().catch(() => null)
+                ]);
+                let pulled = 0;
+                if (fsRates && fsRates.bireysel && fsRates.ticari && fsRates.vadeli) {
+                    ratesState = fsRates;
+                    liveRatesBaseline = deepClone(fsRates);
+                    localStorage.setItem('vhesap_rates_config', JSON.stringify(ratesState));
+                    populateRatesForm(ratesState);
+                    pulled++;
+                }
+                if (Array.isArray(fsAds) && fsAds.length > 0) {
+                    adsState = fsAds;
+                    persistAds();
+                    renderAdsTable();
+                    pulled++;
+                }
+                renderDashboard();
+                refreshReleaseCenter();
+                showToast(pulled > 0 ? 'Firestore canlı verileri başarıyla çekildi.' : 'Firestore üzerinde henüz kayıtlı veri yok.');
+            } catch (_) {
+                showToast('Firestore bağlantısı kurulamadı.');
+            }
+        }
+
+        // ==================== BOOTSTRAP ====================
+        window.initializeAppLogic = async function () {
+            if (initialized) return;
+            initialized = true;
+
+            const savedTheme = localStorage.getItem('vhesap_global_theme') || localStorage.getItem('vhesap_theme');
+            if (savedTheme === 'light') document.body.classList.remove('dark');
+            else document.body.classList.add('dark');
+            updateThemeIcon();
+
+            buildRateCards();
+            initAdSlotsSelects();
+
+            // Fetch live rates.json baseline
+            try {
+                const res = await fetch('rates.json?t=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) liveRatesBaseline = await res.json();
+            } catch (_) {}
+
+            try {
+                const storedRates = JSON.parse(localStorage.getItem('vhesap_rates_config') || 'null');
+                ratesState = (storedRates && storedRates.bireysel && storedRates.ticari && storedRates.vadeli) ? storedRates : deepClone(liveRatesBaseline);
+            } catch (_) {
+                ratesState = deepClone(liveRatesBaseline);
+            }
+            populateRatesForm(ratesState);
+            renderRatesHistory();
+
+            // Load Ads
+            try {
+                const storedAds = JSON.parse(localStorage.getItem('vhesap_ads_list') || 'null');
+                adsState = Array.isArray(storedAds) && storedAds.length > 0 ? storedAds : (Array.isArray(window.GLOBAL_ADS) ? deepClone(window.GLOBAL_ADS) : []);
+            } catch (_) {
+                adsState = Array.isArray(window.GLOBAL_ADS) ? deepClone(window.GLOBAL_ADS) : [];
+            }
+            renderAdsTable();
+            updateAdPreview();
+
+            // Load Analytics
+            loadAnalyticsState();
+
+            // Restore session-only GitHub PAT if present
+            const sessPat = sessionStorage.getItem('vhesap_gh_pat_session');
+            if (sessPat) document.getElementById('ghToken').value = sessPat;
+
+            renderDashboard();
+            refreshReleaseCenter();
+        };
+    </script>
+</body>
+</html>
