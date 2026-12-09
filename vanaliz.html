@@ -563,7 +563,7 @@
                             <div class="grid grid-cols-2 gap-2.5 mb-3">
                                 <div class="input-card !mb-0 !p-3 !bg-[var(--apple-input-bg)]">
                                     <label id="ref-oran-label" for="ref-oran-input" class="label-text">Yeni Faiz (% Ay) <span id="ref-yillik-bilgi" class="text-amber-500 lowercase"></span></label>
-                                    <input type="number" step="0.01" id="ref-oran-input" class="apple-input !text-sm" value="4.09" oninput="runRefinanceSim()" />
+                                    <input type="text" inputmode="decimal" autocomplete="off" id="ref-oran-input" class="apple-input !text-sm" value="4,09" oninput="normalizeRateInput(this); runRefinanceSim()" />
                                 </div>
                                 <div class="input-card !mb-0 !p-3 !bg-[var(--apple-input-bg)]">
                                     <label for="ref-vade-input" class="label-text">Yeni Vade (Ay)</label>
@@ -669,7 +669,7 @@
                                     <div class="grid grid-cols-2 gap-2.5 mb-3">
                                         <div class="input-card !mb-0 !p-3 !bg-[var(--apple-input-bg)]">
                                             <label for="alt-oran-input" class="label-text">Yıllık Getiri (%) <span id="alt-net-oran-bilgi" class="text-amber-500 lowercase"></span></label>
-                                            <input type="number" step="0.1" id="alt-oran-input" class="apple-input !text-sm" value="50.0" oninput="runAlternativeInvestment()" />
+                                            <input type="text" inputmode="decimal" autocomplete="off" id="alt-oran-input" class="apple-input !text-sm" value="50,0" oninput="normalizeRateInput(this); runAlternativeInvestment()" />
                                         </div>
                                         <div class="input-card !mb-0 !p-3 !bg-[var(--apple-input-bg)]">
                                             <label id="alt-stopaj-label" for="alt-faiz-tipi" class="label-text cursor-help" title="Vadeye göre dinamik mevduat stopaj kesintisi">Stopaj (Vade)</label>
@@ -835,7 +835,7 @@
                 <div class="grid grid-cols-2 gap-2.5">
                     <div class="input-card !mb-0 !bg-[var(--apple-input-bg)]">
                         <label for="temp-oran" class="label-text">Aylık Faiz (%)</label>
-                        <input type="number" step="0.01" id="temp-oran" onblur="calcTempTaksit()" class="apple-input !text-sm" placeholder="3.50" value="3.50">
+                        <input type="text" inputmode="decimal" autocomplete="off" id="temp-oran" oninput="normalizeRateInput(this)" onblur="calcTempTaksit()" class="apple-input !text-sm" placeholder="3,50" value="3,50">
                     </div>
                     <div class="input-card !mb-0 !bg-[var(--apple-input-bg)] !border-amber-500/30">
                         <label for="temp-taksit" class="label-text !text-amber-500">Aylık Taksit (TL)</label>
@@ -1311,13 +1311,13 @@
 
             if (overwriteInputs) {
                 const altOranEl = document.getElementById('alt-oran-input');
-                if (altOranEl) altOranEl.value = cfg.mevduatYillik.toFixed(2);
+                if (altOranEl) altOranEl.value = cfg.mevduatYillik.toFixed(2).replace('.', ',');
 
                 const refOranEl = document.getElementById('ref-oran-input');
-                if (refOranEl) refOranEl.value = cfg.birlestirmeAylik.toFixed(2);
+                if (refOranEl) refOranEl.value = cfg.birlestirmeAylik.toFixed(2).replace('.', ',');
 
                 const tempOranEl = document.getElementById('temp-oran');
-                if (tempOranEl) tempOranEl.value = cfg.birlestirmeAylik.toFixed(2);
+                if (tempOranEl) tempOranEl.value = cfg.birlestirmeAylik.toFixed(2).replace('.', ',');
 
                 const infSlider = document.getElementById('inf-inflationSlider');
                 if (infSlider) infSlider.value = Math.round(cfg.beklenenEnflasyon);
@@ -1327,7 +1327,31 @@
 
         const today = new Date();
         const todayTime = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
-        
+
+        window.normalizeRateInput = (el) => {
+            if (!el) return;
+            const pos = el.selectionStart;
+            const raw = String(el.value || '');
+            let cleaned = raw.replace(/\./g, ',').replace(/[^0-9,]/g, '');
+            const firstComma = cleaned.indexOf(',');
+            if (firstComma !== -1) {
+                cleaned = cleaned.slice(0, firstComma + 1) + cleaned.slice(firstComma + 1).replace(/,/g, '');
+            }
+            if (cleaned !== raw) {
+                el.value = cleaned;
+                if (typeof pos === 'number') {
+                    const nextPos = Math.min(pos, cleaned.length);
+                    try { el.setSelectionRange(nextPos, nextPos); } catch (e) {}
+                }
+            }
+        };
+
+        const parseRateNum = (val) => {
+            if (val === undefined || val === null || val === '') return 0;
+            const parsed = parseFloat(String(val).trim().replace(',', '.'));
+            return Number.isFinite(parsed) ? parsed : 0;
+        };
+
         const parseNumber = (val) => {
             if (val === undefined || val === null || val === '') return 0;
             if (typeof val === 'number') return val;
@@ -1522,7 +1546,7 @@
             const tempOranEl = document.getElementById('temp-oran');
             if (tempOranEl) {
                 const cfg = getVanalizRatesCfg();
-                tempOranEl.value = cfg.birlestirmeAylik.toFixed(2);
+                tempOranEl.value = cfg.birlestirmeAylik.toFixed(2).replace('.', ',');
             }
             window.switchLoanModalTab('single');
             window.calcTempTaksit();
@@ -1538,7 +1562,7 @@
         window.calcTempTaksit = () => {
             const tutar = parseFloat(document.getElementById('temp-tutar').value) || 0;
             const vade = parseInt(document.getElementById('temp-vade').value) || 0;
-            const oran = parseFloat(document.getElementById('temp-oran').value) || 0;
+            const oran = parseRateNum(document.getElementById('temp-oran').value);
             if (tutar > 0 && vade > 0) {
                 const r = (oran / 100) * getDefaultTaxMultiplier();
                 let taksit = (r > 0) ? tutar * (r * Math.pow(1 + r, vade)) / (Math.pow(1 + r, vade) - 1) : (tutar / vade);
@@ -1552,7 +1576,7 @@
             const taksit = parseFloat(document.getElementById('temp-taksit').value) || 0;
 
             if (tutar > 0 && vade > 0 && taksit > 0) {
-                document.getElementById('temp-oran').value = solveRateFromPmt(tutar, vade, taksit).toFixed(2);
+                document.getElementById('temp-oran').value = solveRateFromPmt(tutar, vade, taksit).toFixed(2).replace('.', ',');
             }
         };
 
@@ -1574,7 +1598,7 @@
                 isim: document.getElementById('temp-isim').value || 'Geçici Kredi', 
                 tutar: tutar, 
                 vade: vade, 
-                oran: parseFloat(document.getElementById('temp-oran').value) || 0, 
+                oran: parseRateNum(document.getElementById('temp-oran').value), 
                 tarih: normalizeToISO(rawTarih),
                 esnekKurRules: {}, 
                 savedPlan: null, 
@@ -2295,7 +2319,7 @@
             const elBasabasTutar = document.getElementById('alt-basabas-tutar');
             const elResultBadge = document.getElementById('alt-result-badge');
 
-            let girilenOran = parseFloat(document.getElementById('alt-oran-input').value) || 0;
+            let girilenOran = parseRateNum(document.getElementById('alt-oran-input').value);
             let faizTipi = document.getElementById('alt-faiz-tipi').value;
             const activeStopaj = getActiveVanalizStopaj(faizTipi, cfs.length || 1);
             const netCarpan = Math.max(0.01, 1 - activeStopaj.rate);
@@ -2362,7 +2386,7 @@
         window.runRefinanceSim = () => {
             window.gtagTrack('feature_use', 'Vanaliz', 'Refinance_Sim');
             
-            let simOran = Math.max(0, parseFloat(document.getElementById('ref-oran-input').value) || 0);
+            let simOran = Math.max(0, parseRateNum(document.getElementById('ref-oran-input').value));
             let simVade = Math.max(1, parseInt(document.getElementById('ref-vade-input').value) || 1);
             const refYillikEl = document.getElementById('ref-yillik-bilgi');
             if (refYillikEl) refYillikEl.innerText = `(Yıl: %${(simOran * 12).toFixed(2)})`;

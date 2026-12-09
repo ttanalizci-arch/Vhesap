@@ -346,11 +346,11 @@
                                                 <span class="text-[9px] text-[var(--apple-text-muted)] font-bold uppercase">Faiz Oranı (%)</span>
                                                 <label class="flex items-center gap-1 cursor-pointer"><span id="kulRateBasisLabel" class="text-[8px] font-bold text-[var(--apple-yellow)] uppercase">Yıllık</span><input type="checkbox" id="kulRateBasisToggle" class="hidden peer" onchange="rotatifToggleRateBasis('kul')"><div class="w-[22px] h-[12px] rounded-full relative apple-toggle-bg after:absolute after:top-[1px] after:left-[1px] after:w-2.5 after:h-2.5 after:rounded-full peer-checked:after:translate-x-[10px] transition-all"></div></label>
                                             </div>
-                                            <input type="text" id="kulRate" inputmode="numeric" class="bg-transparent text-xs font-bold text-[var(--apple-text)] w-full outline-none" value="42,00">
+                                            <input type="text" id="kulRate" inputmode="decimal" autocomplete="off" oninput="normalizeRateInput(this)" class="bg-transparent text-xs font-bold text-[var(--apple-text)] w-full outline-none" value="42,00">
                                         </div>
                                         <div class="bg-[var(--apple-input-bg)] border border-[var(--apple-input-border)] rounded-lg p-2">
                                             <span class="text-[9px] text-[var(--apple-text-muted)] font-bold uppercase block mb-0.5">Komisyon Oranı (% Yıl) <span id="rotatif-kom-bsmv-label" class="text-amber-500/80 lowercase text-[7px]">(+%5 BSMV)</span></span>
-                                            <input type="text" id="kulComRate" inputmode="numeric" class="bg-transparent text-xs font-bold text-[var(--apple-text)] w-full outline-none" value="1,20">
+                                            <input type="text" id="kulComRate" inputmode="decimal" autocomplete="off" oninput="normalizeRateInput(this)" class="bg-transparent text-xs font-bold text-[var(--apple-text)] w-full outline-none" value="1,20">
                                         </div>
                                     </div>
                                     <button class="action-btn !mt-0 !min-h-[40px] !text-xs !py-2" onclick="rotatifExecuteInlineKullandirim()">Talimatı İşle (T+0)</button>
@@ -392,7 +392,7 @@
                                                 <span class="text-[9px] text-[var(--apple-text-muted)] font-bold uppercase">Yeni Cari Oran (%)</span>
                                                 <label class="flex items-center gap-1 cursor-pointer"><span id="faizRateBasisLabel" class="text-[8px] font-bold text-[var(--apple-yellow)] uppercase">Yıllık</span><input type="checkbox" id="faizRateBasisToggle" class="hidden peer" onchange="rotatifToggleRateBasis('faiz')"><div class="w-[22px] h-[12px] rounded-full relative apple-toggle-bg after:absolute after:top-[1px] after:left-[1px] after:w-2.5 after:h-2.5 after:rounded-full peer-checked:after:translate-x-[10px] transition-all"></div></label>
                                             </div>
-                                            <input type="text" id="faizRate" inputmode="numeric" class="bg-transparent text-xs font-bold text-[var(--apple-text)] w-full outline-none" value="45,00">
+                                            <input type="text" id="faizRate" inputmode="decimal" autocomplete="off" oninput="normalizeRateInput(this)" class="bg-transparent text-xs font-bold text-[var(--apple-text)] w-full outline-none" value="45,00">
                                         </div>
                                     </div>
                                     <button class="action-btn !mt-0 !min-h-[40px] !text-xs !py-2" onclick="rotatifExecuteInlineFaizDegisikligi()">Güncellemeyi İşle</button>
@@ -574,6 +574,26 @@
         function format(n) { return new Intl.NumberFormat('tr-TR', {style:'currency',currency:'TRY'}).format(n); }
         function fN(n) { return (parseFloat(n) || 0).toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
         function mask(e) { let v = e.value.replace(/\D/g, ""); e.value = v ? new Intl.NumberFormat('tr-TR').format(v) : ""; }
+        function normalizeRateInput(el) {
+            if (!el) return;
+            const pos = el.selectionStart;
+            const raw = String(el.value || '');
+            let cleaned = raw.replace(/\./g, ',').replace(/[^0-9,]/g, '');
+            const firstComma = cleaned.indexOf(',');
+            if (firstComma !== -1) {
+                cleaned = cleaned.slice(0, firstComma + 1) + cleaned.slice(firstComma + 1).replace(/,/g, '');
+            }
+            if (cleaned !== raw) {
+                el.value = cleaned;
+                if (typeof pos === 'number') {
+                    const nextPos = Math.min(pos, cleaned.length);
+                    try { el.setSelectionRange(nextPos, nextPos); } catch (e) {}
+                }
+            }
+        }
+        function parseRateVal(x) {
+            return parseFloat(String(id(x)?.value || '').replace(',', '.')) || 0;
+        }
         function showToast(msg) {
             const toast = id('toast-container'); id('toast-message').innerText = msg;
             toast.style.transform = 'translate(-50%, 0)'; toast.style.opacity = '1';
@@ -1035,13 +1055,13 @@
 
             if(s === 'spot' || s === 'iskonto') {
                 let dKom = activeItem ? window.VhesapRates.formatInput(activeItem.komisyonPct, 2) : '1,00';
-                html += `<div class="input-card"><span class="label-text">Banka Komisyon Oranı (% Yıl) <span class="text-amber-500/80 lowercase text-[8px]">(+%${komBsmvLabel} BSMV eklenecektir)</span></span><input type="text" id="val-komisyon" inputmode="numeric" class="apple-input" value="${dKom}"></div>`;
+                html += `<div class="input-card"><span class="label-text">Banka Komisyon Oranı (% Yıl) <span class="text-amber-500/80 lowercase text-[8px]">(+%${komBsmvLabel} BSMV eklenecektir)</span></span><input type="text" id="val-komisyon" inputmode="decimal" autocomplete="off" oninput="normalizeRateInput(this)" class="apple-input" value="${dKom}"></div>`;
             }
 
             html += `<div class="grid grid-cols-2 gap-3 mb-3">
                 <div class="input-card mb-0"><span class="label-text">${isDayBased ? 'Gün' : 'Vade (Ay)'}</span><input type="number" id="val-vade" class="apple-input" value="${isDayBased ? vDays : 12}" oninput="onVadeChange()"></div>
                 <div class="input-card mb-0"><span class="label-text">Faiz Oranı (%)</span>
-                    <div class="flex items-center justify-between gap-1 mt-0.5"><input type="text" id="val-faiz" inputmode="numeric" class="apple-input flex-1 min-w-[50px]" value="${dFaiz}">
+                    <div class="flex items-center justify-between gap-1 mt-0.5"><input type="text" id="val-faiz" inputmode="decimal" autocomplete="off" oninput="normalizeRateInput(this)" class="apple-input flex-1 min-w-[50px]" value="${dFaiz}">
                     <div class="flex bg-[rgba(128,128,128,0.1)] p-0.5 rounded-lg border border-[rgba(128,128,128,0.2)] flex-shrink-0">
                         <button id="faiz-tip-aylik" type="button" class="px-2 py-1 text-[10px] font-bold rounded-md ${state.faizTipi === 'aylik' ? 'bg-amber-500 text-black' : 'text-[var(--apple-text-muted)]'} transition-all" onclick="setFaizTipi('aylik')">AYLIK</button>
                         <button id="faiz-tip-yillik" type="button" class="px-2 py-1 text-[10px] font-bold rounded-md ${state.faizTipi === 'yillik' ? 'bg-amber-500 text-black' : 'text-[var(--apple-text-muted)]'} transition-all" onclick="setFaizTipi('yillik')">YILLIK</button>
@@ -1114,7 +1134,7 @@
                 const T = getRaw('val-tutar'), G = parseInt(id('val-vade').value);
                 let F = parseFloat(id('val-faiz').value.replace(',','.'))/100;
                 if (state.faizTipi === 'aylik') { F = F * 12; } 
-                const C_raw = getRaw('val-komisyon')/100 || 0; 
+                const C_raw = parseRateVal('val-komisyon')/100 || 0; 
                 const { kkdf, bsmv, komisyonBsmv, kkdfPct, bsmvPct, komisyonBsmvPct } = getTaxes(type);
                 
                 const C = C_raw * (1 + komisyonBsmv);
@@ -1473,7 +1493,7 @@
         
         function rotatifToggleRateBasis(prefix) {
             const toggle = id(prefix + 'RateBasisToggle'), label = id(prefix + 'RateBasisLabel'), input = id(prefix + 'Rate');
-            let currentVal = parseFloat(input.value.replace(/\./g, '').replace(',', '.')) || 0;
+            let currentVal = parseRateVal(prefix + 'Rate');
             if (toggle.checked) { label.innerText = 'Aylık'; input.value = (currentVal / 12).toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2}); } 
             else { label.innerText = 'Yıllık'; input.value = (currentVal * 12).toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
         }
@@ -1531,7 +1551,7 @@
 
         function rotatifExecuteInlineKullandirim() {
             const subAcc = rotatifSystemMode === 'single' ? 'ANA' : id('kulTarget').value, amount = getRaw('kulAmount');
-            let rate = getRaw('kulRate'), comRate = getRaw('kulComRate');
+            let rate = parseRateVal('kulRate'), comRate = parseRateVal('kulComRate');
             if (id('kulRateBasisToggle').checked) rate *= 12;
             const date = id('kulDate').value;
             if (amount <= 0) return showToast("Tutar 0 olamaz.");
@@ -1549,7 +1569,7 @@
 
         function rotatifExecuteInlineFaizDegisikligi() {
             const applyAll = id('faizApplyAll')?.checked, subAcc = rotatifSystemMode === 'single' ? 'ANA' : id('faizTarget').value;
-            let rate = getRaw('faizRate'); if (id('faizRateBasisToggle').checked) rate *= 12;
+            let rate = parseRateVal('faizRate'); if (id('faizRateBasisToggle').checked) rate *= 12;
             const date = id('faizDate').value;
             if (applyAll && rotatifSystemMode === 'multi') { rotatifActiveSlices.forEach(acc => rotatifDbTransactions.push({ id: Date.now()+Math.random(), subAcc: acc, type: 'Faiz Oranı Değişikliği', amount: 0, rate, comRate: -1, date })); showToast(`Tüm açık dilimlerin faizi güncellendi.`); } 
             else { rotatifDbTransactions.push({ id: Date.now(), subAcc, type: 'Faiz Oranı Değişikliği', amount: 0, rate, comRate: -1, date }); showToast(`${subAcc} faizi güncellendi.`); }

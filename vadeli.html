@@ -438,6 +438,23 @@
 
         function fN(n) { return (parseFloat(n) || 0).toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
         function mask(e) { let v = e.value.replace(/\D/g, ""); e.value = v ? new Intl.NumberFormat('tr-TR').format(v) : ""; }
+        function normalizeRateInput(el) {
+            if (!el) return;
+            const pos = el.selectionStart;
+            const raw = String(el.value || '');
+            let cleaned = raw.replace(/\./g, ',').replace(/[^0-9,]/g, '');
+            const firstComma = cleaned.indexOf(',');
+            if (firstComma !== -1) {
+                cleaned = cleaned.slice(0, firstComma + 1) + cleaned.slice(firstComma + 1).replace(/,/g, '');
+            }
+            if (cleaned !== raw) {
+                el.value = cleaned;
+                if (typeof pos === 'number') {
+                    const nextPos = Math.min(pos, cleaned.length);
+                    try { el.setSelectionRange(nextPos, nextPos); } catch (e) {}
+                }
+            }
+        }
         function showToast(msg) {
             const toast = id('toast-container'); id('toast-message').innerText = msg;
             toast.style.transform = 'translate(-50%, 0)'; toast.style.opacity = '1';
@@ -656,7 +673,7 @@
                 <div class="input-card mb-0"><span class="label-text">Tekrar Sayısı</span><input type="number" id="val-tekrar" class="apple-input" value="1" min="1" placeholder="Opsiyonel"></div>
             </div>
             <div class="input-card mb-3"><span class="label-text">Faiz Oranı (%)</span>
-                <div class="flex items-center justify-between gap-1 mt-0.5"><input type="text" id="val-faiz" inputmode="numeric" class="apple-input flex-1 min-w-[50px]" value="${dFaiz}">
+                <div class="flex items-center justify-between gap-1 mt-0.5"><input type="text" id="val-faiz" inputmode="decimal" autocomplete="off" oninput="normalizeRateInput(this)" class="apple-input flex-1 min-w-[50px]" value="${dFaiz}">
                 <div class="flex bg-[rgba(128,128,128,0.1)] p-0.5 rounded-lg border border-[rgba(128,128,128,0.2)] flex-shrink-0">
                     <button id="faiz-tip-aylik" type="button" class="px-2 py-1 text-[10px] font-bold rounded-md ${state.faizTipi === 'aylik' ? 'bg-amber-500 text-black' : 'text-[var(--apple-text-muted)]'} transition-all" onclick="setFaizTipi('aylik')">AYLIK</button>
                     <button id="faiz-tip-yillik" type="button" class="px-2 py-1 text-[10px] font-bold rounded-md ${state.faizTipi === 'yillik' ? 'bg-amber-500 text-black' : 'text-[var(--apple-text-muted)]'} transition-all" onclick="setFaizTipi('yillik')">YILLIK</button>
